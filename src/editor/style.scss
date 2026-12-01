@@ -1,0 +1,2166 @@
+// The width of the sidebar of the editor, and of the column of fields of the SVG dialogs (they are the same fields, in the same groups).
+$evcert-sidebar-width: 280px;
+
+.evcert-editor {
+	position: fixed;
+	top: var(--wp-admin--admin-bar--height, 32px);
+	left: 0;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	flex-direction: column;
+	background: #fff;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	font-size: 13px;
+	color: #1e1e1e;
+	z-index: 1000;
+}
+
+/* Header: like the block editor's (back, inserter, undo/redo, list view | document bar | save, settings, options). */
+.evcert-header {
+	height: 64px;
+	flex: none;
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	padding: 0 8px;
+	border-bottom: 1px solid #e0e0e0;
+	background: #fff;
+}
+.evcert-header-left,
+.evcert-header-right {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+// The buttons on the right are 8px apart, as the post editor's header settings (editor-header__settings: $grid-unit-10).
+.evcert-header-right {
+	justify-content: flex-end;
+}
+.evcert-inserter-toggle.components-button {
+	min-width: 32px;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	justify-content: center;
+}
+.evcert-mode-switch {
+	display: flex;
+	margin-left: 8px;
+	padding: 2px;
+	border-radius: 4px;
+	background: #f0f0f0;
+	.components-button.is-pressed {
+		background: #fff;
+		color: #1e1e1e;
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+	}
+}
+.evcert-document-bar {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	min-width: min(460px, 40vw);
+	height: 36px;
+	padding: 0 16px;
+	border: 0;
+	border-radius: 4px;
+	background: #f0f0f0;
+	color: #1e1e1e;
+	font-size: 13px;
+	cursor: pointer;
+	&:hover {
+		background: #e0e0e0;
+	}
+}
+.evcert-document-title {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.evcert-document-type {
+	flex-shrink: 0;
+	color: #757575;
+	white-space: nowrap;
+}
+// The state of saving, as the post editor's (editor-post-saved-state): a quiet button that does nothing, with its text hidden on a narrow screen.
+.evcert-saved-state.components-button {
+	display: flex;
+	align-items: center;
+	width: 28px;
+	padding: 12px 4px;
+	color: #757575;
+	overflow: hidden;
+	white-space: nowrap;
+	&[aria-disabled='true'],
+	&[aria-disabled='true']:hover {
+		background: transparent;
+		color: #757575;
+	}
+	svg {
+		display: inline-block;
+		flex: 0 0 auto;
+		fill: currentColor;
+		margin-right: 8px;
+	}
+	@media (min-width: 600px) {
+		width: auto;
+		padding: 8px 12px;
+		svg {
+			margin-right: 0;
+		}
+	}
+}
+
+.evcert-body {
+	flex: 1;
+	display: flex;
+	min-height: 0;
+}
+
+.evcert-left-panel {
+	width: 350px;
+	flex: none;
+	border-right: 1px solid #e0e0e0;
+	overflow: auto;
+	background: #fff;
+}
+.evcert-left-panel .evcert-sidebar-tabs {
+	padding-left: 0;
+	> button[role="tab"] {
+		padding: 0 16px;
+	}
+}
+// The room the core gives its List View inside the sidebar.
+.evcert-layers-panel {
+	padding: 4px;
+}
+// The thin line the core's List View shows before the options of the selected row (a device pixel, a little lighter than the row).
+.evcert-left-panel .block-editor-list-view-leaf.is-selected .block-editor-list-view-block__menu-cell {
+	box-shadow: inset 0.5px 0 0 rgba(255, 255, 255, 0.14);
+}
+.evcert-panel-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 48px;
+	padding: 0 8px 0 16px;
+	border-bottom: 1px solid #e0e0e0;
+}
+
+.evcert-sidebar {
+	width: $evcert-sidebar-width;
+	flex: none;
+	border-left: 1px solid #e0e0e0;
+	overflow: auto;
+	background: #fff;
+}
+.evcert-sidebar-tabs {
+	position: sticky;
+	top: 0;
+	// Over the controls that are over their own background (the toggle groups' icons), as the tabs of the core's sidebar are.
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	height: 48px;
+	padding: 0 8px 0 0;
+	border-bottom: 1px solid #e0e0e0;
+	background: #fff;
+	> button[role="tab"] {
+		height: 48px;
+		padding: 0 16px;
+		border: 0;
+		border-bottom: 2px solid transparent;
+		background: none;
+		font-size: 13px;
+		cursor: pointer;
+		color: #1e1e1e;
+		&.is-active {
+			border-bottom-color: var(--wp-admin-theme-color, #3858e9);
+			font-weight: 500;
+		}
+		&:disabled {
+			color: #a7aaad;
+			cursor: default;
+		}
+	}
+	.evcert-sidebar-close {
+		margin-left: auto;
+	}
+}
+
+.evcert-footer {
+	height: 24px;
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 8px 0 16px;
+	border-top: 1px solid #e0e0e0;
+	background: #fff;
+	font-size: 13px;
+}
+.evcert-breadcrumb button {
+	border: 0;
+	background: none;
+	padding: 0;
+	cursor: pointer;
+	font-size: 13px;
+}
+
+.evcert-stage {
+	// Focusable by a click (to take the focus from the layers), not drawn with a focus ring.
+	outline: none;
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	// Centred with auto margins (not justify/align-content), so a zoomed-in page can still scroll to its left and top edges.
+	// This padding is the room Fit view and the zoom levels leave around the page (the editor reads it: docs/decisions/0049).
+	padding: 24px;
+	// Fit horizontal and Fit vertical use all the area: no room around the page...
+	&.is-fit-full {
+		padding: 0;
+	}
+	// ...and, when the page fills the area both ways, no shadow either (the line of its edge is drawn per side by the canvas: not over a border of
+	// the stage, which it would double). With a gap at the sides (a narrower page) it keeps its shadow.
+	&.is-fit-flush .evcert-sheet {
+		filter: none;
+	}
+	overflow: auto;
+	// Until the design is loaded and the area measured (so the page is drawn once, already fitted): not seen, but laid out, to be measured.
+	// (The hidden attribute would not do: display: flex wins over it.)
+	&.is-waiting {
+		visibility: hidden;
+	}
+	&.is-panning {
+		cursor: grab;
+		* {
+			cursor: grab !important;
+		}
+	}
+	&.is-grabbing,
+	&.is-grabbing * {
+		cursor: grabbing !important;
+	}
+	background: #f0f0f0;
+	touch-action: none;
+}
+.evcert-editor.is-dark .evcert-stage {
+	background: #2f2f2f;
+}
+
+.evcert-canvas {
+	margin: auto;
+	flex: none;
+	// The sheet casts the shadow, not the canvas: the canvas holds only the page.
+	overflow: visible;
+	background: transparent;
+	user-select: none;
+}
+
+.evcert-sheet {
+	filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.12)) drop-shadow(0 12px 32px rgba(0, 0, 0, 0.08));
+}
+
+.evcert-el {
+	cursor: move;
+
+	&.is-locked {
+		cursor: default;
+	}
+}
+
+.evcert-text {
+	margin: 0;
+	strong {
+		font-weight: 600;
+	}
+}
+
+.evcert-guides {
+	.evcert-trim {
+		fill: none;
+		stroke: rgba(0, 0, 0, 0.25);
+		stroke-width: 0.5;
+	}
+	.evcert-safe {
+		fill: none;
+		stroke: #d63638;
+		stroke-width: 0.6;
+		stroke-dasharray: 4 3;
+		opacity: 0.6;
+	}
+	.evcert-snap {
+		stroke: #e26f56;
+		stroke-width: 0.8;
+	}
+}
+
+.evcert-selection {
+	> rect:first-child {
+		fill: none;
+		stroke: var(--wp-admin-theme-color, #3858e9);
+		stroke-width: 1;
+		vector-effect: non-scaling-stroke;
+		pointer-events: none;
+	}
+	.evcert-handle,
+	circle {
+		fill: #fff;
+		stroke: var(--wp-admin-theme-color, #3858e9);
+		stroke-width: 1;
+		vector-effect: non-scaling-stroke;
+	}
+	.is-nw, .is-se { cursor: nwse-resize; }
+	.is-ne, .is-sw { cursor: nesw-resize; }
+	.is-n, .is-s { cursor: ns-resize; }
+	.is-e, .is-w { cursor: ew-resize; }
+	circle { cursor: crosshair; }
+}
+
+
+
+
+
+
+
+
+
+.evcert-slot {
+	font-size: 11px;
+	padding: 1px 6px;
+	border-radius: 8px;
+	background: #f0f0f1;
+	color: #50575e;
+}
+
+.evcert-row {
+	display: flex;
+	gap: 8px;
+	> * {
+		flex: 1;
+		min-width: 0;
+	}
+}
+
+.evcert-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.evcert-insert {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 8px;
+	padding: 16px;
+}
+.evcert-insert-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 16px 4px 12px;
+	border: 0;
+	border-radius: 2px;
+	background: none;
+	color: #1e1e1e;
+	font-size: 13px;
+	cursor: pointer;
+	&:hover {
+		background: #f0f0f0;
+		color: var(--wp-admin-theme-color, #3858e9);
+	}
+}
+.evcert-insert-icon {
+	font-size: 22px;
+	line-height: 1;
+}
+
+.evcert-layers {
+	list-style: none;
+	margin: 0;
+	padding: 8px;
+	min-width: 280px;
+
+	li {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		border-radius: 6px;
+
+		&.is-selected {
+			background: #f0f6fc;
+		}
+		button {
+			border: 0;
+			background: none;
+			cursor: pointer;
+			padding: 6px;
+		}
+	}
+	.evcert-layer-name {
+		flex: 1;
+		text-align: left;
+		display: flex;
+		gap: 6px;
+		align-items: center;
+	}
+}
+
+.evcert-colors .evcert-color-row {
+	display: grid;
+	grid-template-columns: 1fr 72px 72px;
+	gap: 8px;
+	align-items: center;
+	margin-bottom: 6px;
+
+	input {
+		width: 100%;
+		font-family: monospace;
+	}
+	label small {
+		display: block;
+		color: #757575;
+	}
+}
+
+.evcert-color-field {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 8px 0;
+
+	> span {
+		min-width: 60px;
+	}
+	code {
+		font-size: 11px;
+	}
+}
+
+.evcert-swatch {
+	display: inline-block;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	border: 1px solid rgba(0, 0, 0, 0.2);
+	cursor: pointer;
+	padding: 0;
+	vertical-align: middle;
+	background-image: linear-gradient(45deg, #ccc 25%, transparent 25%), linear-gradient(-45deg, #ccc 25%, transparent 25%);
+	background-size: 8px 8px;
+}
+
+.evcert-color-popover {
+	.evcert-var-list {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		button {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			border: 0;
+			background: none;
+			padding: 4px;
+			cursor: pointer;
+			text-align: left;
+		}
+	}
+}
+
+
+
+.evcert-inspector {
+	padding: 16px;
+	header {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-bottom: 12px;
+	}
+}
+.evcert-section-title {
+	margin: 24px 0 8px;
+	font-size: 11px;
+	font-weight: 500;
+	text-transform: uppercase;
+}
+.evcert-meta {
+	color: #757575;
+}
+
+@media (max-width: 782px) {
+	.evcert-stage {
+		padding: 12px;
+	}
+	.evcert-editor {
+		top: 46px;
+	}
+	.evcert-header-center {
+		display: none;
+	}
+	.evcert-header {
+		grid-template-columns: 1fr auto;
+	}
+	.evcert-sidebar,
+	.evcert-left-panel {
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 24px;
+		width: auto;
+		max-height: 50vh;
+		z-index: 5;
+		border: 0;
+		border-top: 1px solid #e0e0e0;
+		box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12);
+	}
+}
+
+/* Text with fields as chips. */
+.evcert-field-text {
+	margin-bottom: 16px;
+}
+.evcert-field-text-label {
+	font-size: 11px;
+	font-weight: 500;
+	text-transform: uppercase;
+	margin-bottom: 8px;
+}
+.evcert-field-text-toolbar {
+	display: flex;
+	gap: 4px;
+	margin-bottom: 4px;
+}
+.evcert-field-text-input {
+	min-height: 64px;
+	padding: 8px 10px;
+	border: 1px solid #949494;
+	border-radius: 2px;
+	line-height: 1.8;
+	white-space: pre-wrap;
+	outline: none;
+	&:focus {
+		border-color: var(--wp-admin-theme-color, #3858e9);
+		box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #3858e9);
+	}
+}
+.evcert-chip {
+	display: inline-block;
+	padding: 0 8px;
+	margin: 0 1px;
+	// Tinted from the text's own color, so chips read in light and dark mode.
+	border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+	border-radius: 4px;
+	background: color-mix(in srgb, currentColor 12%, transparent);
+	color: inherit;
+	font-size: 12px;
+	line-height: 20px;
+	cursor: pointer;
+	user-select: none;
+	white-space: nowrap;
+	&:hover {
+		border-color: var(--wp-admin-theme-color, #3858e9);
+	}
+}
+.evcert-chip-popover {
+	padding: 12px;
+	width: 260px;
+}
+.evcert-chip-sample {
+	color: #757575;
+}
+
+/* ---- Block editor patterns (Gutenberg) ---- */
+
+/* Inserter toggle: the + turns into × when open, like editor-document-tools__inserter-toggle. */
+.evcert-inserter-toggle.components-button {
+	svg {
+		transition: transform 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+	}
+	&.is-pressed svg {
+		transform: rotate(45deg);
+	}
+}
+.evcert-document-bar {
+	height: 32px;
+	width: min(100%, 450px);
+}
+
+/* Inserter (block-editor-inserter__menu), 350px. */
+.evcert-inserter {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+.evcert-inserter__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 48px;
+	padding: 0 8px 0 16px;
+	border-bottom: 1px solid #e0e0e0;
+	flex: none;
+}
+.evcert-inserter__search {
+	padding: 16px;
+	position: sticky;
+	top: 0;
+	background: #fff;
+}
+.evcert-inserter__list {
+	display: flex;
+	flex-wrap: wrap;
+	padding: 0 8px 16px;
+}
+.evcert-inserter__item.components-button {
+	width: 33.33%;
+	height: auto;
+	flex-direction: column;
+	justify-content: flex-start;
+	padding: 8px;
+	font-size: 13px;
+	color: #1e1e1e;
+	&:hover {
+		color: var(--wp-admin-theme-color, #3858e9);
+	}
+}
+.evcert-inserter__item-icon {
+	padding: 12px 20px;
+	border-radius: 2px;
+	svg {
+		fill: currentColor;
+	}
+}
+.evcert-inserter__item-title {
+	padding: 4px 2px 8px;
+	font-size: 12px;
+	text-align: center;
+}
+.evcert-inserter__empty {
+	padding: 16px;
+	color: #757575;
+}
+
+
+/* Element toolbar (block-editor-block-contextual-toolbar). */
+.evcert-element-toolbar-popover {
+	// Absolute and shrink-to-fit: without this the last group (Options) overflowed the border.
+	width: max-content;
+}
+// A popover is above everything (1000000), the toolbar of the element included, which then covered the command palette and the other
+// modals (100000). It stays above the editor and below them; the menus that open from it are popovers of their own, above it.
+.components-popover.evcert-element-toolbar-popover {
+	z-index: 99998;
+}
+.evcert-element-toolbar-popover .components-popover__content {
+	overflow: visible;
+}
+.evcert-element-toolbar.components-accessible-toolbar {
+	// Its intrinsic width came out short of its groups (the Options group overflowed the border).
+	width: max-content;
+	background: #fff;
+	border: 1px solid #1e1e1e;
+	border-radius: 2px;
+	min-height: 48px;
+	.components-toolbar-group {
+		// Groups were laid out at their min-content width, so the last one overflowed the border.
+		min-width: max-content;
+		border: 0;
+		border-right: 1px solid #ddd;
+		min-height: 46px;
+		&:last-child {
+			border-right: 0;
+		}
+	}
+}
+
+/* Inspector: block card + tools panels. */
+.evcert-inspector {
+	padding: 0;
+}
+// The block card as the core's (block-editor block-card): the icon and the name (bold) on one row, the description under them across the whole width.
+.evcert-card {
+	display: grid;
+	grid-template-columns: 24px minmax(0, 1fr);
+	align-items: center;
+	gap: 4px 12px;
+	padding: 16px;
+	border-bottom: 1px solid #e0e0e0;
+}
+.evcert-card__icon {
+	flex: none;
+	svg {
+		fill: currentColor;
+	}
+}
+.evcert-card__title {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 24px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.evcert-card .evcert-card__variations {
+	grid-column: 1 / -1;
+	width: auto;
+	justify-self: start;
+	margin-top: 4px;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	button {
+		color: #707070;
+		&[aria-checked='true'] {
+			color: #1e1e1e;
+		}
+	}
+}
+.evcert-card__description {
+	grid-column: 1 / -1;
+	margin: 0;
+	font-size: 13px;
+	color: #1e1e1e;
+}
+// The card of the template, as the post editor's (editor/post-card-panel): the icon, the name on up to two lines and the Actions menu (docs/decisions/0104).
+.evcert-template-card {
+	padding: 16px;
+	border-bottom: 1px solid #e0e0e0;
+}
+.evcert-template-card__header {
+	display: flex;
+	justify-content: space-between;
+}
+.evcert-template-card__icon {
+	flex: 0 0 24px;
+	width: 24px;
+	height: 24px;
+}
+.evcert-template-card__title.evcert-template-card__title {
+	margin: 0;
+	flex: 1 1 0;
+	min-width: 0;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 20px;
+	overflow-wrap: anywhere;
+}
+// The name is cut on two lines here, not on the title: the Text component's own cut is a -webkit-box that a flex title would undo.
+.evcert-template-card__title-name {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	padding: 2px 0;
+}
+.evcert-template-card__actions .components-button {
+	flex-shrink: 0;
+}
+.evcert-inspector__section {
+	padding: 16px;
+	border-bottom: 1px solid #e0e0e0;
+}
+.evcert-inspector .components-tools-panel {
+	border-top: 0;
+	border-bottom: 1px solid #e0e0e0;
+}
+.evcert-color-items {
+	grid-column: 1 / -1;
+	border: 1px solid #ddd;
+	border-radius: 2px;
+	> * + * {
+		border-top: 1px solid #ddd;
+	}
+}
+.evcert-color-item,
+.evcert-color-item__toggle.components-button {
+	width: 100%;
+}
+.evcert-radius__header {
+	margin-bottom: 8px;
+}
+.evcert-radius__legend {
+	font-size: 11px;
+	font-weight: 500;
+	text-transform: uppercase;
+}
+.evcert-radius__corners {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.evcert-grid-2 {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+}
+.evcert-suffix {
+	padding-right: 8px;
+	color: #757575;
+	font-size: 12px;
+}
+
+/* Document panel rows (editor-post-panel__row). */
+.evcert-panel-row {
+	width: 100%;
+	min-height: 32px;
+	align-items: flex-start !important;
+}
+.evcert-panel-row__label {
+	width: 38%;
+	flex-shrink: 0;
+	min-height: 32px;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	line-height: 20px;
+}
+.evcert-panel-row__control {
+	flex-grow: 1;
+	min-height: 32px;
+	display: flex;
+	align-items: center;
+	.components-button {
+		max-width: 100%;
+		text-align: left;
+		white-space: normal;
+		height: auto;
+		min-height: 32px;
+	}
+}
+.evcert-row-popover {
+	padding: 16px;
+	width: 248px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+.evcert-section-heading {
+	margin: 0 0 8px;
+	font-size: 13px;
+	font-weight: 500;
+}
+.evcert-palette .components-item {
+	cursor: pointer;
+}
+.evcert-palette__name {
+	font-size: 13px;
+}
+.evcert-palette > .components-dropdown {
+	display: block;
+	width: 100%;
+}
+.evcert-palette > .components-dropdown + .components-dropdown {
+	border-top: 1px solid #ddd;
+}
+.evcert-loading {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 1;
+}
+/* Equal-spacing guides (magenta, like Figma's). */
+.evcert-gap {
+	line {
+		stroke: #e01e8c;
+		stroke-width: 1;
+		vector-effect: non-scaling-stroke;
+	}
+	text {
+		fill: #e01e8c;
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+		font-weight: 600;
+	}
+}
+.evcert-radius__linked {
+	> :first-child {
+		flex: 0 0 96px;
+	}
+	> :last-child {
+		flex: 1;
+	}
+}
+// The font size, as WordPress's own FontSizePicker draws it (its rules are Emotion ones, so they are not reached by the class names).
+.evcert-font-size {
+	border: 0;
+	margin: 0;
+	padding: 0;
+	display: contents;
+}
+.evcert-font-size__header {
+	height: 16px;
+	margin-bottom: 8px;
+}
+.evcert-font-size__label.components-base-control__label {
+	display: flex;
+	gap: 4px;
+	justify-content: flex-start;
+	margin-bottom: 0;
+}
+.evcert-font-size__toggle.components-button {
+	margin-top: -4px;
+}
+// A value that goes by steps (Opacity, Rotation): the label and the button that opens the open field are on a line, as the font size's are.
+.evcert-stepped {
+	border: 0;
+	margin: 0;
+	padding: 0;
+	display: contents;
+}
+.evcert-stepped__header {
+	height: 16px;
+	margin-bottom: 8px;
+}
+.evcert-stepped__toggle.components-button {
+	margin-top: -4px;
+}
+
+// The sizes list, a select that opens as a popover: it looks like the select of the post editor's picker.
+.evcert-font-size__select {
+	display: block;
+	width: 100%;
+}
+.evcert-font-size__select-button.components-button {
+	width: 100%;
+	height: 40px;
+	padding: 0 12px;
+	justify-content: space-between;
+	border: 1px solid #949494;
+	border-radius: 2px;
+	background: #fff;
+	color: #1e1e1e;
+	font-size: 13px;
+	font-weight: 400;
+	&[aria-expanded='true'],
+	&:focus-visible {
+		border-color: var(--wp-admin-theme-color, #3858e9);
+		box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #3858e9);
+	}
+}
+.evcert-font-size__popover .components-popover__content {
+	min-width: 220px;
+}
+.evcert-anchors {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	&__align {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+	.is-invalid input {
+		border-color: #cc1818;
+	}
+}
+
+// The options menu sits inside the bordered toolbar like the block toolbar's.
+.evcert-element-toolbar.components-accessible-toolbar {
+	.components-dropdown-menu,
+	.components-dropdown {
+		display: flex;
+		height: 100%;
+	}
+	.components-toolbar-group > .components-button.has-text,
+	.components-toolbar-group .components-dropdown > .components-button:not(.has-icon) {
+		padding: 0 12px;
+	}
+}
+
+// Empty image: the core Image block's placeholder, scaled with the page. Like
+// core's is-small/is-medium, it drops the instructions, then the buttons (the
+// toolbar's Add image stays), then the label as the element gets smaller.
+.evcert-image-ph {
+	width: 100%;
+	height: 100%;
+	container-type: size;
+	cursor: move;
+}
+.evcert-image-ph .evcert-image-placeholder {
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+	min-width: 0;
+	overflow: hidden;
+	.components-placeholder__fieldset {
+		gap: 8px;
+		flex-wrap: wrap;
+	}
+	button {
+		cursor: pointer;
+	}
+}
+@container (max-width: 300px) or (max-height: 190px) {
+	.evcert-image-placeholder.components-placeholder {
+		padding: 8px;
+		gap: 8px;
+	}
+	.evcert-image-placeholder .components-placeholder__instructions {
+		display: none;
+	}
+}
+@container (max-width: 210px) or (max-height: 130px) {
+	.evcert-image-placeholder .components-placeholder__fieldset {
+		display: none;
+	}
+	.evcert-image-placeholder.components-placeholder {
+		align-items: center;
+		justify-content: center;
+	}
+}
+@container (max-width: 110px) or (max-height: 56px) {
+	.evcert-image-placeholder .components-placeholder__label {
+		font-size: 0;
+		margin: 0;
+	}
+	.evcert-image-placeholder .components-placeholder__label svg {
+		margin: 0;
+	}
+}
+.evcert-url-popover,
+.evcert-replace-popover__url {
+	padding: 8px;
+	min-width: 260px;
+}
+.evcert-replace-popover__label {
+	margin: 0 0 8px;
+	font-size: 11px;
+	font-weight: 500;
+	text-transform: uppercase;
+	color: #757575;
+}
+.evcert-replace-popover .components-popover__content {
+	padding: 0;
+}
+.evcert-replace-popover .components-menu-group {
+	padding: 8px;
+	border-bottom: 1px solid #ddd;
+}
+
+// SVG paths, like the palette's color list.
+.evcert-svg-panel__header {
+	margin-bottom: 8px;
+	.evcert-section-heading {
+		margin: 0;
+	}
+}
+.evcert-length__header {
+	margin-bottom: 8px;
+	// The label takes the room and the buttons (the anchor, the custom value) sit at the end, 24px each.
+	.evcert-length__label {
+		flex: 1;
+	}
+	.components-button {
+		flex: none;
+	}
+}
+// The anchors of the Position panel: Inline and Block, and a row of two distances for an axis that fills.
+.evcert-anchors__fill {
+	margin-top: 16px;
+}
+.evcert-anchor-menu .components-button.has-icon {
+	min-width: 24px;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+}
+.evcert-length__label {
+	font-size: 11px;
+	font-weight: 500;
+	text-transform: uppercase;
+	line-height: 1.4;
+}
+.evcert-svg-path.components-item {
+	padding: 4px 8px;
+}
+.evcert-svg-path__swatch.components-button {
+	// A little room around the circle, and a clear gap before the path link.
+	padding: 4px;
+	margin-right: 4px;
+	min-width: 0;
+	height: auto;
+	flex-shrink: 0;
+}
+.evcert-svg-path__d {
+	flex: 1;
+	min-width: 0;
+	input {
+		font-family: Menlo, Consolas, monaco, monospace;
+		font-size: 12px;
+	}
+	&.is-invalid input {
+		border-color: #cc1818;
+	}
+}
+.evcert-code textarea {
+	font-family: Menlo, Consolas, monaco, monospace;
+	font-size: 12px;
+}
+.evcert-code.is-invalid textarea {
+	border-color: #cc1818;
+}
+.evcert-length {
+	min-width: 0;
+}
+// The selected field: the toolbar's Bold/Italic act on it.
+.evcert-chip.is-selected {
+	outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 1px;
+}
+
+// The larger drawing editor (modal).
+.evcert-svg-panel__open {
+	margin-top: 12px;
+}
+// Only the fields column scrolls; the preview and the buttons stay in view.
+// The same frame as WordPress's media modal: square corners and almost the whole screen (the 70% height WordPress gives a large modal
+// on wide screens is overridden here, with the two classes).
+// As the media modal: a dark backdrop over the whole screen (black at 70%), and the frame 30px from every edge, with no shadow (the overlay
+// is the whole screen with that padding, and the frame fills it).
+.components-modal__screen-overlay.evcert-svg-editor-overlay {
+	background: rgba(0, 0, 0, 0.7);
+	padding: 30px;
+	box-sizing: border-box;
+}
+.components-modal__frame.evcert-svg-editor {
+	position: relative;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	max-height: none;
+	margin: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+// The close button as the media modal's: 52px in the corner, with its × (the dashicon, 20px, in the admin's gray).
+.evcert-svg-editor .components-modal__header .components-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 52px;
+	height: 52px;
+	min-width: 0;
+	padding: 0;
+	color: #646970;
+	svg {
+		display: none;
+	}
+	&::before {
+		content: "\f158";
+		font: normal 20px/20px dashicons;
+	}
+	&:hover,
+	&:focus {
+		color: #135e96;
+	}
+}
+// The title bar as the media modal's: a 22px title, 16px at the sides, and the content and the buttons edge to edge (the line above
+// the buttons reaches both sides of the frame).
+.evcert-svg-editor .components-modal__header {
+	height: 56px;
+	padding: 0 16px;
+	margin: 0;
+	// The line under the title, as the media modal has under its tabs (the top of its content).
+	border-bottom: 1px solid #dcdcde;
+	box-sizing: border-box;
+	.components-modal__header-heading {
+		font-size: 22px;
+		font-weight: 600;
+		line-height: 1.3;
+	}
+}
+.evcert-svg-editor .components-modal__content {
+	// Right under the title bar (WordPress leaves the room of its 72px bar).
+	margin-top: 56px;
+	padding: 0;
+}
+.evcert-svg-editor .components-modal__content {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	min-height: 0;
+	overflow: hidden;
+}
+.evcert-svg-editor .components-modal__children-container {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	min-height: 0;
+}
+.evcert-svg-editor__body {
+	display: grid;
+	// The column has the sidebar's width inside its 1px border.
+	grid-template-columns: minmax(0, 1fr) calc(#{$evcert-sidebar-width} + 1px);
+	flex: 1;
+	min-height: 0;
+}
+.evcert-svg-editor__preview {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	min-height: 0;
+	// The preview's size, so the drawing can fit it at its own aspect ratio.
+	container-type: size;
+	svg {
+		// Contain: as wide as fits, or as tall as fits, keeping the viewBox's ratio.
+		width: min(100cqw, 100cqh * var(--evcert-ratio, 1));
+		aspect-ratio: var(--evcert-ratio, 1);
+		background: repeating-conic-gradient(#e0e0e0 0 25%, #fff 0 50%) 0 0 / 16px 16px;
+		// What falls outside the viewBox isn't drawn on certificates either.
+		overflow: hidden;
+	}
+}
+// The column of fields is the sidebar's: its width, its groups (.evcert-inspector__section) and its scroll (only the column scrolls: the
+// preview and the buttons stay in view).
+.evcert-svg-editor__fields {
+	min-width: 0;
+	min-height: 0;
+	overflow-x: hidden;
+	overflow-y: auto;
+	border-left: 1px solid #e0e0e0;
+}
+// Inline mover in a path row: the block mover's chevrons at full size, side by
+// side (stacked at row height they read as a tiny sort toggle).
+.evcert-mover--inline {
+	display: flex;
+	flex-shrink: 0;
+	.components-button {
+		width: 24px;
+		height: 24px;
+		min-width: 24px;
+		padding: 0;
+		justify-content: center;
+		svg {
+			width: 24px;
+			height: 24px;
+		}
+	}
+}
+.evcert-svg-path__link {
+	flex: 1;
+	min-width: 0;
+}
+.evcert-svg-path__d-link.components-button {
+	display: block;
+	width: 100%;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	text-align: left;
+	font-family: Menlo, Consolas, monaco, monospace;
+	font-size: 12px;
+}
+.evcert-svg-path__popover {
+	width: 420px;
+	max-width: calc(100vw - 32px);
+	padding: 12px;
+	textarea {
+		font-family: Menlo, Consolas, monaco, monospace;
+		font-size: 12px;
+		min-height: 160px;
+	}
+}
+// The SVG code box and the button to go back to it (src/editor/SvgSource.tsx), the same in the editor's dialog and the media modal's tab.
+// At the top of the column of fields, above its groups.
+.evcert-svg-tab__again {
+	// The button on the right on its own line; what the paste says (strokes not drawn, paths left out) goes under it, on the whole width.
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	margin: 0;
+	padding: 8px 16px 0;
+	.evcert-svg-code__problem {
+		align-self: stretch;
+		text-align: start;
+		margin: 4px 0 0;
+		font-size: 12px;
+	}
+}
+
+.evcert-svg-code {
+	// The code field takes what is left of the height instead of a fixed number of rows.
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	padding: 16px;
+
+	.components-base-control,
+	.components-base-control__field {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-height: 0;
+	}
+
+	textarea {
+		flex: 1;
+		height: 100%;
+		min-height: 160px;
+		font-family: Menlo, Consolas, monospace;
+		font-size: 12px;
+		line-height: 1.5;
+		white-space: pre;
+	}
+}
+
+.evcert-svg-code__problem {
+	margin: 8px 0 0;
+	color: #cc1818;
+}
+
+
+// As the media modal's Edit SVG tab (the signature chooser): a footer with a line above the buttons.
+.evcert-svg-editor__footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin: 0;
+	padding: 16px;
+	border-top: 1px solid #dcdcde;
+}
+// One look in both dialogs (the media modal's own rules would make the boxes content-box, the buttons bigger and the text smaller and of
+// the admin's colors): 13px text of the editor's color, and everything counting its padding in its size.
+.evcert-svg-tab__content,
+.evcert-svg-editor__body,
+.evcert-svg-editor__footer,
+.evcert-svg-tab__again {
+	&,
+	* {
+		box-sizing: border-box;
+	}
+}
+.evcert-svg-editor__body,
+.evcert-svg-editor__footer,
+.evcert-svg-tab__again {
+	font-size: 13px;
+	color: #1e1e1e;
+}
+.evcert-svg-panel .evcert-section-heading {
+	color: #1e1e1e;
+}
+@media (max-width: 782px) {
+	.evcert-svg-editor__body {
+		grid-template-columns: 1fr;
+		grid-template-rows: 200px minmax(0, 1fr);
+	}
+	.evcert-svg-editor__fields {
+		border-left: 0;
+		border-top: 1px solid #e0e0e0;
+	}
+}
+
+// Preview switcher.
+.evcert-preview-dropdown__note {
+	margin: 0;
+	padding: 8px 12px 12px;
+	max-width: 240px;
+	color: #757575;
+	font-size: 12px;
+}
+.evcert-view-badge {
+	margin-left: auto;
+	margin-right: 8px;
+	color: #757575;
+}
+
+// Notices (import), bottom left like the editor's snackbars.
+.evcert-snackbar {
+	position: fixed;
+	left: 16px;
+	bottom: 40px;
+	z-index: 100000;
+}
+
+// Import modal.
+.evcert-import-modal {
+	max-width: 560px;
+	p {
+		margin-top: 0;
+	}
+	.components-notice {
+		margin: 16px 0 0;
+	}
+}
+.evcert-import-modal__drop {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 24px;
+	border: 1px dashed #949494;
+	border-radius: 2px;
+}
+.evcert-import-modal__footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 24px;
+}
+
+// A text that is only a standard text: empty, with the translated words as a placeholder (like an empty paragraph).
+.evcert-field-text-input.is-placeholder,
+.evcert-text--editing.is-placeholder {
+	position: relative;
+	// The placeholder is drawn over the line the caret is on, placed as the text is (a text that is centered in a box with a height has its placeholder centered, and so the caret): it does not
+	// take part in the layout, so the caret and it are always the same line.
+	&::before {
+		content: attr(data-placeholder);
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		justify-content: inherit;
+		white-space: pre-line;
+		opacity: 0.62;
+		pointer-events: none;
+	}
+	// What is typed in it ends the placeholder at once, whether or not the editor has drawn again (a lone <br> is the empty line, not something typed).
+	&:not(:empty):not(:has(> br:only-child))::before {
+		content: none;
+	}
+	&:focus-within::before,
+	&:focus::before {
+		opacity: 0.45;
+	}
+	&.is-placeholder-b::before {
+		font-weight: 700;
+	}
+	&.is-placeholder-i::before {
+		font-style: italic;
+	}
+}
+
+// Paired fields (line height | letter spacing, left | width…): a label on two lines keeps the inputs level.
+.typography-block-support-panel .components-tools-panel-item.single-column,
+.evcert-grid-2 > * {
+	align-self: end;
+}
+
+// The chain between Width and Height (Lock aspect ratio): a column of its own between the two fields, level with them.
+.evcert-anchors__size.has-link {
+	grid-template-columns: 1fr auto 1fr;
+	align-items: end;
+}
+.evcert-ratio-link.components-button {
+	align-self: end;
+	margin-bottom: 8px;
+	flex: none;
+}
+
+// Zoom in the footer.
+.evcert-zoom {
+	display: flex;
+	align-items: center;
+	margin-left: auto;
+	.components-button {
+		height: 22px;
+		min-width: 22px;
+	}
+	.evcert-zoom__level {
+		min-width: 52px;
+		justify-content: center;
+		font-variant-numeric: tabular-nums;
+	}
+}
+
+.evcert-color-popover__footer {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	.evcert-meta {
+		margin: 0;
+	}
+}
+
+.evcert-header-center {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* Colors: the dark-mode toggle, the Palette collapse, the Document and Elements groups (like the Site Editor's Styles > Colors). */
+.evcert-colors .evcert-colors__subtitle {
+	// More than core's ".components-panel__body h3" (a bottom margin that lifted the heading above the controls beside it).
+	margin: 0;
+	// As the Styles' group titles (Theme, Custom, Palettes): 11px, 600, #1e1e1e, a 24px line (the height of the buttons beside it).
+	color: #1e1e1e;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 24px;
+	text-transform: uppercase;
+}
+/* The View menu: the same as the post editor's (editor-preview-dropdown). */
+.evcert-view-dropdown .evcert-view-dropdown__toggle.has-icon.has-text {
+	padding: 0 4px 0 6px;
+}
+.evcert-colors__pair {
+	flex: none;
+	width: auto;
+}
+.evcert-colors__row.components-item {
+	padding: 0;
+}
+// Showing details (the Theme's rows and the Elements' ones alike, as the Styles' palette list): the circles 8px from the edge,
+// the name a 32px field, the row about 42px.
+.evcert-colors__swatch-row.components-item,
+.evcert-colors__row.is-details.components-item {
+	min-height: 43px;
+	padding: 5px 8px;
+}
+.evcert-colors__swatch-row .evcert-colors__swatch-name {
+	// The field starts 8px after the circle (the circle's button has 4px around it and the row's gap is 8px: 15px otherwise).
+	margin-inline-start: -7px;
+}
+.evcert-colors__row.is-details {
+	.evcert-colors__dropdown {
+		flex: none;
+	}
+	.evcert-colors__toggle.components-button {
+		width: auto;
+		height: 32px;
+		// 8px from the last circle to the field, as in the Theme (the button's own 4px + the row's gap = 3 + 4 + 1).
+		padding: 0 3px 0 0;
+	}
+	// The name is the field beside the circles: the button keeps only the circles.
+	&.has-field .evcert-colors__name {
+		display: none;
+	}
+}
+.evcert-colors__dropdown {
+	flex: 1;
+	min-width: 0;
+}
+.evcert-colors__toggle.components-button {
+	width: 100%;
+	height: 40px;
+	padding: 0 12px;
+	justify-content: flex-start;
+}
+.evcert-colors__toggle.is-open .evcert-colors__name {
+	color: var(--wp-admin-theme-color, #3858e9);
+}
+.evcert-colors__name {
+	font-weight: 500;
+}
+.evcert-colors__swatch-name {
+	flex: 1;
+	min-width: 0;
+	.components-base-control__field {
+		margin: 0;
+	}
+	// The name is a field filled with grey and no border, as in the Styles' palette list; it takes the focus ring when focused.
+	.components-text-control__input[type='text'] {
+		height: 32px;
+		min-height: 32px;
+		border-color: transparent;
+		background: #f0f0f0;
+		box-shadow: none;
+		&:focus {
+			border-color: var(--wp-admin-theme-color, #3858e9);
+			background: #fff;
+			box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #3858e9);
+		}
+	}
+}
+.evcert-colors__popover-wrap .components-popover__content {
+	// The popover is its content (260px): no padding of its own around the tabs.
+	padding: 0;
+}
+.evcert-colors__popover .components-tab-panel__tabs-item {
+	// The ring of a focused tab is the Styles' one: a box around the label, drawn only for the keyboard (a click shows the underline).
+	&:focus:not(:focus-visible)::before {
+		box-shadow: none;
+	}
+}
+.evcert-colors__popover {
+	// As the Styles' color popover: 260px wide, the tabs across the whole width (their labels 16px in) and 16px around what follows.
+	width: 260px;
+	padding: 0;
+}
+.evcert-colors__plain,
+.evcert-colors__popover .components-tab-panel__tab-content {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 16px;
+}
+.evcert-colors__dark-note {
+	display: flex;
+	justify-content: flex-end;
+	.evcert-meta {
+		margin: 0;
+	}
+}
+.evcert-colors .evcert-section-heading {
+	margin: 0;
+}
+/* The theme's circles: the block editor's circular option picker, 28 px wide and 8 px apart. */
+.evcert-colors__swatches.components-circular-option-picker__swatches {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 4px 0;
+}
+.evcert-colors__option.components-circular-option-picker__option {
+	width: 28px;
+	height: 28px;
+	min-width: 28px;
+	padding: 0;
+	border-radius: 50%;
+}
+/* In the details list the circle is the same size. */
+.evcert-colors__swatch.components-button {
+	width: 28px;
+	height: 28px;
+	min-width: 28px;
+	padding: 0;
+}
+
+
+// A destructive item of a colors menu ("Remove all colors"), as the block editor's menus have them.
+.evcert-colors__remove.components-menu-item__button,
+.evcert-colors__remove.components-menu-item__button:hover {
+	color: #cc1818;
+}
+
+// A collapsible panel right after a section: the section already has its bottom line, so the panel has no top one (it showed as two).
+.evcert-inspector__section + .components-panel__body,
+.components-panel__body.evcert-panel + .components-panel__body {
+	border-top: 0;
+}
+
+// The menu of a layer in the List: the core's group of Lock, Rename and Hide, where our Group and Lock go before its Rename and our Hide after it (the post's order).
+.components-menu-group [role="group"]:has(> .evcert-layer-item) {
+	display: flex;
+	flex-direction: column;
+}
+.evcert-layer-item--before {
+	order: -1;
+}
+.evcert-layer-item--after {
+	order: 1;
+}
+
+// The list a "/" or a "[[" opens in a text is the core's autocomplete (its classes style it); a field is its name only, and a long list of them scrolls.
+.evcert-slash-menu .components-autocomplete__results {
+	max-height: min(360px, 60vh);
+	overflow-y: auto;
+}
+.evcert-slash-menu .components-popover__content {
+	max-width: 320px;
+}
+// A field's name that does not fit ends in an ellipsis (its full name is the tooltip): the name is a block of its own, as an ellipsis does not reach the text of a flex button.
+.evcert-autocompleters__field {
+	max-width: 100%;
+	text-align: start;
+}
+.evcert-autocompleters__label {
+	display: block;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+// A block hidden in the published content only: it is on the canvas, faded (it is not in the certificate).
+.evcert-el.is-faded {
+	opacity: 0.4;
+}
+
+// The Hide dialog, spaced as the Lock one (block-lock/style.scss): the legend 16px above the list, each item with 12px above and below, the help text under its label.
+.evcert-visibility-modal__options {
+	border: 0;
+	padding: 0;
+	margin: 0;
+	legend {
+		margin-bottom: 16px;
+		padding: 0;
+	}
+}
+.evcert-visibility-modal__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.evcert-visibility-modal__item {
+	margin: 0;
+	padding: 12px 0;
+}
+
+// The heading of a panel that is always open (Colors, Preview data): looks like a panel title (core's PanelBody), with no toggle.
+.evcert-panel__title {
+	margin: -16px -16px 5px;
+	padding: 16px;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.4;
+	color: #1e1e1e;
+}
+
+// A confirmation (Restore): a dialog's width, not the width of its one line.
+.evcert-confirm.components-modal__frame {
+	width: 400px;
+	max-width: calc(100vw - 32px);
+
+	p {
+		margin: 0 0 8px;
+	}
+}
+
+// "Done" of a group of colors, as the Styles': a small text button in the accent color, next to the + and the menu.
+.evcert-colors__done.components-button {
+	color: var(--wp-admin-theme-color, #3858e9);
+}
+
+// A color picker popover without tabs (the Colors section's, and the page's background): 260px with 16px around, as the Styles'.
+.evcert-colors__plain {
+	box-sizing: border-box;
+	width: 260px;
+}
+
+// The choice of a layout for a group that has just been put in (the core's Group placeholder: Group, Row, Stack, Grid).
+.evcert-variations {
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+	padding: 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	align-items: flex-start;
+	justify-content: center;
+	background: #fff;
+	border: 1px dashed #1e1e1e;
+	font-size: 13px;
+	color: #1e1e1e;
+	&__title {
+		margin: 0;
+		font-weight: 500;
+	}
+	&__list {
+		display: flex;
+		gap: 4px;
+	}
+	&__option.components-button {
+		flex-direction: column;
+		height: auto;
+		min-width: 56px;
+		padding: 4px;
+		gap: 2px;
+		font-size: 11px;
+	}
+}
+// What a click would select, under the pointer.
+.evcert-hover {
+	fill: none;
+	stroke: var(--wp-admin-theme-color, #3858e9);
+	stroke-width: 1;
+	stroke-opacity: 0.6;
+	vector-effect: non-scaling-stroke;
+	pointer-events: none;
+}
+
+// The box dragged on the page to select what it touches.
+.evcert-marquee {
+	fill: var(--wp-admin-theme-color, #3858e9);
+	fill-opacity: 0.1;
+	stroke: var(--wp-admin-theme-color, #3858e9);
+	stroke-width: 1;
+	vector-effect: non-scaling-stroke;
+	pointer-events: none;
+}
+
+// Several selected elements, as the post editor draws selected blocks: each is a fill of the theme color with some opacity, and the box of them all is outlined (it is also where the toolbar is).
+@keyframes evcert-selection-fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 0.4;
+	}
+}
+.evcert-selection.is-many {
+	pointer-events: none;
+	.evcert-selection__fill {
+		fill: var(--wp-admin-theme-color, #3858e9);
+		stroke: none;
+		opacity: 0.4;
+		animation: evcert-selection-fade-in 0.1s ease-out;
+	}
+	.evcert-selection__bounds {
+		fill: none;
+		stroke: var(--wp-admin-theme-color, #3858e9);
+		stroke-width: 1;
+		vector-effect: non-scaling-stroke;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.evcert-selection.is-many .evcert-selection__fill {
+		animation: none;
+	}
+}
+
+// The place and size of a line: two rows of fields with room between them.
+.evcert-line-fields {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+
+// The menu that inserts a field in a text: as tall as the room under the toolbar leaves (it scrolls) and no wider than it needs.
+.evcert-field-menu .components-popover__content {
+	min-width: 220px;
+	max-width: 320px;
+	max-height: min(360px, 60vh);
+	overflow-y: auto;
+}
+// A long field name ends in an ellipsis, as in the list "[[" opens: the item is a button whose text a flex box does not cut, so it is a block of its own.
+.evcert-field-menu .components-dropdown-menu__menu-item {
+	display: block;
+	max-width: 100%;
+	overflow: hidden;
+	text-align: start;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+// The stroke's color is the start of the width field, as the core's Border: a square as tall as the field, with no gap to it (BorderControl, border-control/style.module.scss).
+.evcert-border-row .components-unit-control-wrapper,
+.evcert-border-row .components-unit-control {
+	flex: 0 0 112px;
+}
+.evcert-border-row .components-input-control__prefix {
+	margin-inline-end: 0;
+}
+.evcert-border-row .evcert-color-item {
+	flex: none;
+	width: auto;
+	margin: 0;
+}
+.evcert-color-item__toggle.components-button.is-compact {
+	width: 40px;
+	min-width: 40px;
+	height: 40px;
+	aspect-ratio: 1;
+	padding: 0;
+	justify-content: center;
+	background: #fff;
+	border: 1px solid #949494;
+	border-radius: 2px 0 0 2px;
+	margin: 0;
+}
+.evcert-border-row .components-input-control__container {
+	padding-inline-start: 0;
+}
+.evcert-border-row__line > :last-child {
+	flex: 1;
+	min-width: 0;
+}
+
+// A corner of the radius: the icon, the field and the slider on a row (the core's PresetInputControl).
+.evcert-radius__row {
+	> .evcert-radius__icon {
+		flex: none;
+	}
+	> .components-unit-control-wrapper,
+	> .components-unit-control {
+		flex: 0 0 104px;
+	}
+	> .evcert-radius__icon {
+		fill: #1e1e1e;
+		color: #1e1e1e;
+	}
+	// The slider is as far from the field as the border width's is.
+	> .components-range-control {
+		margin-inline-start: 8px;
+		flex: 1;
+		min-width: 0;
+	}
+}
+
+// The space of a group (Dimensions): the padding of the four sides, or of each, and the block spacing; text fields only.
+.evcert-spacing {
+	.evcert-radius__header {
+		margin-bottom: 4px;
+	}
+}
+.evcert-spacing__axes {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+// A field with the icon of what it sets in front of it and the slider beside it, as the radius rows have.
+.evcert-spacing__field {
+	> .evcert-spacing__icon {
+		flex: none;
+		fill: currentColor;
+		color: #1e1e1e;
+	}
+	> .components-unit-control-wrapper,
+	> .components-unit-control {
+		flex: 0 0 104px;
+	}
+	> .components-range-control {
+		margin-inline-start: 8px;
+		flex: 1;
+		min-width: 0;
+	}
+}
+.evcert-spacing--gap > .evcert-radius__legend {
+	display: block;
+	margin-bottom: 8px;
+}
+
+// Opacity and Rotation in the open mode: the field and the slider that goes by one are on a line, as the font size's are.
+.evcert-stepped__open {
+	align-items: center;
+}
+
+// The core's radius sits closer to the border row above it, and its swatch is a smaller circle in its square.
+.evcert-radius {
+	margin-top: -4px;
+}
+.evcert-color-item__toggle.is-compact .component-color-indicator {
+	width: 18px;
+	height: 18px;
+}
+
+// The circle of the color swatch is in the middle of its square (the row inside the button is centered, and the indicator has no margin).
+.evcert-color-item__toggle.is-compact {
+	.components-h-stack {
+		justify-content: center;
+		width: 100%;
+	}
+	.component-color-indicator {
+		margin: 0;
+	}
+}
+
+// Justification and Alignment as the core's Layout draws them (measured on the block editor's panel): a small uppercase label, bare icons in 38px squares with no gap, all dark.
+.evcert-anchors__align {
+	display: block;
+	margin-bottom: 12px;
+}
+
+.components-tools-panel-item:last-child .evcert-anchors__align {
+	margin-bottom: 0;
+}
+
+// The core's panel starts a pixel lower and ends a pixel higher than ours (measured).
+.evcert-layout-panel {
+	padding-top: 17px;
+	padding-bottom: 15px;
+}
+
+// The color swatch of the border, as the post editor's: its border is #8d8d8d, and on focus (and hover) it turns the theme color with an inset hairline, above its neighbor.
+.evcert-color-item__toggle.components-button.is-compact {
+	position: relative;
+	border-color: #8d8d8d;
+	&:hover:not(:disabled),
+	&:focus-visible,
+	&.is-open {
+		z-index: 1;
+		border-color: var(--wp-admin-theme-color, #3858e9);
+		box-shadow: inset 0 0 0 0.5px var(--wp-admin-theme-color, #3858e9);
+	}
+	// On hover the post editor tints the square with the theme color at 4% and darkens its color.
+	&:hover:not(:disabled) {
+		background: rgba(56, 88, 233, 0.04);
+		color: var(--wp-admin-theme-color-darker-10, #183ad6);
+	}
+	&:focus-visible {
+		outline: 1.5px solid var(--wp-admin-theme-color, #3858e9);
+		outline-offset: 1.5px;
+	}
+}
+
+// The toolbar of a block in a group has a box before it that selects the group, as the post editor's parent selector: 48px, the same border, 8px apart.
+.evcert-toolbar-row {
+	display: flex;
+	// Both boxes are as high as the taller one (the block toolbar may be a pixel or two taller than 48px with its mover).
+	align-items: stretch;
+	gap: 8px;
+}
+.evcert-parent-toolbar.components-accessible-toolbar {
+	background: #fff;
+	border: 1px solid #1e1e1e;
+	border-radius: 2px;
+	min-height: 48px;
+	width: 48px;
+	display: flex;
+	.components-button {
+		width: 46px;
+		height: auto;
+		min-height: 46px;
+		align-self: stretch;
+		justify-content: center;
+	}
+}
+
+// Width and Height are items of their own, side by side; the chain (Lock aspect ratio) sits in the gap between them.
+// With the lock the gap between Width and Height is 32px: the lock (24px) has 4px on each side and covers no field.
+.evcert-has-lock.components-tools-panel {
+	column-gap: 32px;
+}
+.evcert-size-height {
+	position: relative;
+	.evcert-size-link {
+		position: absolute;
+		left: -28px;
+		// Level with the middle of the fields: their header is 24px (the Fill button) and 8px of room, the field 40px, the lock 24px.
+		top: 40px;
+		z-index: 2;
+		.evcert-ratio-link.components-button {
+			margin: 0;
+			background: #fff;
+			&.is-locked {
+				background: #1e1e1e;
+				color: #fff;
+			}
+		}
+	}
+}
+
+// The chain between Width and Height: dark and plain when the ratio is free, a dark filled button with the icon inverted when it is locked.
+.evcert-ratio-link.components-button {
+	color: #1e1e1e;
+	border-radius: 2px;
+	&.is-locked {
+		background: #1e1e1e;
+		color: #fff;
+	}
+}
+
+// The option in use in a menu of icons (the anchor, the corner shape, the placement in the toolbar) is marked on its icon only: a dark filled square with the icon inverted. The row stays as the others.
+.evcert-menu-fill .components-menu-item__button,
+.evcert-menu-fill .components-button {
+	&.is-active,
+	&.is-selected,
+	&[aria-checked='true'] {
+		background: transparent;
+		color: #1e1e1e;
+		svg {
+			background: #1e1e1e;
+			border-radius: 2px;
+			fill: #fff;
+			color: #fff;
+		}
+	}
+}
+
+// The menu toggles of the anchor (Inline and Block) and of the corner shape: a dark filled button with the icon inverted, as the option in use is in their lists.
+.evcert-anchor-menu .components-button.has-icon,
+.evcert-corner-shape .components-button.has-icon {
+	background: #1e1e1e;
+	color: #fff;
+	border-radius: 2px;
+	&:hover:not(:disabled),
+	&[aria-expanded='true'] {
+		background: #000;
+		color: #fff;
+	}
+	svg {
+		fill: currentColor;
+	}
+}
+
+// The Content group of an SVG: a header like a panel's (its title, a plain +, a ⋮ menu) and the paths below it.
+.evcert-content-panel {
+	padding: 16px;
+	border-bottom: 1px solid #e0e0e0;
+	// The title to the label of the first field is 32px (title centre to label centre) as in Dimensions: View box has a label of 15px, Content a row of 24px with a +.
+	.evcert-content-panel__header {
+		margin-bottom: 8px;
+	}
+	&.evcert-viewbox-panel .evcert-content-panel__header {
+		margin-bottom: 13px;
+	}
+	.evcert-content-panel__label {
+		margin-bottom: 8px;
+	}
+	.evcert-content-panel__title {
+		margin: 0;
+		font-size: 13px;
+		font-weight: 600;
+		line-height: 24px;
+		text-transform: none;
+	}
+	.evcert-content-panel__code textarea {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		font-size: 12px;
+		line-height: 1.5;
+	}
+	.evcert-content-panel__error {
+		margin: 8px 0 0;
+		color: #cc1818;
+		font-size: 12px;
+	}
+}
+// The View box group: Inline and Block (when turned on from the options) on the first row, Width and Height on the second.
+.evcert-viewbox-rows {
+	display: grid;
+	gap: 8px;
+}
+.evcert-viewbox-origin__fields {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+}
+
+// The Reset at the end of a menu entry (as the tools panel's).
+.evcert-menu-reset {
+	color: var(--wp-admin-theme-color, #3858e9);
+	font-size: 11px;
+	font-weight: 500;
+	text-transform: uppercase;
+}
+
+// The Dimensions group of the SVG dialogs: Width, the lock and Height on one row, as in the sidebar's Dimensions (the title is as far from the labels).
+.evcert-dimensions-dialog {
+	.evcert-content-panel__header {
+		margin-bottom: 13px;
+	}
+	.evcert-anchors__size {
+		display: grid;
+		gap: 4px;
+	}
+	// Width and Height of a drawing that has no lock between them: side by side.
+	.evcert-anchors__size:not(.has-link) {
+		grid-template-columns: 1fr 1fr;
+		gap: 8px;
+	}
+	.description {
+		margin: 8px 0 0;
+		font-size: 12px;
+		color: #757575;
+	}
+}
+
+// The popover of the content position in the toolbar: the matrix with room around it.
+.evcert-content-position-popover {
+	padding: 12px;
+}
+
+// The Layout of a row or a stack: Justification and Orientation on one line, as the core's.
+.evcert-layout-controls {
+	display: flex;
+	grid-column: 1 / -1;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+}

@@ -1,0 +1,33 @@
+{
+  "name": "events-certificates-site",
+  "private": true,
+  "type": "module",
+  "description": "The product site of Events Certificates: a landing page and Markdown docs, built with Astro and published on GitHub Pages.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1",
+    "check": "node scripts/check-screenshots.mjs && node scripts/check-prominence.mjs && node scripts/blueprints.mjs --check && astro check",
+    "brand": "node scripts/brand.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "translations": "node scripts/translations.mjs",
+    "demo-sites": "bash scripts/demo-sites.sh",
+    "blueprints": "node scripts/blueprints.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13",
+    "sass": "^1.108.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@fontsource/inter": "^5.2.0",
+    "chrome-launcher": "^1.1.0",
+    "lighthouse": "^12.0.0",
+    "opentype.js": "^1.3.4",
+    "playwright-core": "^1.50.0",
+    "sharp": "^0.34.0",
+    "typescript": "^5.7.0"
+  }
+}

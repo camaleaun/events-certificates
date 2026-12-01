@@ -1,0 +1,31 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { matrix, whereText } from '@libs/landing';
+import { scenarios, scenarioIds } from '@data/scenarios';
+import { localeParams, localeOf } from '@libs/i18n';
+import { scenarioOf, uiOf } from '@libs/strings';
+
+export const getStaticPaths = localeParams;
+const locale = localeOf( Astro.url.pathname );
+const strings = uiOf( locale.code );
+const rows = matrix( locale.code );
+---
+<Base title={ strings.whatWorksWhere } description={ strings.docsIntro }>
+	<div class="wrap docs-page">
+		<h1>{ strings.whatWorksWhere }</h1>
+		<p>{ strings.matrixIntro }</p>
+		<div class="table-scroll">
+			<table class="matrix">
+				<thead><tr><th scope="col">{ strings.feature }</th>{ scenarioIds.map( ( id ) => <th scope="col">{ scenarioOf( id, locale.code ).name }</th> ) }<th scope="col">{ strings.both }</th></tr></thead>
+				<tbody>
+					{ rows.map( ( row ) => (
+						<tr>
+							<th scope="row">{ row.feature.title }{ row.feature.claimNote && <small> { row.feature.claimNote }</small> }</th>
+							{ row.cells.map( ( cell ) => <td>{ whereText( cell.where, strings ) }</td> ) }
+						</tr>
+					) ) }
+				</tbody>
+			</table>
+		</div>
+	</div>
+</Base>

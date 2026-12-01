@@ -1,0 +1,14 @@
+---
+// The docs of the other languages: /br/docs/guides/settings/ ... A page with no translation is the English page with a notice.
+import { render } from 'astro:content';
+import Docs from '../../../layouts/Docs.astro';
+import { ordered } from '@libs/docs';
+import { translatedLocales } from '@libs/i18n';
+
+export async function getStaticPaths() {
+	return ( await Promise.all( translatedLocales().map( async ( locale ) => ( await ordered( locale.code ) ).map( ( doc ) => ( { params: { locale: locale.code, slug: doc.id }, props: { doc } } ) ) ) ) ).flat();
+}
+const { doc } = Astro.props;
+const { Content } = await render( doc.entry );
+---
+<Docs doc={ doc }><Content /></Docs>

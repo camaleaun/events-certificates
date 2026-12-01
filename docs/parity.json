@@ -1,0 +1,680 @@
+{
+	"description": "What a person does in the interface, and the ability and palette command that do it (docs/decisions/0064). An action with no ability says why in `note`. Checked by tests/php/ParityTest.php and tests/js/parity.test.mjs; the page of the docs is made from it by bin/parity.mjs.",
+	"actions": [
+		{
+			"screen": "Templates",
+			"action": "See the list of templates",
+			"ability": "events-certificates/get-templates",
+			"command": "evcert/admin-go-templates"
+		},
+		{
+			"screen": "Templates",
+			"action": "Make a new template (Basic, blank or a copy)",
+			"ability": "events-certificates/create-template",
+			"command": "evcert/admin-new-template"
+		},
+		{
+			"screen": "Templates",
+			"action": "Duplicate a template",
+			"ability": "events-certificates/create-template",
+			"command": null,
+			"note": "start: copy, copy_of: the ID"
+		},
+		{
+			"screen": "Templates",
+			"action": "Rename a template",
+			"ability": "events-certificates/update-template",
+			"command": null
+		},
+		{
+			"screen": "Templates",
+			"action": "Say which roles a template applies to",
+			"ability": "events-certificates/update-template",
+			"command": null
+		},
+		{
+			"screen": "Templates",
+			"action": "Make a template the default one",
+			"ability": "events-certificates/set-template-use",
+			"command": null,
+			"note": "use: everyone"
+		},
+		{
+			"screen": "Templates",
+			"action": "Make a template the Quick generator's",
+			"ability": "events-certificates/set-template-use",
+			"command": null,
+			"note": "use: quick-generator"
+		},
+		{
+			"screen": "Templates",
+			"action": "Move a template in the list (drag, or up/down)",
+			"ability": "events-certificates/move-template",
+			"command": null,
+			"note": "after: the template it goes after (what a drag says)"
+		},
+		{
+			"screen": "Templates",
+			"action": "Move a template to the Trash",
+			"ability": "events-certificates/trash-template",
+			"command": null,
+			"note": "The default one stays"
+		},
+		{
+			"screen": "Templates",
+			"action": "Restore a template from the Trash",
+			"ability": "events-certificates/restore-template",
+			"command": null
+		},
+		{
+			"screen": "Templates",
+			"action": "Delete a template for good",
+			"ability": "events-certificates/delete-template",
+			"command": null,
+			"note": "Asks for confirm"
+		},
+		{
+			"screen": "Templates",
+			"action": "Empty the Trash of templates",
+			"ability": null,
+			"command": null,
+			"note": "Delete each one with delete-template"
+		},
+		{
+			"screen": "Templates",
+			"action": "Restore the starter templates",
+			"ability": "events-certificates/restore-starter-templates",
+			"command": null
+		},
+		{
+			"screen": "Templates",
+			"action": "Open a template by its name",
+			"ability": "events-certificates/get-template",
+			"command": null,
+			"note": "Palette: Open template: <name> (a search, not a fixed command)"
+		},
+		{
+			"screen": "Templates",
+			"action": "Quick Edit a template (name, slug, roles)",
+			"ability": "events-certificates/update-template",
+			"command": null,
+			"note": "title, slug, roles"
+		},
+		{
+			"screen": "Editor",
+			"action": "Save the template",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-save"
+		},
+		{
+			"screen": "Editor",
+			"action": "Change one element of a template (a part, by its id)",
+			"ability": "events-certificates/patch-template",
+			"command": null,
+			"note": "An agent's way to change a part without sending the design whole; a person edits the element in the editor"
+		},
+		{
+			"screen": "Editor",
+			"action": "Undo and redo",
+			"ability": null,
+			"command": "evcert/editor-undo",
+			"note": "The editing session's history: an agent writes the whole design"
+		},
+		{
+			"screen": "Editor",
+			"action": "Redo",
+			"ability": null,
+			"command": "evcert/editor-redo",
+			"note": "The editing session's history"
+		},
+		{
+			"screen": "Editor",
+			"action": "Add a block",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-add",
+			"note": "The elements of a design are written whole; see get-design-schema"
+		},
+		{
+			"screen": "Editor",
+			"action": "Add: Text",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-add-text"
+		},
+		{
+			"screen": "Editor",
+			"action": "Add: Line",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-add-line"
+		},
+		{
+			"screen": "Editor",
+			"action": "Add: Rectangle",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-add-rect"
+		},
+		{
+			"screen": "Editor",
+			"action": "Add: Ellipse",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-add-ellipse"
+		},
+		{
+			"screen": "Editor",
+			"action": "Add: Group",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-add-group"
+		},
+		{
+			"screen": "Editor",
+			"action": "Add: Image",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-add-image"
+		},
+		{
+			"screen": "Editor",
+			"action": "Add: SVG",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-add-svg"
+		},
+		{
+			"screen": "Editor",
+			"action": "Add: Logo",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-add-logo"
+		},
+		{
+			"screen": "Editor",
+			"action": "Add: Date of emission",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-add-date-of-emission"
+		},
+		{
+			"screen": "Editor",
+			"action": "Add: Signature",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-add-signature"
+		},
+		{
+			"screen": "Editor",
+			"action": "Add: Verification",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-add-verification"
+		},
+		{
+			"screen": "Editor",
+			"action": "Write or change a text, its fields and its marks",
+			"ability": "events-certificates/update-template",
+			"command": null,
+			"note": "runs and fields in the design"
+		},
+		{
+			"screen": "Editor",
+			"action": "Write a text in another language",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-language-*",
+			"note": "variants[locale]; one palette command per language"
+		},
+		{
+			"screen": "Editor",
+			"action": "Group and ungroup elements",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-group",
+			"note": "group, row, stack or grid (arrange)"
+		},
+		{
+			"screen": "Editor",
+			"action": "Ungroup",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-ungroup"
+		},
+		{
+			"screen": "Editor",
+			"action": "Lock, unlock",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-lock"
+		},
+		{
+			"screen": "Editor",
+			"action": "Rename a block",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-rename"
+		},
+		{
+			"screen": "Editor",
+			"action": "Rename the template",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-rename-template"
+		},
+		{
+			"screen": "Editor",
+			"action": "Add a block before or after another",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-add-before",
+			"alsoCommands": [
+				"evcert/editor-add-after"
+			]
+		},
+		{
+			"screen": "Editor",
+			"action": "Hide, show",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-hide"
+		},
+		{
+			"screen": "Editor",
+			"action": "Align elements",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-align-left",
+			"alsoCommands": [
+				"evcert/editor-align-center",
+				"evcert/editor-align-right",
+				"evcert/editor-align-top",
+				"evcert/editor-align-middle",
+				"evcert/editor-align-bottom"
+			],
+			"note": "Six alignments"
+		},
+		{
+			"screen": "Editor",
+			"action": "Bring to front, send to back",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-front",
+			"alsoCommands": [
+				"evcert/editor-forward",
+				"evcert/editor-backward",
+				"evcert/editor-back"
+			],
+			"note": "The order of the list is the order of the design"
+		},
+		{
+			"screen": "Editor",
+			"action": "Duplicate the selection",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-duplicate"
+		},
+		{
+			"screen": "Editor",
+			"action": "Delete the selection",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-delete"
+		},
+		{
+			"screen": "Editor",
+			"action": "Select all",
+			"ability": null,
+			"command": "evcert/editor-select-all",
+			"note": "Selection is the editing session's"
+		},
+		{
+			"screen": "Editor",
+			"action": "Position (inline start, block start, align, constraints) and dimensions (width, height, text height, content position of a text with a height, rotation, opacity)",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-tab-block",
+			"note": "inline and block (start, width, height, mode, modeStart, modeEnd) and reference in the file; no height is Auto; a text with a height has style.typography.align { text, vertical } (center, bottom) for its content position"
+		},
+		{
+			"screen": "Editor",
+			"action": "Typography: font, size, line height, letter spacing, case",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-tab-block"
+		},
+		{
+			"screen": "Editor",
+			"action": "Color, border, radius, stroke",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-tab-block"
+		},
+		{
+			"screen": "Editor",
+			"action": "Page: size, margin, background",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-tab-design"
+		},
+		{
+			"screen": "Editor",
+			"action": "Colors and theme (light and dark values)",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-tab-design"
+		},
+		{
+			"screen": "Editor",
+			"action": "Preview data of the design",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-tab-design",
+			"note": "sample"
+		},
+		{
+			"screen": "Editor",
+			"action": "Which roles the template applies to",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-tab-design",
+			"note": "roles"
+		},
+		{
+			"screen": "Editor",
+			"action": "See the template as a certificate",
+			"ability": "events-certificates/render-template",
+			"command": "evcert/editor-preview",
+			"note": "html, pdf or png; locale, light or dark, front or back"
+		},
+		{
+			"screen": "Editor",
+			"action": "Dark mode",
+			"ability": "events-certificates/render-template",
+			"command": "evcert/editor-dark",
+			"note": "mode: dark, when Settings offers it"
+		},
+		{
+			"screen": "Editor",
+			"action": "Show the declaration page",
+			"ability": "events-certificates/render-template",
+			"command": "evcert/editor-side",
+			"note": "side: back"
+		},
+		{
+			"screen": "Editor",
+			"action": "Export the template as a file",
+			"ability": "events-certificates/export-template",
+			"command": "evcert/editor-export",
+			"note": "The block markup; a single template is not restricted (ADR 0044)"
+		},
+		{
+			"screen": "Editor",
+			"action": "Export a template with its pictures and fonts (.zip)",
+			"ability": "events-certificates/export-template",
+			"command": "evcert/editor-export-zip",
+			"note": "format: zip; import-template takes the zip; missing_fonts says the families the site lacks (never fetched)"
+		},
+		{
+			"screen": "Editor",
+			"action": "Import a template file",
+			"ability": "events-certificates/import-template",
+			"command": "evcert/editor-import",
+			"note": "A new template, or the one named by id"
+		},
+		{
+			"screen": "Editor",
+			"action": "Clear the design",
+			"ability": "events-certificates/update-template",
+			"command": "evcert/editor-clear"
+		},
+		{
+			"screen": "Editor",
+			"action": "Restore the design",
+			"ability": "events-certificates/restore-starter-templates",
+			"command": "evcert/editor-restore"
+		},
+		{
+			"screen": "Editor",
+			"action": "Zoom and fit the canvas",
+			"ability": null,
+			"command": "evcert/editor-zoom-in",
+			"alsoCommands": [
+				"evcert/editor-zoom-out",
+				"evcert/editor-zoom-100",
+				"evcert/editor-fit-view",
+				"evcert/editor-fit-horizontal",
+				"evcert/editor-fit-vertical"
+			],
+			"note": "A view of the canvas: nothing to do for an agent"
+		},
+		{
+			"screen": "Editor",
+			"action": "Show or hide the List and the settings",
+			"ability": null,
+			"command": "evcert/editor-layers",
+			"note": "A view of the editor"
+		},
+		{
+			"screen": "Editor",
+			"action": "Show or hide the settings panel",
+			"ability": null,
+			"command": "evcert/editor-sidebar",
+			"note": "A view of the editor"
+		},
+		{
+			"screen": "Editor",
+			"action": "Go to another screen",
+			"ability": null,
+			"command": "evcert/editor-go-templates",
+			"alsoCommands": [
+				"evcert/editor-go-certificates",
+				"evcert/editor-go-events",
+				"evcert/editor-go-quick",
+				"evcert/editor-go-settings"
+			],
+			"note": "Navigation"
+		},
+		{
+			"screen": "Settings",
+			"action": "Open the tab: features",
+			"ability": "events-certificates/get-settings",
+			"command": "evcert/admin-settings-features"
+		},
+		{
+			"screen": "Settings",
+			"action": "Open the tab: certificates",
+			"ability": "events-certificates/get-settings",
+			"command": "evcert/admin-settings-certificates"
+		},
+		{
+			"screen": "Settings",
+			"action": "Open the tab: verification",
+			"ability": "events-certificates/get-settings",
+			"command": "evcert/admin-settings-verification"
+		},
+		{
+			"screen": "Settings",
+			"action": "Open the tab: declaration",
+			"ability": "events-certificates/get-settings",
+			"command": "evcert/admin-settings-declaration"
+		},
+		{
+			"screen": "Settings",
+			"action": "Open the tab: data",
+			"ability": "events-certificates/get-settings",
+			"command": "evcert/admin-settings-data"
+		},
+		{
+			"screen": "Settings",
+			"action": "Open the tab: tools",
+			"ability": "events-certificates/get-settings",
+			"command": "evcert/admin-settings-tools"
+		},
+		{
+			"screen": "Settings",
+			"action": "Change a setting",
+			"ability": "events-certificates/update-settings",
+			"command": "evcert/admin-go-settings",
+			"note": "Every setting but delete_data, which is for a person"
+		},
+		{
+			"screen": "Settings",
+			"action": "Say whether data is deleted when the plugin is uninstalled",
+			"ability": null,
+			"command": null,
+			"note": "Human only: an agent can read it, not change it"
+		},
+		{
+			"screen": "Settings",
+			"action": "Change the signature",
+			"ability": "events-certificates/update-settings",
+			"command": null,
+			"note": "signature_svg, remove_signature"
+		},
+		{
+			"screen": "Events",
+			"action": "See the events",
+			"ability": "events-certificates/get-events",
+			"command": "evcert/admin-go-events"
+		},
+		{
+			"screen": "Events",
+			"action": "Make an event",
+			"ability": "events-certificates/create-event",
+			"command": null
+		},
+		{
+			"screen": "Events",
+			"action": "Change an event",
+			"ability": "events-certificates/update-event",
+			"command": null
+		},
+		{
+			"screen": "Events",
+			"action": "Move an event to the Trash",
+			"ability": "events-certificates/trash-event",
+			"command": null
+		},
+		{
+			"screen": "Events",
+			"action": "Restore an event",
+			"ability": "events-certificates/restore-event",
+			"command": null
+		},
+		{
+			"screen": "Events",
+			"action": "Delete an event for good",
+			"ability": "events-certificates/delete-event",
+			"command": null,
+			"note": "Asks for confirm"
+		},
+		{
+			"screen": "Participants",
+			"action": "See the participants of an event",
+			"ability": "events-certificates/get-participants",
+			"command": null
+		},
+		{
+			"screen": "Participants",
+			"action": "Add participants (a list, text or a Meetup CSV)",
+			"ability": "events-certificates/add-participants",
+			"command": null
+		},
+		{
+			"screen": "Participants",
+			"action": "Change a participant",
+			"ability": "events-certificates/update-participant",
+			"command": null
+		},
+		{
+			"screen": "Participants",
+			"action": "Mark attended, no show or registered",
+			"ability": "events-certificates/set-participant-status",
+			"command": null
+		},
+		{
+			"screen": "Participants",
+			"action": "Move participants to the Trash",
+			"ability": "events-certificates/remove-participants",
+			"command": null
+		},
+		{
+			"screen": "Participants",
+			"action": "Restore participants",
+			"ability": "events-certificates/restore-participants",
+			"command": null
+		},
+		{
+			"screen": "Participants",
+			"action": "Issue the certificates",
+			"ability": "events-certificates/issue-certificates",
+			"command": null
+		},
+		{
+			"screen": "Certificates",
+			"action": "See and search the certificates; check a code",
+			"ability": "events-certificates/get-certificates",
+			"command": "evcert/admin-go-certificates"
+		},
+		{
+			"screen": "Certificates",
+			"action": "Revoke a certificate",
+			"ability": "events-certificates/revoke-certificate",
+			"command": null
+		},
+		{
+			"screen": "Certificates",
+			"action": "Correct a certificate",
+			"ability": "events-certificates/correct-certificate",
+			"command": null
+		},
+		{
+			"screen": "Certificates",
+			"action": "Move a certificate to the Trash",
+			"ability": "events-certificates/trash-certificate",
+			"command": null
+		},
+		{
+			"screen": "Certificates",
+			"action": "Restore a certificate",
+			"ability": "events-certificates/restore-certificate",
+			"command": null
+		},
+		{
+			"screen": "Certificates",
+			"action": "Delete a certificate for good",
+			"ability": "events-certificates/delete-certificate",
+			"command": null,
+			"note": "Asks for confirm"
+		},
+		{
+			"screen": "Quick generator",
+			"action": "Make an event and its certificates from a list",
+			"ability": "events-certificates/quick-issue",
+			"command": "evcert/admin-go-quick"
+		},
+		{
+			"screen": "Quick generator",
+			"action": "Import the people of a WordCamp",
+			"ability": "events-certificates/import-wordcamp-people",
+			"command": null,
+			"note": "Only where CampTix (WordCamp.org) is active"
+		},
+		{
+			"screen": "Quick generator",
+			"action": "Import an event of GatherPress",
+			"ability": "events-certificates/import-gatherpress-event",
+			"command": null,
+			"note": "Only where GatherPress is active"
+		},
+		{
+			"screen": "Export and Import",
+			"action": "Export data (JSON)",
+			"ability": "events-certificates/export-data",
+			"command": "evcert/admin-go-export",
+			"note": "The pictures and fonts of a ZIP do not travel"
+		},
+		{
+			"screen": "Export and Import",
+			"action": "Import data (JSON)",
+			"ability": "events-certificates/import-data",
+			"command": "evcert/admin-go-import",
+			"note": "Rewriting and the settings ask for confirm"
+		},
+		{
+			"screen": "Tools",
+			"action": "Make the pages again, the starter templates, tables, addresses, cache",
+			"ability": "events-certificates/run-tool",
+			"command": null
+		},
+		{
+			"screen": "Overview",
+			"action": "See how the site is set up",
+			"ability": "events-certificates/get-overview",
+			"command": null
+		},
+		{
+			"screen": "Overview",
+			"action": "See the design schema",
+			"ability": "events-certificates/get-design-schema",
+			"command": null
+		},
+		{
+			"screen": "Overview",
+			"action": "Check a design without saving",
+			"ability": "events-certificates/validate-design",
+			"command": null
+		}
+	]
+}

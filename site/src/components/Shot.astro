@@ -1,0 +1,23 @@
+---
+// A screenshot of src/assets/screenshots/<id>.webp, responsive. The first one on a page is eager (it is the LCP).
+import { Image } from 'astro:assets';
+import { screenshots } from '@data/screenshots';
+import { localeOf } from '@libs/i18n';
+
+interface Props {
+	id: string;
+	eager?: boolean;
+}
+const { id, eager = false } = Astro.props;
+const files = import.meta.glob< { default: ImageMetadata } >( '../assets/screenshots/*.webp', { eager: true } );
+// The language's own picture (src/assets/i18n/<code>/, from its translation repository) when it has one.
+const translated = import.meta.glob< { default: ImageMetadata } >( '../assets/i18n/*/*.webp', { eager: true } );
+const code = localeOf( Astro.url.pathname ).code;
+const file = translated[ `../assets/i18n/${ code }/${ id }.webp` ] ?? files[ `../assets/screenshots/${ id }.webp` ];
+const shot = screenshots.find( ( item ) => item.id === id );
+---
+{
+	file && (
+		<Image src={ file.default } alt={ shot?.caption ?? '' } widths={ [ 480, 960, 1440 ] } sizes="(min-width: 782px) 40rem, 100vw" loading={ eager ? 'eager' : 'lazy' } fetchpriority={ eager ? 'high' : undefined } format="webp" />
+	)
+}

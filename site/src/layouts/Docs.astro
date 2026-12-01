@@ -1,0 +1,55 @@
+---
+import Base from './Base.astro';
+import { groups, type LocalDoc } from '@libs/docs';
+import { defaultLocale, href as at, localeOf } from '@libs/i18n';
+import { uiOf } from '@libs/strings';
+import { href } from '@libs/site';
+import config from '../../translations.json';
+
+interface Props {
+	doc: LocalDoc;
+}
+const { doc } = Astro.props;
+const locale = localeOf( Astro.url.pathname );
+const english = locale.code === defaultLocale.code;
+const strings = uiOf( locale.code );
+const nav = await groups( locale.code );
+const repo = config.locales.find( ( item ) => item.code === locale.code );
+const group = doc.id.split( '/' )[ 0 ];
+const page = doc.id.split( '/' )[ 1 ];
+const translate = repo && `https://github.com/${ repo.repo }/new/${ repo.ref }/docs/${ group }?filename=${ page }.md`;
+const edit = repo && `https://github.com/${ repo.repo }/edit/${ repo.ref }/docs/${ doc.id }.md`;
+---
+<Base title={ doc.title } description={ doc.description } markdown={ english ? href( `docs/${ doc.id }.md` ) : undefined }>
+	<div class="wrap docs">
+		<aside aria-label={ strings.docs }>
+			{ nav.map( ( item ) => (
+				<>
+					<h2>{ ( strings.docsGroups as Record< string, string > )[ item.title ] ?? item.title }</h2>
+					<ul>
+						{ item.docs.map( ( entry ) => (
+							<li><a href={ at( locale, `docs/${ entry.id }/` ) } aria-current={ entry.id === doc.id ? 'page' : undefined }>{ entry.title }</a></li>
+						) ) }
+					</ul>
+				</>
+			) ) }
+			<h2>{ strings.more }</h2>
+			<ul>
+				<li><a href={ at( locale, 'docs/what-works-where/' ) }>{ strings.whatWorksWhere }</a></li>
+				<li><a href={ href( 'docs/faq/' ) } hreflang="en" lang="en">{ strings.faq }</a></li>
+				<li><a href={ href( 'docs/changelog/' ) } hreflang="en" lang="en">{ strings.changelog }</a></li>
+			</ul>
+		</aside>
+		<article>
+			{ ! english && ! doc.translated && (
+				<p class="notice" role="note" lang={ locale.lang }>{ strings.notTranslated } <a href={ translate }>{ strings.translateIt }</a></p>
+			) }
+			{ ! english && doc.translated && doc.outdated && (
+				<p class="notice" role="note" lang={ locale.lang }>{ strings.outdated } <a href={ href( `docs/${ doc.id }/` ) } hreflang="en" lang="en">{ strings.seeEnglish }</a> · <a href={ edit }>{ strings.editIt }</a></p>
+			) }
+			<h1 lang={ doc.translated ? undefined : 'en' }>{ doc.title }</h1>
+			<div lang={ doc.translated || english ? undefined : 'en' }><slot /></div>
+			{ english && <p class="md-link"><a href={ href( `docs/${ doc.id }.md` ) }>{ strings.viewMarkdown }</a></p> }
+		</article>
+	</div>
+</Base>

@@ -1,0 +1,24 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { groups } from '@libs/docs';
+import { href as at, localeParams, localeOf } from '@libs/i18n';
+import { uiOf } from '@libs/strings';
+
+export const getStaticPaths = localeParams;
+const locale = localeOf( Astro.url.pathname );
+const strings = uiOf( locale.code );
+const nav = await groups( locale.code );
+---
+<Base title={ strings.docs } description={ strings.docsIntro }>
+	<div class="wrap docs" style="display:block">
+		<h1>{ strings.docs }</h1>
+		{ nav.map( ( group ) => (
+			<section>
+				<h2>{ ( strings.docsGroups as Record< string, string > )[ group.title ] ?? group.title }</h2>
+				<ul>
+					{ group.docs.map( ( doc ) => <li><a href={ at( locale, `docs/${ doc.id }/` ) } lang={ doc.translated ? undefined : 'en' }>{ doc.title }</a> — { doc.description }</li> ) }
+				</ul>
+			</section>
+		) ) }
+	</div>
+</Base>

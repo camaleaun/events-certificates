@@ -1,0 +1,70 @@
+{
+	"generator@en": {
+		"commit": "initial",
+		"at": "2026-11-30"
+	},
+	"participants@en": {
+		"commit": "initial",
+		"at": "2026-11-30"
+	},
+	"certificates@en": {
+		"commit": "initial",
+		"at": "2026-11-30"
+	},
+	"editor@en": {
+		"commit": "initial",
+		"at": "2026-12-01"
+	},
+	"editor-selection@en": {
+		"commit": "initial",
+		"at": "2026-12-01"
+	},
+	"export@en": {
+		"commit": "initial",
+		"at": "2026-11-30"
+	},
+	"settings@en": {
+		"commit": "initial",
+		"at": "2026-11-30"
+	},
+	"quick-admin@en": {
+		"commit": "initial",
+		"at": "2026-11-30"
+	},
+	"public-generator@en": {
+		"commit": "initial",
+		"at": "2026-11-30"
+	},
+	"events@en": {
+		"commit": "initial",
+		"at": "2026-11-30"
+	},
+	"gp-events@en": {
+		"commit": "initial",
+		"at": "2026-11-30"
+	},
+	"gp-participants@en": {
+		"commit": "initial",
+		"at": "2026-11-30"
+	},
+	"gp-settings@en": {
+		"commit": "initial",
+		"at": "2026-11-30"
+	},
+	"gp-certificates@en": {
+		"commit": "initial",
+		"at": "2026-11-30"
+	},
+	"editor-inner-blocks@en": {
+		"commit": "initial",
+		"at": "2026-12-01"
+	},
+	"editor-svg-code@en": {
+		"commit": "initial",
+		"at": "2026-12-01"
+	},
+	"editor-text-tags@en": {
+		"commit": "initial",
+		"at": "2026-12-01"
+	}
+}
