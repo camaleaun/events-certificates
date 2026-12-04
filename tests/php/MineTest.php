@@ -126,6 +126,19 @@ class MineTest extends Test_Case {
 			)[0]
 		);
 		delete_option( Mine\OPTION );
+		// The site may already have the page (wp-env makes it while it sets the site up, as an administrator opening the admin
+		// would): the test starts from a site without it (the transaction brings it back).
+		foreach ( get_posts(
+			array(
+				'post_type'   => 'page',
+				'post_status' => 'any',
+				'name'        => Mine\slug(),
+				'numberposts' => -1,
+				'fields'      => 'ids',
+			)
+		) as $page ) {
+			wp_delete_post( (int) $page, true );
+		}
 		Mine\ensure_page();
 		$id = (int) get_option( Mine\OPTION );
 		$this->assertGreaterThan( 0, $id );
