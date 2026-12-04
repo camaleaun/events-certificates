@@ -294,7 +294,7 @@ class ExportAssetsTest extends Test_Case {
 			),
 			'Nothing is added to the Font Library.'
 		);
-		$this->assertStringContainsString( '/uploads/events-certificates/fonts/Demo', Fonts\css( false ), 'The browser loads it from there.' );
+		$this->assertStringContainsString( \EventsCertificate\Storage\url( 'fonts' ) . '/Demo', Fonts\css( false ), 'The browser loads it from there (uploads/sites/N/… on a subsite).' );
 
 		$made = get_posts(
 			array(
