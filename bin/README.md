@@ -3,6 +3,7 @@
 | File | What it does |
 |---|---|
 | `plugin-check.sh` | Runs Plugin Check on what ships (the files `.distignore` leaves out are left out of the check). |
+| `plugin-check-zip.sh` | Plugin Check of the release zip installed on a site, with no option: fails on any item, third-party code included (`--wp-env` in CI). |
 | `package.sh` | Makes the release zip from HEAD: `git archive` plus the folders the build makes (`build*/`, `assets/css`, `assets/js`, `assets/third-party`, `includes/third-party`), without source maps. |
 | `install.sh` | After cloning: composer and npm packages, the third-party libraries and the build. |
 | `deps.php`, `deps-lib.php` | `wp --require=bin/deps.php evcert deps`: copies the runtime packages of `composer.lock` into `includes/third-party/` under the `EventsCertificate\Vendor\` prefix, with their autoloader (tested by `DepsTest`). |
@@ -17,8 +18,15 @@
 
 Not in git: `includes/third-party/` (PHP) and `assets/third-party/` (JS) are made by `bin/install.sh`, or one by one:
 `wp --require=bin/deps.php evcert deps` and `node bin/third-party-js.mjs`. The PHP ones are the runtime packages of
-`composer.lock`, renamed under `EventsCertificate\Vendor\`; the few changes a library needs besides its names are listed
-in `evcert_deps_patches()` and stop the build if the line they change is gone (see `docs/decisions/0032-third-party-libraries.md`).
+`composer.lock`, renamed under `EventsCertificate\Vendor\`; the changes a library needs are patches in `patches/composer/`
+(applied by composer-patches in `vendor/`; a stale one stops `composer install`) and `patches/npm/` (applied to the copy by
+`bin/third-party-js.mjs`); see `docs/decisions/0107-third-party-libraries-are-patched-to-pass-plugin-check.md`.
+
+To make a patch again after a library update: take the package's line out of `extra.patches`, `composer reinstall <package>`,
+`git -C vendor/<package> init -q && git -C vendor/<package> add -A && git -C vendor/<package> commit -qm base`, apply the old patch
+(`patch -p1 --merge < patches/composer/<file>`), fix what did not apply, `git -C vendor/<package> diff > patches/composer/<file>`,
+`rm -rf vendor/<package>/.git`, put the line back and `composer install`; then `composer phpcs:third-party` and
+`bin/plugin-check-zip.sh` must find nothing.
 Updating a library is `composer update <package>` (or `npm install --save-exact <package>@<version>` and the version in
 `bin/third-party-js.mjs` and `includes/quick-generator.php`), then the commands above and the tests.
 

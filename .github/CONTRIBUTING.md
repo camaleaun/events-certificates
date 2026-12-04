@@ -48,7 +48,7 @@ gh pr create --base trunk           # squash-merged: one commit per change
   (then restart the site). After a run and before each commit read `wp-content/debug.log` of the sites you touched
   (`grep -i "events-certificates\|PHP \(Warning\|Notice\|Deprecated\|Fatal\)"`): nothing of the plugin's may be there. No file
   means nothing was logged. With `WP_DEBUG` on, the tests turn notices (such as core's "incorrect usage") into errors.
-- Plugin Check on what ships: `bin/plugin-check.sh studio wp` from the site root (or `wp`).
+- Plugin Check on what ships: `bin/plugin-check.sh studio wp` from the site root (or `wp`); and on the release zip installed on a clean site, with no option: `bin/plugin-check-zip.sh <zip> studio wp` (nothing may be listed, third-party code included; docs/decisions/0107).
 
 ## Changelog entries
 

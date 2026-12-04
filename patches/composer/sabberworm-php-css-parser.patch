@@ -1,0 +1,451 @@
+--- a/src/OutputFormatter.php
++++ b/src/OutputFormatter.php
+@@ -67,7 +67,7 @@
+                 $spaceString = $this->outputFormat->getSpaceAfterListArgumentSeparator();
+                 break;
+             default:
+-                throw new \InvalidArgumentException("Unknown space type: $name", 1740049248);
++                throw new \InvalidArgumentException(esc_html( "Unknown space type: $name" ), 1740049248);
+         }
+ 
+         return $this->prepareSpace($spaceString);
+--- a/src/CSSList/CSSList.php
++++ b/src/CSSList/CSSList.php
+@@ -97,7 +97,7 @@
+         }
+         $list->addComments($comments);
+         if (!$isRoot && !$usesLenientParsing) {
+-            throw new SourceException('Unexpected end of document', $parserState->currentLine());
++            throw new SourceException('Unexpected end of document', (int) ( $parserState->currentLine() ));
+         }
+     }
+ 
+@@ -122,7 +122,7 @@
+                         '@charset may only occur in root document',
+                         '',
+                         'custom',
+-                        $parserState->currentLine()
++                        (int) ( $parserState->currentLine() )
+                     );
+                 }
+                 if (\count($list->getContents()) > 0) {
+@@ -130,7 +130,7 @@
+                         '@charset must be the first parseable token in a document',
+                         '',
+                         'custom',
+-                        $parserState->currentLine()
++                        (int) ( $parserState->currentLine() )
+                     );
+                 }
+                 $parserState->setCharset($atRule->getCharset());
+@@ -142,7 +142,7 @@
+                     $parserState->consume(1);
+                     return self::parseListItem($parserState, $list);
+                 } else {
+-                    throw new SourceException('Unopened {', $parserState->currentLine());
++                    throw new SourceException('Unopened {', (int) ( $parserState->currentLine() ));
+                 }
+             } else {
+                 // End of list
+@@ -199,14 +199,14 @@
+             }
+             $parserState->consumeUntil([';', ParserState::EOF], true, true);
+             if ($prefix !== null && !\is_string($prefix)) {
+-                throw new UnexpectedTokenException('Wrong namespace prefix', $prefix, 'custom', $identifierLineNumber);
++                throw new UnexpectedTokenException('Wrong namespace prefix', esc_html( $prefix ), 'custom', (int) ( $identifierLineNumber ));
+             }
+             if (!($url instanceof CSSString || $url instanceof URL)) {
+                 throw new UnexpectedTokenException(
+                     'Wrong namespace url of invalid type',
+-                    $url,
++                    esc_html( $url ),
+                     'custom',
+-                    $identifierLineNumber
++                    (int) ( $identifierLineNumber )
+                 );
+             }
+             return new CSSNamespace($url, $prefix, $identifierLineNumber);
+@@ -222,7 +222,7 @@
+                 if ($parserState->getSettings()->usesLenientParsing()) {
+                     return null;
+                 } else {
+-                    throw new SourceException('Unmatched brace count in media query', $parserState->currentLine());
++                    throw new SourceException('Unmatched brace count in media query', (int) ( $parserState->currentLine() ));
+                 }
+             }
+             $useRuleSet = true;
+@@ -372,8 +372,8 @@
+             if (!($selector instanceof Selector)) {
+                 if (!Selector::isValid($selector)) {
+                     throw new UnexpectedTokenException(
+-                        "Selector did not match '" . Selector::SELECTOR_VALIDATION_RX . "'.",
+-                        $selector,
++                        esc_html( "Selector did not match '" . Selector::SELECTOR_VALIDATION_RX . "'." ),
++                        esc_html( $selector ),
+                         'custom'
+                     );
+                 }
+--- a/src/Parsing/ParserState.php
++++ b/src/Parsing/ParserState.php
+@@ -109,11 +109,11 @@
+     public function parseIdentifier(bool $ignoreCase = true): string
+     {
+         if ($this->isEnd()) {
+-            throw new UnexpectedEOFException('', '', 'identifier', $this->lineNumber);
++            throw new UnexpectedEOFException('', '', 'identifier', (int) ( $this->lineNumber ));
+         }
+         $result = $this->parseCharacter(true);
+         if ($result === null) {
+-            throw new UnexpectedTokenException('', $this->peek(5), 'identifier', $this->lineNumber);
++            throw new UnexpectedTokenException('', esc_html( $this->peek(5) ), 'identifier', (int) ( $this->lineNumber ));
+         }
+         while (!$this->isEnd() && ($character = $this->parseCharacter(true)) !== null) {
+             $matchResult = \preg_match('/[a-zA-Z0-9\\x{00A0}-\\x{FFFF}_-]/Sux', $character);
+@@ -285,10 +285,10 @@
+             $length = $this->strlen($value);
+             if (!$this->streql($this->substr($this->currentPosition, $length), $value)) {
+                 throw new UnexpectedTokenException(
+-                    $value,
+-                    $this->peek(\max($length, 5)),
++                    esc_html( $value ),
++                    esc_html( $this->peek(\max($length, 5)) ),
+                     'literal',
+-                    $this->lineNumber
++                    (int) ( $this->lineNumber )
+                 );
+             }
+ 
+@@ -297,7 +297,7 @@
+             $result = $value;
+         } else {
+             if ($this->currentPosition + $value > \count($this->characters)) {
+-                throw new UnexpectedEOFException((string) $value, $this->peek(5), 'count', $this->lineNumber);
++                throw new UnexpectedEOFException(esc_html( (string) $value ), esc_html( $this->peek(5) ), 'count', (int) ( $this->lineNumber ));
+             }
+ 
+             $result = $this->substr($this->currentPosition, $value);
+@@ -346,7 +346,7 @@
+             throw new \RuntimeException('The CSS is not valid UTF-8.', 1787112622);
+         }
+         if ($matchResult !== 1) {
+-            throw new UnexpectedTokenException($expression, $this->peek(5), 'expression', $this->lineNumber);
++            throw new UnexpectedTokenException(esc_html( $expression ), esc_html( $this->peek(5) ), 'expression', (int) ( $this->lineNumber ));
+         }
+ 
+         return $this->consume($matches[0][0]);
+@@ -419,10 +419,10 @@
+ 
+         $this->currentPosition = $start;
+         throw new UnexpectedEOFException(
+-            'One of ("' . \implode('","', $stopCharacters) . '")',
+-            $this->peek(5),
++            esc_html( 'One of ("' . \implode('","', $stopCharacters) . '")' ),
++            esc_html( $this->peek(5) ),
+             'search',
+-            $this->lineNumber
++            (int) ( $this->lineNumber )
+         );
+     }
+ 
+--- a/src/Property/Selector.php
++++ b/src/Property/Selector.php
+@@ -143,9 +143,9 @@
+         if (!\in_array($parserState->peek(), ['{', '}', ',', ''], true)) {
+             throw new UnexpectedTokenException(
+                 '`,`, `{`, `}` or EOF',
+-                $parserState->peek(5),
++                esc_html( $parserState->peek(5) ),
+                 'literal',
+-                $parserState->currentLine()
++                (int) ( $parserState->currentLine() )
+             );
+         }
+ 
+@@ -199,7 +199,7 @@
+         if (!$parserState->isEnd()) {
+             throw new UnexpectedTokenException(
+                 'EOF',
+-                $parserState->peek(5),
++                esc_html( $parserState->peek(5) ),
+                 'literal'
+             );
+         }
+--- a/src/Property/Selector/Combinator.php
++++ b/src/Property/Selector/Combinator.php
+@@ -53,9 +53,9 @@
+         } else {
+             throw new UnexpectedTokenException(
+                 'combinator',
+-                $nextToken,
++                esc_html( $nextToken ),
+                 'literal',
+-                $parserState->currentLine()
++                (int) ( $parserState->currentLine() )
+             );
+         }
+ 
+@@ -78,7 +78,7 @@
+     public function setValue(string $value): void
+     {
+         if (!\in_array($value, [' ', '>', '+', '~'], true)) {
+-            throw new \UnexpectedValueException('`' . $value . '` is not a valid selector combinator.');
++            throw new \UnexpectedValueException(esc_html( '`' . $value . '` is not a valid selector combinator.' ));
+         }
+ 
+         $this->value = $value;
+--- a/src/Property/Selector/CompoundSelector.php
++++ b/src/Property/Selector/CompoundSelector.php
+@@ -135,7 +135,7 @@
+                                 'anything but',
+                                 ')',
+                                 'literal',
+-                                $parserState->currentLine()
++                                (int) ( $parserState->currentLine() )
+                             );
+                         }
+                         --$functionNestingLevel;
+@@ -148,7 +148,7 @@
+                                 'anything but',
+                                 '[',
+                                 'literal',
+-                                $parserState->currentLine()
++                                (int) ( $parserState->currentLine() )
+                             );
+                         }
+                         $isWithinAttribute = true;
+@@ -161,7 +161,7 @@
+                                 'anything but',
+                                 ']',
+                                 'literal',
+-                                $parserState->currentLine()
++                                (int) ( $parserState->currentLine() )
+                             );
+                         }
+                         $isWithinAttribute = false;
+@@ -198,27 +198,27 @@
+         }
+ 
+         if ($functionNestingLevel !== 0) {
+-            throw new UnexpectedTokenException(')', $nextCharacter, 'literal', $parserState->currentLine());
++            throw new UnexpectedTokenException(')', esc_html( $nextCharacter ), 'literal', (int) ( $parserState->currentLine() ));
+         }
+         if (\is_string($stringWrapperCharacter)) {
+             throw new UnexpectedTokenException(
+-                $stringWrapperCharacter,
+-                $nextCharacter,
++                esc_html( $stringWrapperCharacter ),
++                esc_html( $nextCharacter ),
+                 'literal',
+-                $parserState->currentLine()
++                (int) ( $parserState->currentLine() )
+             );
+         }
+ 
+         $value = \implode('', $selectorParts);
+         if ($value === '') {
+-            throw new UnexpectedTokenException('selector', $nextCharacter, 'literal', $parserState->currentLine());
++            throw new UnexpectedTokenException('selector', esc_html( $nextCharacter ), 'literal', (int) ( $parserState->currentLine() ));
+         }
+         if (!self::isValid($value)) {
+             throw new UnexpectedTokenException(
+                 'Selector component is not valid:',
+-                '`' . $value . '`',
++                esc_html( '`' . $value . '`' ),
+                 'custom',
+-                $parserState->currentLine()
++                (int) ( $parserState->currentLine() )
+             );
+         }
+ 
+@@ -241,7 +241,7 @@
+     public function setValue(string $value): void
+     {
+         if (!self::isValid($value)) {
+-            throw new \UnexpectedValueException('`' . $value . '` is not a valid compound selector.');
++            throw new \UnexpectedValueException(esc_html( '`' . $value . '` is not a valid compound selector.' ));
+         }
+ 
+         $this->value = $value;
+--- a/src/Rule/Rule.php
++++ b/src/Rule/Rule.php
+@@ -4,12 +4,18 @@
+ 
+ namespace Sabberworm\CSS\Rule;
+ 
++// Opened directly, it does nothing; Composer's autoloader (development, tests) loads it before WordPress for its alias.
++if ( ! defined( 'ABSPATH' ) ) {
++    if ( ! \class_exists( \Composer\Autoload\ClassLoader::class, false ) ) {
++        exit;
++    }
++}
++
+ use Sabberworm\CSS\Property\Declaration;
+ 
+ // @phpstan-ignore function.impossibleType
+ if (!\class_exists(Rule::class, false) && !\interface_exists(Rule::class, false)) {
+-    $aliasWasCreated = \class_alias(Declaration::class, Rule::class);
+-    \assert($aliasWasCreated);
++    \class_alias(Declaration::class, Rule::class);
+     // The test is expected to evaluate to false,
+     // but allows for the deprecation notice to be picked up by IDEs like PHPStorm.
+     // @phpstan-ignore function.impossibleType, booleanNot.alwaysTrue, booleanAnd.alwaysTrue
+--- a/src/RuleSet/DeclarationBlock.php
++++ b/src/RuleSet/DeclarationBlock.php
+@@ -113,7 +113,7 @@
+                 // Rethrow with a more useful message, that also includes the selector(s) string that was passed.
+                 throw new UnexpectedTokenException(
+                     'Selector(s) string is not valid.',
+-                    $selectors,
++                    esc_html( $selectors ),
+                     'custom'
+                 );
+             }
+@@ -125,8 +125,8 @@
+                 if ($list === null || !($list instanceof KeyFrame)) {
+                     if (!Selector::isValid($selector)) {
+                         throw new UnexpectedTokenException(
+-                            "Selector did not match '" . Selector::SELECTOR_VALIDATION_RX . "'.",
+-                            $selector,
++                            esc_html( "Selector did not match '" . Selector::SELECTOR_VALIDATION_RX . "'." ),
++                            esc_html( $selector ),
+                             'custom'
+                         );
+                     }
+@@ -134,8 +134,8 @@
+                 } else {
+                     if (!KeyframeSelector::isValid($selector)) {
+                         throw new UnexpectedTokenException(
+-                            "Selector did not match '" . KeyframeSelector::SELECTOR_VALIDATION_RX . "'.",
+-                            $selector,
++                            esc_html( "Selector did not match '" . KeyframeSelector::SELECTOR_VALIDATION_RX . "'." ),
++                            esc_html( $selector ),
+                             'custom'
+                         );
+                     }
+@@ -255,7 +255,7 @@
+             // If all the selectors have been removed, this declaration block becomes invalid
+             throw new OutputException(
+                 'Attempt to print declaration block with missing selector',
+-                $this->getLineNumber()
++                (int) ( $this->getLineNumber() )
+             );
+         }
+         $result .= $outputFormat->getContentBeforeDeclarationBlock();
+--- a/src/RuleSet/RuleContainer.php
++++ b/src/RuleSet/RuleContainer.php
+@@ -4,10 +4,16 @@
+ 
+ namespace Sabberworm\CSS\RuleSet;
+ 
++// Opened directly, it does nothing; Composer's autoloader (development, tests) loads it before WordPress for its alias.
++if ( ! defined( 'ABSPATH' ) ) {
++    if ( ! \class_exists( \Composer\Autoload\ClassLoader::class, false ) ) {
++        exit;
++    }
++}
++
+ // @phpstan-ignore function.impossibleType
+ if (!\class_exists(RuleContainer::class, false) && !\interface_exists(RuleContainer::class, false)) {
+-    $aliasWasCreated = \class_alias(DeclarationList::class, RuleContainer::class);
+-    \assert($aliasWasCreated);
++    \class_alias(DeclarationList::class, RuleContainer::class);
+     // The test is expected to evaluate to false,
+     // but allows for the deprecation notice to be picked up by IDEs like PHPStorm.
+     // @phpstan-ignore function.impossibleType, booleanNot.alwaysTrue, booleanAnd.alwaysTrue
+--- a/src/Value/CSSString.php
++++ b/src/Value/CSSString.php
+@@ -71,8 +71,8 @@
+                 $content = $parserState->parseCharacter(false);
+                 if ($content === null) {
+                     throw new SourceException(
+-                        "Non-well-formed quoted string {$parserState->peek(3)}",
+-                        $parserState->currentLine()
++                        esc_html( "Non-well-formed quoted string {$parserState->peek(3)}" ),
++                        (int) ( $parserState->currentLine() )
+                     );
+                 }
+                 $result .= $content;
+--- a/src/Value/CalcFunction.php
++++ b/src/Value/CalcFunction.php
+@@ -25,10 +25,10 @@
+         $function = $parserState->parseIdentifier();
+         if ($parserState->peek() !== '(') {
+             // Found ; or end of line before an opening bracket
+-            throw new UnexpectedTokenException('(', $parserState->peek(), 'literal', $parserState->currentLine());
++            throw new UnexpectedTokenException('(', esc_html( $parserState->peek() ), 'literal', (int) ( $parserState->currentLine() ));
+         } elseif ($function !== 'calc') {
+             // Found invalid calc definition. Example calc (...
+-            throw new UnexpectedTokenException('calc', $function, 'literal', $parserState->currentLine());
++            throw new UnexpectedTokenException('calc', esc_html( $function ), 'literal', (int) ( $parserState->currentLine() ));
+         }
+         $parserState->consume('(');
+         $calcRuleValueList = new CalcRuleValueList($parserState->currentLine());
+@@ -65,10 +65,10 @@
+                         \assert(\is_int($matchResultAfter));
+                         if ($matchResultBefore !== 1 || $matchResultAfter !== 1) {
+                             throw new UnexpectedTokenException(
+-                                " {$parserState->peek()} ",
+-                                $parserState->peek(1, -1) . $parserState->peek(2),
++                                esc_html( " {$parserState->peek()} " ),
++                                esc_html( $parserState->peek(1, -1) . $parserState->peek(2) ),
+                                 'literal',
+-                                $parserState->currentLine()
++                                (int) ( $parserState->currentLine() )
+                             );
+                         }
+                     }
+@@ -78,12 +78,12 @@
+                     throw new UnexpectedTokenException(
+                         \sprintf(
+                             'Next token was expected to be an operand of type %s. Instead "%s" was found.',
+-                            \implode(', ', $operators),
+-                            $parserState->peek()
++                            esc_html( \implode(', ', $operators) ),
++                            esc_html( $parserState->peek() )
+                         ),
+                         '',
+                         'custom',
+-                        $parserState->currentLine()
++                        (int) ( $parserState->currentLine() )
+                     );
+                 }
+             }
+--- a/src/Value/Color.php
++++ b/src/Value/Color.php
+@@ -73,9 +73,9 @@
+         } else {
+             throw new UnexpectedTokenException(
+                 'Invalid hex color value',
+-                $hexValue,
++                esc_html( $hexValue ),
+                 'custom',
+-                $parserState->currentLine()
++                (int) ( $parserState->currentLine() )
+             );
+         }
+ 
+@@ -155,7 +155,7 @@
+                         'Color function with no arguments',
+                         '',
+                         'custom',
+-                        $parserState->currentLine()
++                        (int) ( $parserState->currentLine() )
+                     );
+                 }
+                 $isLegacySyntax = $parserState->comes(',');
+--- a/src/Value/Value.php
++++ b/src/Value/Value.php
+@@ -98,10 +98,10 @@
+         }
+         if (!isset($stack[0])) {
+             throw new UnexpectedTokenException(
+-                " {$parserState->peek()} ",
+-                $parserState->peek(1, -1) . $parserState->peek(2),
++                esc_html( " {$parserState->peek()} " ),
++                esc_html( $parserState->peek(1, -1) . $parserState->peek(2) ),
+                 'literal',
+-                $parserState->currentLine()
++                (int) ( $parserState->currentLine() )
+             );
+         }
+         return $stack[0];

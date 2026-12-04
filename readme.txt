@@ -156,7 +156,7 @@ Sensei's certificates extension, [Sensei Certificates](https://github.com/woocom
 * jsPDF 4.2.1 (MIT), JSZip 3.10.1 (MIT or GPL-3.0-or-later) and SheetJS Community Edition 0.20.3 (Apache-2.0), in `assets/third-party/`: the generator's PDF, ZIP and spreadsheet reading in the browser. They are plugin files; nothing is loaded from a CDN.
 * Lucide icons (ISC), redrawn as filled shapes, in `assets/images/tutorial-step-image/icons/`: the Generator's step by step.
 
-The PHP libraries are copied into `includes/third-party/` with their own namespace (`EventsCertificate\Vendor\…`), so they don't clash with other plugins.
+The PHP libraries are copied into `includes/third-party/` with their own namespace (`EventsCertificate\Vendor\…`), so they don't clash with other plugins, and with small changes so they pass Plugin Check (escaped messages, direct-access guards); each changed library has a README.md that lists them.
 
 == Screenshots ==
 
@@ -194,6 +194,7 @@ The PHP libraries are copied into `includes/third-party/` with their own namespa
 * Fixed: the names of the site's languages come from the site itself; the plugin makes no request to WordPress.org.
 * Fixed: jsPDF 4.2.1 and SheetJS 0.20.3.
 * Fixed: notices only on Plugins and the plugin's own screens, and a clear message when a PHP extension the PDF needs (dom, mbstring, iconv) is missing.
+* Fixed: the bundled libraries pass Plugin Check too (escaped messages, direct-access guards), so a check of the installed plugin lists nothing.
 
 == Upgrade Notice ==
 

@@ -1,0 +1,77 @@
+--- a/src/HTML5.php
++++ b/src/HTML5.php
+@@ -204,7 +204,7 @@
+             $stream = $file;
+             $close = false;
+         } else {
+-            $stream = fopen($file, 'wb');
++            $stream = fopen($file, 'wb'); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- a stream the caller gives (or php://temp), not a file of WordPress; WP_Filesystem has no streams.
+         }
+         $options = array_merge($this->defaultOptions, $options);
+         $rules = new OutputRules($stream, $options);
+@@ -216,7 +216,7 @@
+          */
+         $rules->unsetTraverser();
+         if ($close) {
+-            fclose($stream);
++            fclose($stream); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- a stream the caller gives (or php://temp), not a file of WordPress; WP_Filesystem has no streams.
+         }
+     }
+ 
+@@ -233,12 +233,12 @@
+      */
+     public function saveHTML($dom, $options = array())
+     {
+-        $stream = fopen('php://temp', 'wb');
++        $stream = fopen('php://temp', 'wb'); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- a stream the caller gives (or php://temp), not a file of WordPress; WP_Filesystem has no streams.
+         $this->save($dom, $stream, array_merge($this->defaultOptions, $options));
+ 
+         $html = stream_get_contents($stream, -1, 0);
+ 
+-        fclose($stream);
++        fclose($stream); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- a stream the caller gives (or php://temp), not a file of WordPress; WP_Filesystem has no streams.
+ 
+         return $html;
+     }
+--- a/src/HTML5/Parser/Scanner.php
++++ b/src/HTML5/Parser/Scanner.php
+@@ -54,7 +54,7 @@
+     public function __construct($data, $encoding = 'UTF-8')
+     {
+         if ($data instanceof InputStream) {
+-            @trigger_error('InputStream objects are deprecated since version 2.4 and will be removed in 3.0. Use strings instead.', E_USER_DEPRECATED);
++            @trigger_error('InputStream objects are deprecated since version 2.4 and will be removed in 3.0. Use strings instead.', E_USER_DEPRECATED); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_trigger_error -- a silenced deprecation of the library's own API; dompdf never takes this path.
+             $data = (string) $data;
+         }
+ 
+--- a/src/HTML5/Parser/Tokenizer.php
++++ b/src/HTML5/Parser/Tokenizer.php
+@@ -1031,7 +1031,7 @@
+      */
+     protected function sequenceMatches($sequence, $caseSensitive = true)
+     {
+-        @trigger_error(__METHOD__ . ' method is deprecated since version 2.4 and will be removed in 3.0. Use Scanner::sequenceMatches() instead.', E_USER_DEPRECATED);
++        @trigger_error(__METHOD__ . ' method is deprecated since version 2.4 and will be removed in 3.0. Use Scanner::sequenceMatches() instead.', E_USER_DEPRECATED); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_trigger_error -- a silenced deprecation of the library's own API; dompdf never takes this path.
+ 
+         return $this->scanner->sequenceMatches($sequence, $caseSensitive);
+     }
+--- a/src/HTML5/Serializer/OutputRules.php
++++ b/src/HTML5/Serializer/OutputRules.php
+@@ -457,7 +457,7 @@
+      */
+     protected function wr($text)
+     {
+-        fwrite($this->out, (string) $text);
++        fwrite($this->out, (string) $text); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- a stream the caller gives (or php://temp), not a file of WordPress; WP_Filesystem has no streams.
+ 
+         return $this;
+     }
+@@ -469,7 +469,7 @@
+      */
+     protected function nl()
+     {
+-        fwrite($this->out, PHP_EOL);
++        fwrite($this->out, PHP_EOL); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- a stream the caller gives (or php://temp), not a file of WordPress; WP_Filesystem has no streams.
+ 
+         return $this;
+     }

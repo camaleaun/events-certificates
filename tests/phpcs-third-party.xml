@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!--
+	The third-party libraries as they ship (includes/third-party, made by bin/deps.php from vendor/ patched by patches/composer):
+	the sniffs Plugin Check reports on them must find nothing (docs/decisions/0107). A library update that brings new items fails
+	`composer phpcs:third-party` (part of composer check) before it reaches a release. The final gate is bin/plugin-check-zip.sh.
+-->
+<ruleset name="Events Certificates third-party">
+	<file>../includes/third-party</file>
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+	<!-- Like Plugin Check: errors, and unprefixed globals (made errors here). This repo's WPCS reports trigger_error() where Plugin Check's does not, so that one is left to bin/plugin-check-zip.sh. -->
+	<arg name="warning-severity" value="0"/>
+	<rule ref="WordPress.Security.EscapeOutput"/>
+	<rule ref="WordPress.WP.AlternativeFunctions"/>
+	<rule ref="WordPress.PHP.DevelopmentFunctions"/>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="evcert"/>
+				<element value="events_certificates"/>
+				<element value="EventsCertificate"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound"><type>error</type></rule>
+</ruleset>

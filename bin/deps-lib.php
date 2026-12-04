@@ -232,7 +232,11 @@ function evcert_deps_declared( string $code ): array {
  */
 function evcert_deps_excluded( string $path ): bool {
 	$path = ltrim( str_replace( '\\', '/', $path ), '/' );
-	if ( preg_match( '#(^|/)(tests?|docs?|examples?|bin|\.idea|\.github|\.git)(/|$)#i', $path ) ) {
+	if ( preg_match( '#(^|/)(tests?|docs?|examples?|bin)(/|$)#i', $path ) ) {
+		return true;
+	}
+	// No hidden file or folder ships (Plugin Check: hidden files), and composer-patches' PATCHES.txt is replaced by a README.md.
+	if ( preg_match( '#(^|/)\.#', $path ) || preg_match( '#(^|/)PATCHES\.txt$#', $path ) ) {
 		return true;
 	}
 	// The drawing package's TypeScript twin, its editor and its fixtures are for the editor's build and tests, not for the PHP that runs (Plugin Check: no application files).
@@ -272,6 +276,7 @@ function evcert_deps_autoload_source( array $classmap, array $files ): string {
 		. " *\n"
 		. " * @package EventsCertificate\n"
 		. " */\n\n"
+		. "defined( 'ABSPATH' ) || exit;\n\n"
 		. "spl_autoload_register(\n"
 		. "\tstatic function ( \$class ) {\n"
 		. "\t\tstatic \$map = array(\n"
@@ -286,21 +291,28 @@ function evcert_deps_autoload_source( array $classmap, array $files ): string {
 }
 
 /**
- * The few changes a library needs besides its names, by "<package>/<file>": each is array( from, to ). They
- * must match exactly: a library that changes the line fails the build, so the change is looked at.
+ * The README.md written into a library changed by patches/composer (composer-patches applies them in vendor/ before the copy): what
+ * was changed and why, in plain text, with the files each patch touches. It is also the notice of modification of the LGPL libraries.
  *
- * @return array<string, array<int, array{0: string, 1: string}>>
+ * @param string                $name    Package.
+ * @param string                $version Version.
+ * @param array<string, string> $patches Description => path of the patch file.
+ * @return string
  */
-function evcert_deps_patches(): array {
-	return array(
-		// The font type is the namespace segment before the class, wherever the namespace starts.
-		'dompdf/php-font-lib/src/FontLib/TrueType/File.php' => array(
-			array(
-				"\$class_parts = explode(\"\\\\\", get_class(\$this));\n    return \$class_parts[1];",
-				"\$class_parts = explode(\"\\\\\", get_class(\$this));\n    return \$class_parts[count(\$class_parts) - 2];",
-			),
-		),
-	);
+function evcert_deps_readme( string $name, string $version, array $patches ): string {
+	$text = "# $name $version, changed for Events Certificates\n\n"
+		. "This copy of $name is the one Composer installs, with its namespaces renamed under " . EVCERT_DEPS_PREFIX . " and the changes\n"
+		. "below, so that it passes Plugin Check inside a WordPress plugin. The patches are in the plugin's repository, patches/composer\n"
+		. "(https://github.com/wpbrasil/events-certificates), and docs/decisions/0107 says why each kind of change was made.\n";
+	foreach ( $patches as $description => $file ) {
+		preg_match_all( '#^\+\+\+ b/(\S+)#m', (string) file_get_contents( $file ), $found );
+		$text .= "\n## " . $description . "\n\n" . basename( $file ) . ", files changed:\n\n";
+		foreach ( array_unique( $found[1] ) as $changed ) {
+			$text .= "- $changed\n";
+		}
+	}
+
+	return $text;
 }
 
 /**
@@ -331,7 +343,7 @@ function evcert_deps_remove( string $dir ): void {
  * @param string $vendor Folder Composer installed the packages in.
  * @param string $target Where the copy goes (it is made again from nothing).
  * @return array{packages: string[], files: int, classes: int, map: array<string, string>}
- * @throws RuntimeException When a package is not installed or a patch no longer applies.
+ * @throws RuntimeException When a package is not installed.
  */
 function evcert_deps_build( string $lock, string $vendor, string $target ): array {
 	$data = json_decode( (string) file_get_contents( $lock ), true );
@@ -347,9 +359,21 @@ function evcert_deps_build( string $lock, string $vendor, string $target ): arra
 	}
 	$roots = array_values( array_unique( $roots ) );
 
+	// A Composer plugin (composer-patches) is a build tool, not a library the plugin runs.
+	$packages = array_values(
+		array_filter(
+			$packages,
+			static function ( $package ) {
+				return 'composer-plugin' !== ( $package['type'] ?? '' );
+			}
+		)
+	);
+	// The patches composer.json lists (applied in vendor/ by composer-patches): each changed library gets a README.md.
+	$composer = json_decode( (string) @file_get_contents( dirname( $lock ) . '/composer.json' ), true ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- a lock without its composer.json (tests) has no patches.
+	$listed   = is_array( $composer ) ? (array) ( $composer['extra']['patches'] ?? array() ) : array();
+
 	evcert_deps_remove( $target );
 	mkdir( $target, 0777, true );
-	$patches = evcert_deps_patches();
 	$map     = array();
 	$files   = array();
 	$count   = 0;
@@ -378,12 +402,6 @@ function evcert_deps_build( string $lock, string $vendor, string $target ): arra
 				continue;
 			}
 			$code = evcert_deps_rewrite( (string) file_get_contents( $item->getPathname() ), $roots );
-			foreach ( $patches[ $name . '/' . $relative ] ?? array() as $patch ) {
-				if ( false === strpos( $code, $patch[0] ) ) {
-					throw new RuntimeException( "$name/$relative changed: its patch no longer applies (bin/deps-lib.php, evcert_deps_patches)." );
-				}
-				$code = str_replace( $patch[0], $patch[1], $code );
-			}
 			file_put_contents( $destination, $code );
 			++$count;
 			foreach ( evcert_deps_declared( $code ) as $class ) {
@@ -392,6 +410,13 @@ function evcert_deps_build( string $lock, string $vendor, string $target ): arra
 		}
 		foreach ( (array) ( $package['autoload']['files'] ?? array() ) as $file ) {
 			$files[] = $name . '/' . $file;
+		}
+		if ( ! empty( $listed[ $name ] ) ) {
+			$patch_files = array();
+			foreach ( (array) $listed[ $name ] as $description => $patch ) {
+				$patch_files[ $description ] = dirname( $lock ) . '/' . $patch;
+			}
+			file_put_contents( $target . '/' . $name . '/README.md', evcert_deps_readme( $name, (string) ( $package['version'] ?? '' ), $patch_files ) );
 		}
 	}
 	file_put_contents( $target . '/autoload.php', evcert_deps_autoload_source( $map, $files ) );

@@ -87,6 +87,7 @@ question, what was chosen, what was left out and why, and what follows from it.
 | [0088](0088-resizing-keeps-the-offset-the-anchor-defines.md) | Resizing keeps the offset the anchor defines (center offset, from the end): only the size changes |
 | [0089](0089-grid-is-out-of-the-screens-behind-a-flag.md) | Grid is out of the screens, kept in the code behind the option and filter `evcert_editor_grid` |
 | [0090](0090-a-group-has-typography-its-texts-inherit.md) | A group has typography (and text alignment) that its texts inherit; a block that changes group keeps its look |
+| [0107](0107-third-party-libraries-are-patched-to-pass-plugin-check.md) | Third-party libraries are patched (composer-patches, `patches/npm`) so Plugin Check lists nothing on the installed zip | Accepted |
 
 New decisions get the next number. A decision that is replaced keeps its file,
 with its status changed to "Replaced by NNNN".

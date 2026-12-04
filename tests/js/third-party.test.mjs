@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 import { tmpdir } from 'node:os';
@@ -32,12 +32,37 @@ test( 'jsPDF loads nothing from a CDN, and the others are as published', () => {
 
 test( 'a library that is not the pinned version stops the build', () => {
 	const libs = LIBS.map( ( lib ) => ( { ...lib, version: '9.9.9' } ) );
-	assert.throws( () => copyThirdParty( { root, out: out(), libs } ), /ships 9\.9\.9/ );
+	assert.throws( () => copyThirdParty( { root, out: out(), libs, patchesDir: patchesDir( {} ) } ), /ships 9\.9\.9/ );
 } );
 
+/** A patches/npm folder of a test, with these files. */
+function patchesDir( files ) {
+	const dir = mkdtempSync( join( tmpdir(), 'evcert-npm-patches-' ) );
+	for ( const [ name, entries ] of Object.entries( files ) ) {
+		writeFileSync( join( dir, name ), JSON.stringify( entries ) );
+	}
+	return dir;
+}
+
 test( 'a change that no longer applies stops the build', () => {
-	const libs = LIBS.map( ( lib ) => ( { ...lib, patches: [ [ 'this text is not in the library', '' ] ] } ) );
-	assert.throws( () => copyThirdParty( { root, out: out(), libs } ), /exactly once/ );
+	const dir = patchesDir( { 'jspdf@4.2.1.json': [ { file: 'dist/jspdf.umd.min.js', replace: 'this text is not in the library', with: '', why: 'a test' } ] } );
+	assert.throws( () => copyThirdParty( { root, out: out(), patchesDir: dir } ), /exactly once/ );
+} );
+
+test( 'a patch for a version the plugin does not ship stops the build', () => {
+	const dir = patchesDir( { 'jspdf@9.9.9.json': [ { file: 'dist/jspdf.umd.min.js', replace: 'x', with: '', why: 'a test' } ] } );
+	assert.throws( () => copyThirdParty( { root, out: out(), patchesDir: dir } ), /9\.9\.9/ );
+} );
+
+test( 'a patch says why', () => {
+	const dir = patchesDir( { 'jspdf@4.2.1.json': [ { file: 'dist/jspdf.umd.min.js', replace: 'cdnjs.cloudflare.com/ajax/libs/pdfobject/2.1.1/pdfobject.min.js', with: '' } ] } );
+	assert.throws( () => copyThirdParty( { root, out: out(), patchesDir: dir } ), /why/ );
+} );
+
+test( 'the plugin\'s patches are in patches/npm, one file per library and version', () => {
+	const entries = JSON.parse( readFileSync( join( root, 'patches/npm/jspdf@4.2.1.json' ), 'utf8' ) );
+	assert.ok( entries.every( ( entry ) => entry.file && typeof entry.replace === 'string' && typeof entry.with === 'string' && entry.why ) );
+	assert.ok( LIBS.every( ( lib ) => ! ( 'patches' in lib ) ), 'No patch is written in bin/third-party-js.mjs any more.' );
 } );
 
 test( 'the versions agree with the ones the plugin registers and package.json pins', () => {

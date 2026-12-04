@@ -147,7 +147,7 @@ PHP;
 	 * What each package leaves out of the copy.
 	 */
 	public function test_exclusions() {
-		foreach ( array( 'tests/A.php', 'test/B.php', 'docs/x.md', 'examples/y.php', '.idea/z.xml', 'phpunit.xml', 'phpunit.xml.dist', 'README.md', 'CHANGELOG.md', 'composer.json', 'lib/fonts/DejaVuSans.ttf', '.github/x.yml', '.gitignore', 'bin/install-local.sh', 'packages/js/src/core.ts', 'packages/editor/src/a.ts', 'packages/fixtures/axes.json' ) as $path ) {
+		foreach ( array( 'tests/A.php', 'test/B.php', 'docs/x.md', 'examples/y.php', '.idea/z.xml', 'phpunit.xml', 'phpunit.xml.dist', 'README.md', 'CHANGELOG.md', 'composer.json', 'lib/fonts/DejaVuSans.ttf', '.github/x.yml', '.gitignore', 'bin/install-local.sh', 'packages/js/src/core.ts', 'packages/editor/src/a.ts', 'packages/fixtures/axes.json', 'PATCHES.txt', '.htaccess', 'src/.hidden/x.php', '.php-cs-fixer.dist.php' ) as $path ) {
 			$this->assertTrue( evcert_deps_excluded( $path ), "$path is left out" );
 		}
 		foreach ( array( 'src/Dompdf.php', 'lib/Cpdf.php', 'lib/fonts/Courier.afm', 'lib/res/html.css', 'LICENSE', 'LICENSE.LGPL', 'AUTHORS.md', 'CREDITS', 'VERSION', 'packages/php/src/Core.php' ) as $path ) {
@@ -166,6 +166,9 @@ PHP;
 		file_put_contents( $dir . '/autoload.php', evcert_deps_autoload_source( array( 'Zed\\Thing' => 'lib/Thing.php' ), array( 'boot.php' ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 		$out = $this->php( 'require ' . var_export( $dir . '/autoload.php', true ) . '; echo defined( "EVCERT_DEPS_TEST_BOOT" ) ? "boot " : "noboot ", class_exists( "Zed\\\\Thing" ) ? Zed\\Thing::OK : "missing", class_exists( "Zed\\\\Nope" ) ? " bad" : " ok";' );
 		$this->assertSame( 'boot 1 ok', $out );
+		$this->assertStringContainsString( "defined( 'ABSPATH' ) || exit;", (string) file_get_contents( $dir . '/autoload.php' ), 'Opened by itself, it does nothing (Plugin Check: direct file access).' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$bare = trim( (string) shell_exec( escapeshellarg( PHP_BINARY ) . ' ' . escapeshellarg( $dir . '/autoload.php' ) . ' 2>&1' ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_shell_exec
+		$this->assertSame( '', $bare );
 		foreach ( array( '/lib/Thing.php', '/boot.php', '/autoload.php' ) as $file ) {
 			unlink( $dir . $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink
 		}
@@ -180,6 +183,7 @@ PHP;
 	 * @return string What it printed.
 	 */
 	private function php( $code ) {
+		$code = 'require ' . var_export( __DIR__ . '/fixtures/wp-shim.php', true ) . '; ' . $code;
 		return trim( (string) shell_exec( escapeshellarg( PHP_BINARY ) . ' -d display_errors=1 -r ' . escapeshellarg( $code ) . ' 2>&1' ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_shell_exec
 	}
 
@@ -198,6 +202,18 @@ PHP;
 		$this->assertFileExists( $target . '/dompdf/dompdf/LICENSE.LGPL', 'Licenses travel with the code.' );
 		$this->assertFileDoesNotExist( $target . '/dompdf/dompdf/lib/fonts/DejaVuSans.ttf' );
 
+		// The patches of patches/composer are in the copy (composer-patches applied them in vendor/), each changed library says so in
+		// a README.md, and composer-patches itself is not copied.
+		$this->assertNotContains( 'cweagans/composer-patches', $report['packages'] );
+		$this->assertDirectoryDoesNotExist( $target . '/cweagans' );
+		$this->assertSame( '', trim( (string) shell_exec( 'find ' . escapeshellarg( $target ) . ' -name PATCHES.txt -o -name ".*" -print' ) ), 'No PATCHES.txt and no hidden file.' ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_shell_exec
+		foreach ( array( 'dompdf/dompdf', 'dompdf/php-font-lib', 'dompdf/php-svg-lib', 'sabberworm/php-css-parser', 'chillerlan/php-qrcode', 'chillerlan/php-settings-container', 'masterminds/html5' ) as $patched ) {
+			$this->assertStringContainsString( 'Events Certificates', (string) file_get_contents( $target . '/' . $patched . '/README.md' ), $patched ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		}
+		$this->assertStringContainsString( 'count($class_parts) - 2', (string) file_get_contents( $target . '/dompdf/php-font-lib/src/FontLib/TrueType/File.php' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$type = $this->php( 'require ' . var_export( $target . '/autoload.php', true ) . '; echo EventsCertificate\\Vendor\\FontLib\\Font::load( ' . var_export( $root . '/fonts/CertSans-Regular.ttf', true ) . ' )->getFontType();' );
+		$this->assertSame( 'TrueType', $type, 'The font type under the prefix.' );
+
 		// Nothing of the libraries is left under its own name.
 		$bare = (string) shell_exec( 'grep -rlE "^(namespace|use) (Dompdf|FontLib|Svg|Masterminds|Sabberworm|chillerlan)\\\\" ' . escapeshellarg( $target ) . ' --include=*.php 2>/dev/null' ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_shell_exec
 		$this->assertSame( '', trim( $bare ), 'No file keeps an original namespace or import.' );
@@ -215,5 +231,50 @@ PHP;
 		$this->assertStringContainsString( 'svg', $qr, 'php-qrcode makes an SVG.' );
 
 		shell_exec( 'rm -rf ' . escapeshellarg( $target ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_shell_exec
+	}
+
+	/**
+	 * A library changed by patches/composer gets a README.md: what was changed and why, from composer.json's list of patches and the
+	 * files each patch touches.
+	 */
+	public function test_a_patched_library_gets_a_readme() {
+		$dir = sys_get_temp_dir() . '/evcert-readme-' . wp_generate_password( 6, false );
+		mkdir( $dir, 0777, true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_mkdir
+		file_put_contents( $dir . '/a.patch', "--- a/src/One.php\n+++ b/src/One.php\n@@ -1 +1 @@\n-x\n+y\n--- a/src/Two.php\n+++ b/src/Two.php\n@@ -1 +1 @@\n-x\n+y\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		$text = evcert_deps_readme( 'acme/lib', '1.2.3', array( 'Escapes the messages' => $dir . '/a.patch' ) );
+		$this->assertStringContainsString( 'acme/lib 1.2.3', $text );
+		$this->assertStringContainsString( 'Escapes the messages', $text );
+		$this->assertStringContainsString( 'src/One.php', $text );
+		$this->assertStringContainsString( 'src/Two.php', $text );
+		unlink( $dir . '/a.patch' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink
+		rmdir( $dir ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+	}
+
+	/**
+	 * A Composer plugin (composer-patches) is a build tool: it is not copied with the libraries.
+	 */
+	public function test_composer_plugins_are_not_copied() {
+		$dir = sys_get_temp_dir() . '/evcert-plugins-' . wp_generate_password( 6, false );
+		mkdir( $dir . '/vendor/acme/lib/src', 0777, true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_mkdir
+		file_put_contents( $dir . '/vendor/acme/lib/src/Lib.php', "<?php\nnamespace Acme;\nclass Lib {}\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		$lock = array(
+			'packages' => array(
+				array(
+					'name'     => 'acme/lib',
+					'version'  => '1.0.0',
+					'autoload' => array( 'psr-4' => array( 'Acme\\' => 'src/' ) ),
+				),
+				array(
+					'name'    => 'cweagans/composer-patches',
+					'version' => '1.7.3',
+					'type'    => 'composer-plugin',
+				),
+			),
+		);
+		file_put_contents( $dir . '/composer.lock', wp_json_encode( $lock ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		$report = evcert_deps_build( $dir . '/composer.lock', $dir . '/vendor', $dir . '/evcert-out' );
+		$this->assertSame( array( 'acme/lib' ), $report['packages'] );
+		$this->assertDirectoryDoesNotExist( $dir . '/evcert-out/cweagans' );
+		shell_exec( 'rm -rf ' . escapeshellarg( $dir ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_shell_exec
 	}
 }

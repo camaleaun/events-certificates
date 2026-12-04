@@ -12,6 +12,9 @@
 # Made by bin/install.sh (docs/decisions/0032): the third-party libraries, PHP under the plugin's namespace and JS.
 /includes/third-party/
 /assets/third-party/
+# Written by the CI job that checks the release zip (tests.yml).
+/.wp-env.override.json
+/.ci-release/
 
 # The product site (site/): its dependencies and what it builds.
 /site/node_modules/

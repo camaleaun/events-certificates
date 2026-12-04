@@ -5,13 +5,15 @@
  * versions package.json pins, each file checked against its SHA-256 (docs/decisions/0032). `npm run build` runs it.
  * SheetJS is published on its own CDN, not npm: its tarball is kept in bin/vendor (from https://cdn.sheetjs.com).
  *
- * jsPDF's code that loads pdfobject from a CDN is blanked: the plugin loads nothing from a CDN. A library
- * whose version is not the pinned one, or whose line to change is not there, stops the build.
+ * The changes to a library are in patches/npm/<name>@<version>.json ([ { file, replace, with, why } ]), applied to the copy (never
+ * to node_modules, whose files keep the checksum of the published ones): today jsPDF's code that loads pdfobject from a CDN is
+ * blanked, as the plugin loads nothing from a CDN. A library whose version is not the pinned one, a patch whose text is not there
+ * exactly once, a patch without a why, or a patch file for a library or version the plugin does not ship, stops the build.
  *
  * Usage: node bin/third-party-js.mjs
  */
 
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,7 +30,6 @@ export const LIBS = [
 		out: 'jspdf.umd.min.js',
 		license: 'LICENSE',
 		licenseOut: 'jsPDF-LICENSE.txt',
-		patches: [ [ '"https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.1.1/pdfobject.min.js"', '""' ] ],
 	},
 	{
 		name: 'jszip',
@@ -38,7 +39,6 @@ export const LIBS = [
 		out: 'jszip.min.js',
 		license: 'LICENSE.markdown',
 		licenseOut: 'JSZip-LICENSE.txt',
-		patches: [],
 	},
 	{
 		name: 'xlsx',
@@ -48,7 +48,6 @@ export const LIBS = [
 		out: 'xlsx.full.min.js',
 		license: 'LICENSE',
 		licenseOut: 'SheetJS-LICENSE.txt',
-		patches: [],
 	},
 ];
 
@@ -61,7 +60,37 @@ export const LIBS = [
  * @param {Array}  options.libs Libraries (LIBS).
  * @return {string[]} The files written.
  */
-export function copyThirdParty( { root, out, libs = LIBS } ) {
+/**
+ * The patches of patches/npm, by library name: the entries of <name>@<version>.json.
+ *
+ * @param {string} dir  Folder of the patches.
+ * @param {Array}  libs Libraries (LIBS).
+ * @return {Object} Name => entries.
+ */
+export function readPatches( dir, libs = LIBS ) {
+	const patches = {};
+	if ( ! existsSync( dir ) ) {
+		return patches;
+	}
+	for ( const file of readdirSync( dir ).filter( ( f ) => f.endsWith( '.json' ) ) ) {
+		const [ name, version ] = file.slice( 0, -5 ).split( '@' );
+		const lib = libs.find( ( l ) => l.name === name );
+		if ( ! lib || lib.version !== version ) {
+			throw new Error( `patches/npm/${ file }: the plugin ships no ${ name } ${ version } (${ lib ? lib.version : 'not shipped' }); update or remove the patch.` );
+		}
+		const entries = JSON.parse( readFileSync( join( dir, file ), 'utf8' ) );
+		for ( const entry of entries ) {
+			if ( ! entry.why ) {
+				throw new Error( `patches/npm/${ file }: every change says why.` );
+			}
+		}
+		patches[ name ] = entries;
+	}
+	return patches;
+}
+
+export function copyThirdParty( { root, out, libs = LIBS, patchesDir = join( root, 'patches/npm' ) } ) {
+	const patches = readPatches( patchesDir, libs );
 	rmSync( out, { recursive: true, force: true } );
 	mkdirSync( out, { recursive: true } );
 	const written = [];
@@ -79,11 +108,11 @@ export function copyThirdParty( { root, out, libs = LIBS } ) {
 			throw new Error( `${ lib.name }: ${ lib.file } is not the file whose checksum the plugin pins (bin/third-party-js.mjs).` );
 		}
 		let code = bytes.toString( 'utf8' );
-		for ( const [ from, to ] of lib.patches ) {
-			if ( code.split( from ).length !== 2 ) {
-				throw new Error( `${ lib.name }: the text to change is not there exactly once (${ from.slice( 0, 60 ) }…).` );
+		for ( const entry of ( patches[ lib.name ] || [] ).filter( ( e ) => e.file === lib.file ) ) {
+			if ( code.split( entry.replace ).length !== 2 ) {
+				throw new Error( `${ lib.name }: the text to change is not there exactly once (${ entry.replace.slice( 0, 60 ) }…).` );
 			}
-			code = code.replace( from, () => to );
+			code = code.replace( entry.replace, () => entry.with );
 		}
 		writeFileSync( join( out, lib.out ), code );
 		copyFileSync( join( folder, lib.license ), join( out, lib.licenseOut ) );

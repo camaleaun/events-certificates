@@ -22,8 +22,7 @@ while IFS= read -r line || [ -n "$line" ]; do
 	fi
 done < "$plugin/.distignore"
 
-# Third-party libraries (includes/third-party, assets/third-party) ship with their licenses but are not our code to check: docs/decisions/0032.
-dirs+=("third-party")
+# The third-party libraries are checked too: patches/composer makes them pass (docs/decisions/0107).
 
 join() {
 	local IFS=,

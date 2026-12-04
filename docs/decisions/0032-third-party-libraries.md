@@ -1,6 +1,6 @@
 # 0032 — Third-party libraries are made, not committed: `includes/third-party/` and `assets/third-party/`
 
-**Status:** Accepted (2026-11-19). Replaces [0003](0003-prefixed-dependencies-strauss.md).
+**Status:** Accepted (2026-11-19). Replaces [0003](0003-prefixed-dependencies-strauss.md). Amended by [0107](0107-third-party-libraries-are-patched-to-pass-plugin-check.md).
 
 ## Context
 
@@ -39,11 +39,15 @@ JavaScript libraries of the generator were committed in `assets/vendor/`, one of
 - The tokenizer PHP extension is needed to run `evcert deps` (not to run the plugin).
 - Updating a library is `composer update <package>` (or the pinned npm version), then the commands above; the
   tests (`DepsTest`, `RenderTest`) say whether it still works.
-- `includes/third-party/` and `assets/third-party/` are left out of lint, PHPCS and Plugin Check (third-party code
-  with its own licenses, kept next to each package).
+- `includes/third-party/` and `assets/third-party/` are left out of lint and the plugin's PHPCS (third-party code
+  with its own licenses, kept next to each package). Plugin Check checks them since 0107: they are patched to pass it.
 
 ## Update (2026-12-04)
 
 jsPDF 4.2.1 and SheetJS 0.20.3 (the WordPress.org review asked for the latest stable versions). SheetJS publishes only on its own CDN
 since 0.19; its tarball, checked against the SHA-256 the CDN gives, is kept in `bin/vendor/` (not shipped) and `package.json` installs it
 from there. `bin/third-party-js.mjs` checks the SHA-256 of every file it copies.
+
+## Update (2026-12-04, later)
+
+The libraries are patched with composer-patches and `patches/npm` so that Plugin Check lists nothing in them: [0107](0107-third-party-libraries-are-patched-to-pass-plugin-check.md). `evcert_deps_patches()` is gone.

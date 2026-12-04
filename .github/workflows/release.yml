@@ -56,6 +56,10 @@ jobs:
           npm ci
           bash bin/package.sh "$RUNNER_TEMP/release"
 
+      # Plugin Check on the zip as a site has it, with no option: nothing may be listed (docs/decisions/0107).
+      - name: Plugin Check of the zip
+        run: bash bin/plugin-check-zip.sh "$RUNNER_TEMP"/release/*.zip --wp-env
+
       - uses: actions/upload-artifact@v4
         with:
           name: events-certificates-zip

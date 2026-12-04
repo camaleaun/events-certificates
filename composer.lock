@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bb2a9db1a23df83b1287c0d5403fdc90",
+    "content-hash": "c34395df400051ad32543599ee6b80a7",
     "packages": [
         {
             "name": "camaleaun/draw",
-            "version": "v0.49.0",
+            "version": "v0.49.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/camaleaun/draw.git",
-                "reference": "18bd06dd4bdfdd4827e8f8fafd159ea720099c4c"
+                "reference": "d28f712dbf8b2178f055e134510375a672f4e824"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/camaleaun/draw/zipball/18bd06dd4bdfdd4827e8f8fafd159ea720099c4c",
-                "reference": "18bd06dd4bdfdd4827e8f8fafd159ea720099c4c",
+                "url": "https://api.github.com/repos/camaleaun/draw/zipball/d28f712dbf8b2178f055e134510375a672f4e824",
+                "reference": "d28f712dbf8b2178f055e134510375a672f4e824",
                 "shasum": ""
             },
             "require": {
@@ -42,10 +42,10 @@
             ],
             "description": "A drawing as blocks: reads and writes block markup (wp:draw/*), with no WordPress needed.",
             "support": {
-                "source": "https://github.com/camaleaun/draw/tree/v0.49.0",
+                "source": "https://github.com/camaleaun/draw/tree/v0.49.1",
                 "issues": "https://github.com/camaleaun/draw/issues"
             },
-            "time": "2026-12-01T03:14:27+00:00"
+            "time": "2026-12-04T13:56:25+00:00"
         },
         {
             "name": "chillerlan/php-qrcode",
@@ -190,6 +190,54 @@
                 }
             ],
             "time": "2024-07-17T01:04:28+00:00"
+        },
+        {
+            "name": "cweagans/composer-patches",
+            "version": "1.7.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/cweagans/composer-patches.git",
+                "reference": "e190d4466fe2b103a55467dfa83fc2fecfcaf2db"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/cweagans/composer-patches/zipball/e190d4466fe2b103a55467dfa83fc2fecfcaf2db",
+                "reference": "e190d4466fe2b103a55467dfa83fc2fecfcaf2db",
+                "shasum": ""
+            },
+            "require": {
+                "composer-plugin-api": "^1.0 || ^2.0",
+                "php": ">=5.3.0"
+            },
+            "require-dev": {
+                "composer/composer": "~1.0 || ~2.0",
+                "phpunit/phpunit": "~4.6"
+            },
+            "type": "composer-plugin",
+            "extra": {
+                "class": "cweagans\\Composer\\Patches"
+            },
+            "autoload": {
+                "psr-4": {
+                    "cweagans\\Composer\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Cameron Eagans",
+                    "email": "me@cweagans.net"
+                }
+            ],
+            "description": "Provides a way to patch Composer packages.",
+            "support": {
+                "issues": "https://github.com/cweagans/composer-patches/issues",
+                "source": "https://github.com/cweagans/composer-patches/tree/1.7.3"
+            },
+            "time": "2022-12-20T22:53:13+00:00"
         },
         {
             "name": "dompdf/dompdf",

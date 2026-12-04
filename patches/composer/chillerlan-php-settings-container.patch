@@ -1,0 +1,11 @@
+--- a/src/SettingsContainerAbstract.php
++++ b/src/SettingsContainerAbstract.php
+@@ -150,7 +150,7 @@
+ 		$json = json_encode($this, ($jsonOptions ?? 0));
+ 
+ 		if($json === false){
+-			throw new JsonException(json_last_error_msg());
++			throw new JsonException(esc_html( json_last_error_msg() ));
+ 		}
+ 
+ 		return $json;

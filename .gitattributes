@@ -28,7 +28,7 @@
 **/*.map                export-ignore
 /docs                   export-ignore
 /site                   export-ignore
-/.pcpignore           export-ignore
+/patches              export-ignore
 /assets/scss           export-ignore
 /assets/es             export-ignore
 /.agents export-ignore

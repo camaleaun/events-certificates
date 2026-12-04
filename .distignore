@@ -27,7 +27,7 @@
 /site
 *.map
 /docs
-/.pcpignore
+/patches
 /assets/scss
 /assets/es
 /.agents

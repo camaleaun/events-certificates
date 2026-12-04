@@ -1,0 +1,8 @@
+[
+	{
+		"file": "dist/jspdf.umd.min.js",
+		"replace": "\"https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.1.1/pdfobject.min.js\"",
+		"with": "\"\"",
+		"why": "jsPDF loads pdfobject from a CDN for one output mode the plugin never uses; a plugin loads nothing from a CDN."
+	}
+]

@@ -75,6 +75,37 @@ jobs:
         run: |
           npx wp-env run cli bash -c 'f=wp-content/debug.log; if [ -f "$f" ] && grep -i "events-certificates" "$f"; then echo "::error::The plugin wrote to the debug log."; exit 1; fi; echo "The debug log has nothing of the plugin."'
 
+  plugin-check-zip:
+    name: Plugin Check of the release zip (no options)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+
+      # setup-php's wp-cli tool downloads wp-cli.phar from the release, whose file is named wp-cli-<version>.phar since 2.12.
+      - name: WP-CLI
+        run: |
+          curl -fsSL -o /tmp/wp-cli.phar https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+          sudo install -m 755 /tmp/wp-cli.phar /usr/local/bin/wp
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      # The zip as release.yml makes it, then Plugin Check on it as a site has it: nothing may be listed, third-party code included
+      # (docs/decisions/0107).
+      - name: Build, package and check
+        run: |
+          composer install --no-dev --no-interaction --prefer-dist
+          npm ci
+          bash bin/package.sh "$RUNNER_TEMP/release"
+          bash bin/plugin-check-zip.sh "$RUNNER_TEMP"/release/*.zip --wp-env
+
   multisite:
     name: PHPUnit on a network (PHP 8.3)
     runs-on: ubuntu-latest

@@ -24,6 +24,12 @@ for dir in build build-signer build-blocks assets/css assets/js assets/third-par
 	cp -R "$dir" "$out/$slug/$dir"
 done
 find "$out" \( -name '*.map' -o -name '.DS_Store' \) -delete
+# No hidden file ships (Plugin Check: hidden_files), not even from a library.
+if find "$out/$slug" -name '.*' | grep -q .; then
+	echo "Hidden files in the zip:" >&2
+	find "$out/$slug" -name '.*' >&2
+	exit 1
+fi
 
 (cd "$out" && zip -qr "$slug-$version.zip" "$slug")
 echo "$out/$slug-$version.zip ($(find "$out/$slug" -type f | wc -l | tr -d ' ') files)"

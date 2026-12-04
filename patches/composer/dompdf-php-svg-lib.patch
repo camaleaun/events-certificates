@@ -1,0 +1,124 @@
+--- a/src/Svg/Surface/CPdf.php
++++ b/src/Svg/Surface/CPdf.php
+@@ -1,4 +1,5 @@
+ <?php
++// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
+ /**
+  * A PHP class to provide the basic functionality to create a pdf document without
+  * any requirement for additional modules.
+@@ -2621,7 +2622,7 @@
+                 $signature = str_pad($signature, $sign_maxlen, '0');
+                 $siglen = strlen($signature);
+                 if (strlen($signature) > $sign_maxlen) {
+-                    throw new \Exception("Signature length ($siglen) exceeds the $sign_maxlen limit.");
++                    throw new \Exception(esc_html( "Signature length ($siglen) exceeds the $sign_maxlen limit." ));
+                 }
+ 
+                 $content = substr_replace($content, $signature, $rangeStartPos + 1, $sign_maxlen);
+@@ -4668,7 +4669,7 @@
+         }
+         header($contentDisposition);
+ 
+-        echo $tmp;
++        echo $tmp; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the PDF's bytes, sent as application/pdf; escaping would break the file.
+         flush();
+     }
+ 
+@@ -5523,7 +5524,7 @@
+             //DEBUG_IMG_TEMP
+             //debugpng
+             if (defined("DEBUGPNG") && DEBUGPNG) {
+-                print '[addImagePng ' . $file . ']';
++                print esc_html( '[addImagePng ' . $file . ']' );
+             }
+ 
+             ob_start();
+@@ -5869,7 +5870,7 @@
+                     $error = 1;
+ 
+                     if (defined("DEBUGPNG") && DEBUGPNG) {
+-                        print '[addPngFromFile this file does not have a valid header ' . $file . ']';
++                        print esc_html( '[addPngFromFile this file does not have a valid header ' . $file . ']' );
+                     }
+ 
+                     $errormsg = 'this file does not have a valid header';
+@@ -5909,7 +5910,7 @@
+ 
+                                 //debugpng
+                                 if (defined("DEBUGPNG") && DEBUGPNG) {
+-                                    print '[addPngFromFile unsupported compression method ' . $file . ']';
++                                    print esc_html( '[addPngFromFile unsupported compression method ' . $file . ']' );
+                                 }
+ 
+                                 $errormsg = 'unsupported compression method';
+@@ -5920,7 +5921,7 @@
+ 
+                                 //debugpng
+                                 if (defined("DEBUGPNG") && DEBUGPNG) {
+-                                    print '[addPngFromFile unsupported filter method ' . $file . ']';
++                                    print esc_html( '[addPngFromFile unsupported filter method ' . $file . ']' );
+                                 }
+ 
+                                 $errormsg = 'unsupported filter method';
+@@ -5992,7 +5993,7 @@
+                                 //unsupported transparency type
+                                 default:
+                                     if (defined("DEBUGPNG") && DEBUGPNG) {
+-                                        print '[addPngFromFile unsupported transparency type ' . $file . ']';
++                                        print esc_html( '[addPngFromFile unsupported transparency type ' . $file . ']' );
+                                     }
+                                     break;
+                             }
+@@ -6012,7 +6013,7 @@
+ 
+                     //debugpng
+                     if (defined("DEBUGPNG") && DEBUGPNG) {
+-                        print '[addPngFromFile information header is missing ' . $file . ']';
++                        print esc_html( '[addPngFromFile information header is missing ' . $file . ']' );
+                     }
+ 
+                     $errormsg = 'information header is missing';
+@@ -6023,7 +6024,7 @@
+ 
+                     //debugpng
+                     if (defined("DEBUGPNG") && DEBUGPNG) {
+-                        print '[addPngFromFile no support for interlaced images in pdf ' . $file . ']';
++                        print esc_html( '[addPngFromFile no support for interlaced images in pdf ' . $file . ']' );
+                     }
+ 
+                     $errormsg = 'There appears to be no support for interlaced images in pdf.';
+@@ -6035,7 +6036,7 @@
+ 
+                 //debugpng
+                 if (defined("DEBUGPNG") && DEBUGPNG) {
+-                    print '[addPngFromFile bit depth of 8 or less is supported ' . $file . ']';
++                    print esc_html( '[addPngFromFile bit depth of 8 or less is supported ' . $file . ']' );
+                 }
+ 
+                 $errormsg = 'only bit depth of 8 or less is supported';
+@@ -6063,7 +6064,7 @@
+ 
+                         //debugpng
+                         if (defined("DEBUGPNG") && DEBUGPNG) {
+-                            print '[addPngFromFile alpha channel not supported: ' . $info['colorType'] . ' ' . $file . ']';
++                            print esc_html( '[addPngFromFile alpha channel not supported: ' . $info['colorType'] . ' ' . $file . ']' );
+                         }
+ 
+                         $errormsg = 'transparency alpha channel not supported, transparency only supported for palette images.';
+--- a/src/Svg/Surface/SurfacePDFLib.php
++++ b/src/Svg/Surface/SurfacePDFLib.php
+@@ -1,4 +1,5 @@
+ <?php
++// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
+ /**
+  * @package php-svg-lib
+  * @link    http://github.com/dompdf/php-svg-lib
+@@ -39,7 +40,7 @@
+ 
+             /*  open new PDF file; insert a file name to create the PDF on disk */
+             if ($canvas->begin_document("", "") == 0) {
+-                die("Error: " . $canvas->get_errmsg());
++                die(esc_html( "Error: " . $canvas->get_errmsg() ));
+             }
+             $canvas->set_info("Creator", "PDFlib starter sample");
+             $canvas->set_info("Title", "starter_graphics");

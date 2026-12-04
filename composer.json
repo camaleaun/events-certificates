@@ -13,7 +13,8 @@
         "php": ">=7.4",
         "dompdf/dompdf": "^3.1",
         "chillerlan/php-qrcode": "^4.4",
-        "camaleaun/draw": "^0.49.0"
+        "camaleaun/draw": "^0.49.0",
+        "cweagans/composer-patches": "^1.7.3"
     },
     "require-dev": {
         "wp-coding-standards/wpcs": "^3",
@@ -29,7 +30,8 @@
     "config": {
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true,
-            "phpstan/extension-installer": true
+            "phpstan/extension-installer": true,
+            "cweagans/composer-patches": true
         },
         "platform": {
             "php": "7.4.33"
@@ -66,11 +68,13 @@
         "check": [
             "@lint",
             "@phpcs",
+            "@phpcs:third-party",
             "@analyse",
             "@check-pot",
             "@test:all"
         ],
-        "analyse": "phpstan analyse --no-progress --memory-limit=1G"
+        "analyse": "phpstan analyse --no-progress --memory-limit=1G",
+        "phpcs:third-party": "phpcs --standard=tests/phpcs-third-party.xml -q"
     },
     "scripts-descriptions": {
         "lint": "PHP syntax check of every file.",
@@ -78,7 +82,8 @@
         "phpcbf": "Fix what PHPCS can fix automatically.",
         "test": "PHPUnit tests (loads the WordPress site the plugin is installed in; set WP_LOAD for another).",
         "check-pot": "Fail when languages/events-certificates.pot is out of date (run npm run build first).",
-        "check": "Lint, PHPCS, the translation template and tests."
+        "check": "Lint, PHPCS, the translation template and tests.",
+        "phpcs:third-party": "The third-party libraries as they ship pass the sniffs Plugin Check reports (needs evcert deps first)."
     },
     "repositories": [
         {
@@ -86,5 +91,31 @@
             "type": "vcs",
             "url": "https://github.com/camaleaun/draw"
         }
-    ]
+    ],
+    "extra": {
+        "composer-exit-on-patch-failure": true,
+        "patches": {
+            "dompdf/dompdf": {
+                "Escapes exception messages and debug output, guards the files that run code when loaded, and says why the PDF stream and dompdf's own globals stay as they are (Plugin Check)": "patches/composer/dompdf-dompdf.patch"
+            },
+            "dompdf/php-font-lib": {
+                "Finds the font type wherever the namespace starts (it broke under the plugin's prefix), and escapes exception messages and debug output (Plugin Check)": "patches/composer/dompdf-php-font-lib.patch"
+            },
+            "dompdf/php-svg-lib": {
+                "Escapes exception messages and debug output, and says why the PDF stream stays as it is (Plugin Check)": "patches/composer/dompdf-php-svg-lib.patch"
+            },
+            "sabberworm/php-css-parser": {
+                "Escapes exception messages (line numbers as integers), guards the two alias files and drops their unprefixed global (Plugin Check)": "patches/composer/sabberworm-php-css-parser.patch"
+            },
+            "chillerlan/php-qrcode": {
+                "Escapes exception messages and uses wp_is_writable() and wp_strip_all_tags() (Plugin Check)": "patches/composer/chillerlan-php-qrcode.patch"
+            },
+            "chillerlan/php-settings-container": {
+                "Escapes an exception message (Plugin Check)": "patches/composer/chillerlan-php-settings-container.patch"
+            },
+            "masterminds/html5": {
+                "Says why the stream functions and two silenced deprecations stay as they are (Plugin Check)": "patches/composer/masterminds-html5.patch"
+            }
+        }
+    }
 }

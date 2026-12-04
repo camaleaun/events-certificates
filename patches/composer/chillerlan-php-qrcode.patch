@@ -1,0 +1,128 @@
+--- a/src/QROptionsTrait.php
++++ b/src/QROptionsTrait.php
+@@ -262,7 +262,7 @@
+ 	protected function set_eccLevel(int $eccLevel):void{
+ 
+ 		if(!isset(QRCode::ECC_MODES[$eccLevel])){
+-			throw new QRCodeException(sprintf('Invalid error correct level: %s', $eccLevel));
++			throw new QRCodeException(sprintf('Invalid error correct level: %s', esc_html( $eccLevel )));
+ 		}
+ 
+ 		$this->eccLevel = $eccLevel;
+--- a/src/Data/AlphaNum.php
++++ b/src/Data/AlphaNum.php
+@@ -51,7 +51,7 @@
+ 	protected function getCharCode(string $chr):int{
+ 
+ 		if(!isset($this::CHAR_MAP_ALPHANUM[$chr])){
+-			throw new QRCodeDataException(sprintf('illegal char: "%s" [%d]', $chr, ord($chr)));
++			throw new QRCodeDataException(sprintf('illegal char: "%s" [%d]', esc_html( $chr ), esc_html( ord($chr) )));
+ 		}
+ 
+ 		return $this::CHAR_MAP_ALPHANUM[$chr];
+--- a/src/Data/Kanji.php
++++ b/src/Data/Kanji.php
+@@ -53,7 +53,7 @@
+ 				$c -= 0xC140;
+ 			}
+ 			else{
+-				throw new QRCodeDataException(sprintf('illegal char at %d [%d]', $i + 1, $c));
++				throw new QRCodeDataException(sprintf('illegal char at %d [%d]', esc_html( $i + 1 ), esc_html( $c )));
+ 			}
+ 
+ 			$this->bitBuffer->put(((($c >> 8) & 0xff) * 0xC0) + ($c & 0xff), 13);
+@@ -61,7 +61,7 @@
+ 		}
+ 
+ 		if($i < $len){
+-			throw new QRCodeDataException(sprintf('illegal char at %d', $i + 1));
++			throw new QRCodeDataException(sprintf('illegal char at %d', esc_html( $i + 1 )));
+ 		}
+ 
+ 	}
+--- a/src/Data/Number.php
++++ b/src/Data/Number.php
+@@ -64,7 +64,7 @@
+ 			$c = ord($chr);
+ 
+ 			if(!isset($this::CHAR_MAP_NUMBER[$chr])){
+-				throw new QRCodeDataException(sprintf('illegal char: "%s" [%d]', $chr, $c));
++				throw new QRCodeDataException(sprintf('illegal char: "%s" [%d]', esc_html( $chr ), esc_html( $c )));
+ 			}
+ 
+ 			$c   = $c - 48; // ord('0')
+--- a/src/Data/QRDataAbstract.php
++++ b/src/Data/QRDataAbstract.php
+@@ -121,7 +121,7 @@
+ 			 }
+ 		 }
+ 
+-		throw new QRCodeDataException(sprintf('invalid version number: %d', $this->version));
++		throw new QRCodeDataException(sprintf('invalid version number: %d', esc_html( $this->version )));
+ 	}
+ 
+ 	/**
+@@ -151,7 +151,7 @@
+ 			}
+ 		}
+ 
+-		throw new QRCodeDataException(sprintf('data exceeds %d characters', $maxlength));
++		throw new QRCodeDataException(sprintf('data exceeds %d characters', esc_html( $maxlength )));
+ 	}
+ 
+ 	/**
+@@ -180,7 +180,7 @@
+ 
+ 		// overflow, likely caused due to invalid version setting
+ 		if($this->bitBuffer->getLength() > $MAX_BITS){
+-			throw new QRCodeDataException(sprintf('code length overflow. (%d > %d bit)', $this->bitBuffer->getLength(), $MAX_BITS));
++			throw new QRCodeDataException(sprintf('code length overflow. (%d > %d bit)', esc_html( $this->bitBuffer->getLength() ), esc_html( $MAX_BITS )));
+ 		}
+ 
+ 		// add terminator (ISO/IEC 18004:2000 Table 2)
+--- a/src/Helpers/Polynomial.php
++++ b/src/Helpers/Polynomial.php
+@@ -154,7 +154,7 @@
+ 	public function glog(int $n):int{
+ 
+ 		if($n < 1){
+-			throw new QRCodeException(sprintf('log(%s)', $n));
++			throw new QRCodeException(sprintf('log(%s)', esc_html( $n )));
+ 		}
+ 
+ 		return self::table[$n][1];
+--- a/src/Output/QRImage.php
++++ b/src/Output/QRImage.php
+@@ -163,7 +163,7 @@
+ 		// not going to cover edge cases
+ 		// @codeCoverageIgnoreStart
+ 		catch(Exception $e){
+-			throw new QRCodeOutputException($e->getMessage());
++			throw new QRCodeOutputException(esc_html( $e->getMessage() ));
+ 		}
+ 		// @codeCoverageIgnoreEnd
+ 
+--- a/src/Output/QRMarkup.php
++++ b/src/Output/QRMarkup.php
+@@ -43,7 +43,7 @@
+ 					: $this->options->markupLight;
+ 			}
+ 			else{
+-				$this->moduleValues[$M_TYPE] = trim(strip_tags($v), '\'"');
++				$this->moduleValues[$M_TYPE] = trim(wp_strip_all_tags($v), '\'"');
+ 			}
+ 
+ 		}
+--- a/src/Output/QROutputAbstract.php
++++ b/src/Output/QROutputAbstract.php
+@@ -103,8 +103,8 @@
+ 	 */
+ 	protected function saveToFile(string $data, string $file):bool{
+ 
+-		if(!is_writable(dirname($file))){
+-			throw new QRCodeOutputException(sprintf('Could not write data to cache file: %s', $file));
++		if(!wp_is_writable(dirname($file))){
++			throw new QRCodeOutputException(sprintf('Could not write data to cache file: %s', esc_html( $file )));
+ 		}
+ 
+ 		return (bool)file_put_contents($file, $data);
