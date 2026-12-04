@@ -8,12 +8,16 @@ import { siteRoot } from './demo.mjs';
 
 const plugin = resolve( siteRoot, '..' );
 
-/** The files of the plugin that changed since a commit, restricted to some paths (committed changes and uncommitted ones). A record that says `initial` names the first commit of this history (the squashed one: a commit cannot name itself). */
+/** The files of the plugin that changed since a commit, restricted to some paths (committed changes and uncommitted ones). A record that says `initial` names the first commit of this history (the squashed one: a commit cannot name itself), and one that says `captured` the commit that last changed the records. */
 const changed = ( since, paths ) => {
 	try {
 		const run = ( ...gitArgs ) => execFileSync( 'git', [ '-C', plugin, ...gitArgs ], { encoding: 'utf8', stdio: [ 'ignore', 'pipe', 'ignore' ] } ).split( '\n' ).filter( Boolean );
 		if ( since === 'initial' ) {
 			since = run( 'rev-list', '--max-parents=0', 'HEAD' ).pop();
+		}
+		// `captured`: taken from the commit that last changed the records (a record cannot name the commit it is written in).
+		if ( since === 'captured' ) {
+			since = run( 'log', '-1', '--format=%H', '--', 'site/screenshots-captured.json' ).pop();
 		}
 		return [ ...run( 'diff', '--name-only', since, 'HEAD', '--', ...paths ), ...run( 'diff', '--name-only', 'HEAD', '--', ...paths ) ];
 	} catch {

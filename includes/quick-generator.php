@@ -94,10 +94,10 @@ function register_assets() {
 	// The design's own fonts (Lora, Inter…) for the preview's canvas: the same files the PDF uses.
 	wp_add_inline_style( 'evcert-quick-generator', \EventsCertificate\Render\fonts_css( false ) );
 	// The tutorial's show / hide label, drawn by the stylesheet in the site's language.
-	wp_add_inline_style( 'evcert-quick-generator', '.evcert-app{--evcert-show-hide:' . wp_json_encode( __( 'show / hide', 'events-certificates' ), JSON_UNESCAPED_UNICODE ) . ';}' );
-	wp_register_script( 'evcert-jspdf', url( 'assets/third-party/jspdf.umd.min.js' ), array(), '2.5.1', true );
+	wp_add_inline_style( 'evcert-quick-generator', '.evcert-app{--evcert-show-hide:' . \EventsCertificate\Assets\css_string( __( 'show / hide', 'events-certificates' ) ) . ';}' );
+	wp_register_script( 'evcert-jspdf', url( 'assets/third-party/jspdf.umd.min.js' ), array(), '4.2.1', true );
 	wp_register_script( 'evcert-jszip', url( 'assets/third-party/jszip.min.js' ), array(), '3.10.1', true );
-	wp_register_script( 'evcert-xlsx', url( 'assets/third-party/xlsx.full.min.js' ), array(), '0.18.5', true );
+	wp_register_script( 'evcert-xlsx', url( 'assets/third-party/xlsx.full.min.js' ), array(), '0.20.3', true );
 	$script = \EventsCertificate\Assets\src( 'quick-generator', 'js' );
 	wp_register_script( 'evcert-quick-generator', $script['url'], array( 'evcert-jspdf', 'evcert-jszip', 'evcert-xlsx', 'evcert-design' ), $script['version'], true );
 
@@ -1189,6 +1189,11 @@ function action_links( $links ) {
  * What the link said happened.
  */
 function recreated_notice() {
+	// Only on Plugins, where the link goes back to (never all over the admin).
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || 'plugins' !== $screen->id ) {
+		return;
+	}
 	$result = isset( $_GET['evcert_quick_page'] ) ? sanitize_key( wp_unslash( $_GET['evcert_quick_page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only a message.
 	if ( 'recreated' === $result && page_id() ) {
 		printf(

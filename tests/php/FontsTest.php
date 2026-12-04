@@ -144,6 +144,8 @@ class FontsTest extends Test_Case {
 		$this->assertSame( 'Sans-serif', $families['Inter']['fallback'] );
 		$this->assertStringContainsString( "font-family:'Inter';font-weight:600", Fonts\css( false ) );
 		$this->assertStringContainsString( "font-family:'Inter';font-weight:600", Fonts\css( true ), 'The PDF reads it too (a TrueType file).' );
+		$this->assertMatchesRegularExpression( '#src:url\("https?://[^"]+evcert-test-inter-600\.ttf"\)#', Fonts\css( false ), 'The address is a double-quoted CSS string.' );
+		$this->assertStringNotContainsString( "url('", Fonts\css( false ) . Fonts\css( true ) );
 	}
 
 	/**

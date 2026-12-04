@@ -56,3 +56,28 @@ function src( $name, $type ) {
 		'version' => $mtime ? (string) $mtime : \EventsCertificate\VERSION,
 	);
 }
+
+/**
+ * A text as a double-quoted CSS string (for a url() or a content:), escaped for that context: a quote or a backslash cannot end
+ * the string, a new line or another control character cannot break the rule, and < and > cannot end the style element it is printed in.
+ * An address keeps its & (esc_url() would write &#038;, which CSS never decodes).
+ *
+ * @param string $text Text.
+ * @return string E.g. "https://example.org/a.ttf".
+ */
+function css_string( $text ) {
+	$escaped = preg_replace_callback(
+		'/[\\\\"<>\x00-\x1f\x7f]/',
+		static function ( $found ) {
+			$char = $found[0];
+			if ( '\\' === $char || '"' === $char ) {
+				return '\\' . $char;
+			}
+
+			return '\\' . dechex( ord( $char ) ) . ' ';
+		},
+		(string) $text
+	);
+
+	return '"' . $escaped . '"';
+}

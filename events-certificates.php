@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Events Certificates
  * Plugin URI:        https://github.com/wpbrasil/events-certificates
- * Description:       Attendance certificates for meetups, courses and WordCamps, with an optional code and QR code anyone can verify. Participants typed, pasted, from a Meetup CSV, GatherPress or WordCamp.org's CampTix.
+ * Description:       Attendance certificates for meetups, courses and WordCamps, with an optional code and QR code anyone can verify. Participants can be typed, pasted or imported from a Meetup CSV, GatherPress or WordCamp.org's CampTix.
  * Version:           0.71
  * Requires at least: 7.1
  * Requires PHP:      7.4
@@ -23,17 +23,9 @@ defined( 'ABSPATH' ) || exit;
 const VERSION = '0.71';
 
 // Bundled libraries (dompdf, php-qrcode), copied under EventsCertificate\Vendor\ by `evcert deps` (bin/install.sh): docs/decisions/0032.
+// Without them (or the PHP extensions they use) a notice on the plugin's screens says so: Environment\requirements_notice().
 if ( is_readable( __DIR__ . '/includes/third-party/autoload.php' ) ) {
 	require_once __DIR__ . '/includes/third-party/autoload.php';
-} else {
-	add_action(
-		'admin_notices',
-		static function () {
-			if ( current_user_can( 'manage_options' ) ) {
-				printf( '<div class="notice notice-error"><p>%s</p></div>', esc_html__( 'Events Certificates: the PDF and QR code libraries are missing. In the plugin folder, run bin/install.sh (see .github/CONTRIBUTING.md).', 'events-certificates' ) );
-			}
-		}
-	);
 }
 require_once __DIR__ . '/includes/install.php';
 require_once __DIR__ . '/includes/settings.php';
@@ -66,6 +58,7 @@ require_once __DIR__ . '/includes/abilities-templates.php';
 require_once __DIR__ . '/includes/abilities-admin.php';
 require_once __DIR__ . '/includes/admin-commands.php';
 require_once __DIR__ . '/includes/restrictions.php';
+require_once __DIR__ . '/includes/storage.php';
 require_once __DIR__ . '/includes/fonts.php';
 require_once __DIR__ . '/includes/render.php';
 require_once __DIR__ . '/includes/verify.php';
@@ -88,6 +81,7 @@ require_once __DIR__ . '/includes/design-tokens.php';
 require_once __DIR__ . '/includes/tools.php';
 
 Install\bootstrap();
+add_action( 'admin_notices', 'EventsCertificate\Environment\requirements_notice' );
 Fonts\bootstrap();
 Designs\bootstrap();
 Events\bootstrap();

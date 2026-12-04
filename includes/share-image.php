@@ -5,7 +5,7 @@
  * backend draws no SVG), so the browser draws it — it already shows the
  * certificate exactly — and sends it here, once per language. Only someone
  * entitled to the certificate may send it: an admin, or the attendee with
- * their CampTix edit link. Images are a cache in uploads/evcert-share/,
+ * their CampTix edit link. Images are a cache in uploads/events-certificates/share/,
  * regenerated from the record whenever missing (docs/decisions/0001).
  *
  * @package EventsCertificate
@@ -59,12 +59,11 @@ function look( array $cert = array() ) {
  * @param string $code Code.
  */
 function delete_images( $code ) {
-	$uploads = wp_get_upload_dir();
-	$prefix  = sanitize_file_name( strtolower( (string) $code ) . '-' );
+	$prefix = sanitize_file_name( strtolower( (string) $code ) . '-' );
 	if ( strlen( $prefix ) < 8 ) {
 		return;
 	}
-	foreach ( (array) glob( $uploads['basedir'] . '/evcert-share/' . $prefix . '*.png' ) as $file ) {
+	foreach ( (array) glob( \EventsCertificate\Storage\dir( 'share', false ) . '/' . $prefix . '*.png' ) as $file ) {
 		wp_delete_file( $file );
 	}
 }
@@ -77,13 +76,12 @@ function delete_images( $code ) {
  * @return array{path: string, url: string}
  */
 function location( $code, $locale ) {
-	$uploads = wp_get_upload_dir();
-	$cert    = Certificates\get_by_code( $code );
-	$name    = sanitize_file_name( strtolower( $code ) . '-' . $locale . '-' . look( $cert ? $cert : array() ) . '.png' );
+	$cert = Certificates\get_by_code( $code );
+	$name = sanitize_file_name( strtolower( $code ) . '-' . $locale . '-' . look( $cert ? $cert : array() ) . '.png' );
 
 	return array(
-		'path' => $uploads['basedir'] . '/evcert-share/' . $name,
-		'url'  => $uploads['baseurl'] . '/evcert-share/' . $name,
+		'path' => \EventsCertificate\Storage\dir( 'share', false ) . '/' . $name,
+		'url'  => \EventsCertificate\Storage\url( 'share' ) . '/' . $name,
 	);
 }
 

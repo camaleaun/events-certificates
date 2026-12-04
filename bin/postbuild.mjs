@@ -2,6 +2,7 @@
  * After `wp-build`: makes the generated PHP pass Plugin Check (WordPress.org).
  *
  * - Every PHP file gets `defined( 'ABSPATH' ) || exit;`.
+ * - JSON for inline scripts uses wp_json_encode()'s default flags.
  * - Loader files whose top-level code uses unprefixed variables ($file,
  *   $routes, $page_slug…) run inside a static closure, so nothing leaks into
  *   the global scope. Files that `return` a value (registries, constants,
@@ -93,6 +94,10 @@ for ( const file of phpFiles( BUILD ) ) {
 		/\( isset\( \$_GET\['page'\] \) && 'evcert-editor-wp-admin' === \$_GET\['page'\] \) \|\|/,
 		"( \\EventsCertificate\\AdminApp\\is_editor_screen() ) || ( isset( $_GET['page'] ) && 'evcert-editor-wp-admin' === $_GET['page'] ) ||"
 	);
+
+	// JSON printed into an inline script with wp_json_encode()'s default flags (they escape the slash), not JSON_HEX_TAG | JSON_UNESCAPED_SLASHES
+	// (the WordPress.org plugin review asks for the default escaping).
+	body = body.replace( /wp_json_encode\( ([^()]+?), JSON_HEX_TAG \| JSON_UNESCAPED_SLASHES \)/g, 'wp_json_encode( $1 )' );
 
 	// The render function's <style>, enqueued instead.
 	const style = body.match( /\n\t<style>\n([\s\S]*?)\n\t<\/style>\n/ );

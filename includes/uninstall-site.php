@@ -29,7 +29,7 @@ if ( ! function_exists( 'evcert_uninstall_transients' ) ) {
 
 if ( ! function_exists( 'evcert_uninstall_site' ) ) {
 	/**
-	 * Deletes the plugin's caches (share images, font metrics) and, only when
+	 * Deletes the plugin's caches and temporary files and, only when
 	 * an admin chose "delete all data", its tables, templates, options and
 	 * meta. By default the certificates stay: printed
 	 * certificates point to their verification page, and deleting the plugin
@@ -67,22 +67,36 @@ if ( ! function_exists( 'evcert_uninstall_site' ) ) {
 			foreach ( array( '_evcert_signs', '_evcert_signer_role', '_evcert_signature', '_evcert_roles', 'evcert_days' ) as $key ) {
 				delete_post_meta_by_key( $key );
 			}
-			foreach ( array( 'evcert_db_version', 'evcert_settings', 'evcert_locale_names', 'evcert_verify_page', 'evcert_mine_page', 'evcert_quick_generator_page_id', 'evcert_days', 'evcert_doc_pepper', 'evcert_site_design', 'evcert_quick_design', 'evcert_rewrite_slug', 'evcert_signature', 'evcert_signature_image', 'evcert_signature_attachment' ) as $option ) {
+			foreach ( array( 'evcert_db_version', 'evcert_settings', 'evcert_verify_page', 'evcert_mine_page', 'evcert_quick_generator_page_id', 'evcert_days', 'evcert_doc_pepper', 'evcert_site_design', 'evcert_quick_design', 'evcert_rewrite_slug', 'evcert_signature', 'evcert_signature_image', 'evcert_signature_attachment' ) as $option ) {
 				delete_option( $option );
 			}
-			delete_transient( 'evcert_locale_names_tried' );
 		}
 
-		// Caches, made again when needed: share images and dompdf's font metrics.
-		$uploads = wp_get_upload_dir();
+		evcert_uninstall_files( is_array( $settings ) && ! empty( $settings['delete_data'] ) );
+	}
+}
+
+if ( ! function_exists( 'evcert_uninstall_files' ) ) {
+	/**
+	 * Removes the plugin's folder in uploads (uploads/events-certificates, includes/storage.php): always what imports left and the
+	 * caches (share images, the PDF engine's font metrics); with "delete all data" also the fonts imports brought, and the folder.
+	 *
+	 * @param bool $all Whether all data is deleted.
+	 */
+	function evcert_uninstall_files( $all ) {
+		$base = untrailingslashit( wp_get_upload_dir()['basedir'] ) . '/events-certificates';
 		require_once ABSPATH . 'wp-admin/includes/file.php';
-		if ( WP_Filesystem() ) {
-			global $wp_filesystem;
-			foreach ( array( 'evcert-share', 'evcert-fonts' ) as $dir ) {
-				if ( is_dir( $uploads['basedir'] . '/' . $dir ) ) {
-					$wp_filesystem->rmdir( $uploads['basedir'] . '/' . $dir, true );
-				}
+		if ( ! WP_Filesystem() ) {
+			return;
+		}
+		global $wp_filesystem;
+		foreach ( $all ? array( '' ) : array( '/tmp', '/share', '/cache' ) as $dir ) {
+			if ( is_dir( $base . $dir ) ) {
+				$wp_filesystem->rmdir( $base . $dir, true );
 			}
+		}
+		if ( $all ) {
+			delete_option( 'evcert_fonts' );
 		}
 	}
 }

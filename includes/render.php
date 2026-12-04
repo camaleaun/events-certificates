@@ -1723,7 +1723,7 @@ function svg_src( $svg ) {
  * @return string Image source.
  */
 function qr_src( $url, $color, $back = 'none', $placeholder = false ) {
-	if ( ! $placeholder && verifiable() && class_exists( '\EventsCertificate\Vendor\chillerlan\QRCode\QRCode' ) ) {
+	if ( ! $placeholder && verifiable() && ! \EventsCertificate\Environment\missing_requirements() ) {
 		$options = new \EventsCertificate\Vendor\chillerlan\QRCode\QROptions(
 			array(
 				'outputType'    => \EventsCertificate\Vendor\chillerlan\QRCode\QRCode::OUTPUT_MARKUP_SVG,
@@ -2626,8 +2626,11 @@ function pdf_body( array $items, callable $measure ) {
  * @return string PDF bytes.
  */
 function pdf_many( array $items ) {
-	$cache = wp_get_upload_dir()['basedir'] . '/evcert-fonts';
-	wp_mkdir_p( $cache );
+	$missing = \EventsCertificate\Environment\missing_requirements();
+	if ( $missing ) {
+		wp_die( esc_html( \EventsCertificate\Environment\requirements_message( $missing ) ), '', array( 'response' => 500 ) );
+	}
+	$cache = \EventsCertificate\Storage\dir( 'cache/fonts' );
 
 	$options = new \EventsCertificate\Vendor\Dompdf\Options();
 	$options->setChroot( array( dirname( __DIR__ ), wp_get_upload_dir()['basedir'] ) );

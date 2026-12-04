@@ -1444,7 +1444,7 @@ $evcert-sidebar-width: 280px;
 }
 
 // Paired fields (line height | letter spacing, left | width…): a label on two lines keeps the inputs level.
-.typography-block-support-panel .components-tools-panel-item.single-column,
+.evcert-typography-panel .components-tools-panel-item.single-column,
 .evcert-grid-2 > * {
 	align-self: end;
 }

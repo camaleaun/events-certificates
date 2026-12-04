@@ -2,20 +2,20 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-04T10:50:29+00:00\n"
 "Project-Id-Version: Events Certificates 0.71\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/events-certificates\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T02:56:34+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: events-certificates\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: events-certificates.php
+#: events-certificates.php:3
 #: includes/abilities.php:64
 #: includes/quick-generator.php:257
 #: includes/quick-generator.php:912
@@ -24,27 +24,23 @@ msgid "Events Certificates"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: events-certificates.php
+#: events-certificates.php:4
 msgid "https://github.com/wpbrasil/events-certificates"
 msgstr ""
 
 #. Description of the plugin
-#: events-certificates.php
-msgid "Attendance certificates for meetups, courses and WordCamps, with an optional code and QR code anyone can verify. Participants typed, pasted, from a Meetup CSV, GatherPress or WordCamp.org's CampTix."
+#: events-certificates.php:5
+msgid "Attendance certificates for meetups, courses and WordCamps, with an optional code and QR code anyone can verify. Participants can be typed, pasted or imported from a Meetup CSV, GatherPress or WordCamp.org's CampTix."
 msgstr ""
 
 #. Author of the plugin
-#: events-certificates.php
+#: events-certificates.php:9
 msgid "camaleaun"
 msgstr ""
 
 #. Author URI of the plugin
-#: events-certificates.php
+#: events-certificates.php:10
 msgid "https://profiles.wordpress.org/camaleaun/"
-msgstr ""
-
-#: events-certificates.php:33
-msgid "Events Certificates: the PDF and QR code libraries are missing. In the plugin folder, run bin/install.sh (see .github/CONTRIBUTING.md)."
 msgstr ""
 
 #: includes/abilities-admin.php:29
@@ -136,7 +132,7 @@ msgid "This rewrites what the site already has (data of the same name, or the se
 msgstr ""
 
 #: includes/abilities-admin.php:329
-#: includes/bundle.php:1092
+#: includes/bundle.php:1090
 #: includes/csv.php:97
 msgid "That file is too big or cannot be read."
 msgstr ""
@@ -993,8 +989,8 @@ msgstr ""
 #: includes/events-generator.php:357
 #: includes/events-generator.php:359
 #: includes/events.php:73
-#: includes/verify.php:709
-#: build/routes/editor/content.js:5013
+#: includes/verify.php:679
+#: build/routes/editor/content.js:5014
 msgid "Event"
 msgstr ""
 
@@ -1004,7 +1000,7 @@ msgstr ""
 #: build-blocks/screen.js:1139
 #: build-blocks/settings-signature.js:546
 #: build-signer/index.js:504
-#: build/routes/editor/content.js:3636
+#: build/routes/editor/content.js:3637
 msgid "Signer"
 msgstr ""
 
@@ -1014,13 +1010,13 @@ msgstr ""
 #: build-blocks/settings-signature.js:549
 #: build-signer/index.js:507
 #: build/routes/editor/content.js:2584
-#: build/routes/editor/content.js:3639
-#: build/routes/editor/content.js:5032
+#: build/routes/editor/content.js:3640
+#: build/routes/editor/content.js:5033
 msgid "Signer role"
 msgstr ""
 
 #: includes/admin-app.php:162
-#: build/routes/editor/content.js:5019
+#: build/routes/editor/content.js:5020
 msgid "Location"
 msgstr ""
 
@@ -1028,9 +1024,9 @@ msgstr ""
 #: includes/class-list-table.php:97
 #: includes/events-admin.php:1254
 #: includes/render.php:1302
-#: includes/verify.php:714
-#: build/routes/editor/content.js:5023
-#: build/routes/editor/content.js:5045
+#: includes/verify.php:684
+#: build/routes/editor/content.js:5024
+#: build/routes/editor/content.js:5046
 msgid "Workload"
 msgstr ""
 
@@ -1053,7 +1049,7 @@ msgstr ""
 #: includes/admin-app.php:323
 #: includes/quick-generator.php:149
 #: includes/render.php:1406
-#: build/routes/editor/content.js:5049
+#: build/routes/editor/content.js:5050
 msgid "SPEAKER"
 msgstr ""
 
@@ -1132,11 +1128,11 @@ msgstr ""
 #: build-signer/index.js:520
 #: build/routes/editor/content.js:542
 #: build/routes/editor/content.js:2586
-#: build/routes/editor/content.js:3652
-#: build/routes/editor/content.js:4570
-#: build/routes/editor/content.js:7678
-#: build/routes/editor/content.js:8015
-#: build/routes/editor/content.js:9832
+#: build/routes/editor/content.js:3653
+#: build/routes/editor/content.js:4571
+#: build/routes/editor/content.js:7679
+#: build/routes/editor/content.js:8016
+#: build/routes/editor/content.js:9833
 msgid "Verification"
 msgstr ""
 
@@ -1173,7 +1169,7 @@ msgstr ""
 
 #: includes/admin-settings.php:231
 #: includes/admin-settings.php:811
-#: build/routes/editor/content.js:5021
+#: build/routes/editor/content.js:5022
 msgid "Date of issue"
 msgstr ""
 
@@ -1429,11 +1425,11 @@ msgstr ""
 #: includes/admin-settings.php:684
 #: includes/compat/camptix-days.php:202
 #: includes/tools.php:95
-#: includes/verify.php:673
-#: includes/verify.php:675
+#: includes/verify.php:643
+#: includes/verify.php:645
 #: build-blocks/screen.js:3019
-#: build/routes/editor/content.js:4472
-#, php-format,js-format
+#: build/routes/editor/content.js:4473
+#, js-format,php-format
 msgid "%1$s: %2$s"
 msgstr ""
 
@@ -1461,14 +1457,14 @@ msgstr ""
 #: includes/events-admin.php:1276
 #: includes/events-admin.php:1277
 #: includes/events-admin.php:1432
-#: includes/verify.php:708
+#: includes/verify.php:678
 #: build-blocks/event-pictures.js:602
 #: build-blocks/screen.js:1135
 #: build-blocks/settings-signature.js:542
 #: build-signer/index.js:500
-#: build/routes/editor/content.js:3632
-#: build/routes/editor/content.js:4733
-#: build/routes/editor/content.js:4771
+#: build/routes/editor/content.js:3633
+#: build/routes/editor/content.js:4734
+#: build/routes/editor/content.js:4772
 msgid "Name"
 msgstr ""
 
@@ -1517,12 +1513,12 @@ msgid "Printed certificates would no longer be verifiable. Leave it off unless y
 msgstr ""
 
 #: includes/admin-settings.php:873
-#: build/routes/editor/content.js:10810
+#: build/routes/editor/content.js:10812
 msgid "Declaration"
 msgstr ""
 
 #: includes/admin-settings.php:880
-#: includes/tools.php:322
+#: includes/tools.php:318
 msgid "Tools"
 msgstr ""
 
@@ -1532,9 +1528,9 @@ msgstr ""
 #: includes/generator.php:488
 #: build-blocks/blocks.js:165
 #: build-blocks/blocks.js:181
-#: build/routes/editor/content.js:7955
-#: build/routes/editor/content.js:10828
-#: build/routes/editor/content.js:11016
+#: build/routes/editor/content.js:7956
+#: build/routes/editor/content.js:10830
+#: build/routes/editor/content.js:11018
 msgid "Settings"
 msgstr ""
 
@@ -1645,9 +1641,9 @@ msgstr ""
 #: includes/class-list-table.php:95
 #: includes/events-admin.php:1280
 #: includes/events-admin.php:1281
-#: includes/verify.php:711
+#: includes/verify.php:681
 #: build-signer/index.js:1610
-#: build/routes/editor/content.js:5029
+#: build/routes/editor/content.js:5030
 msgid "Role"
 msgstr ""
 
@@ -1668,9 +1664,9 @@ msgstr ""
 #: includes/events-admin.php:1121
 #: includes/events-admin.php:1467
 #: build/routes/editor/content.js:552
-#: build/routes/editor/content.js:4736
-#: build/routes/editor/content.js:4774
-#: build/routes/editor/content.js:10841
+#: build/routes/editor/content.js:4737
+#: build/routes/editor/content.js:4775
+#: build/routes/editor/content.js:10843
 msgid "Save"
 msgstr ""
 
@@ -1691,7 +1687,7 @@ msgstr ""
 #: includes/bundle-admin.php:218
 #: includes/restrictions.php:34
 #: build/routes/editor/content.js:602
-#: build/routes/editor/content.js:10848
+#: build/routes/editor/content.js:10850
 msgid "Export"
 msgstr ""
 
@@ -1934,7 +1930,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/bundle-admin.php:553
-msgid "Fonts go to the Font Library and pictures to the Media Library; one that is already there is left as it is."
+msgid "Fonts are kept by the plugin (in the uploads folder) and pictures go to the Media Library; one that is already there is left as it is."
 msgstr ""
 
 #: includes/bundle-admin.php:553
@@ -1951,7 +1947,7 @@ msgstr ""
 
 #: includes/bundle-admin.php:568
 #: includes/bundle-admin.php:630
-#: build/routes/editor/content.js:6652
+#: build/routes/editor/content.js:6653
 msgid "Choose another file"
 msgstr ""
 
@@ -2104,85 +2100,85 @@ msgstr ""
 msgid "The ZIP file could not be made."
 msgstr ""
 
-#: includes/bundle.php:907
+#: includes/bundle.php:905
 msgid "named twice"
 msgstr ""
 
-#: includes/bundle.php:910
+#: includes/bundle.php:908
 msgid "encrypted"
 msgstr ""
 
-#: includes/bundle.php:915
+#: includes/bundle.php:913
 msgid "a link"
 msgstr ""
 
-#: includes/bundle.php:918
+#: includes/bundle.php:916
 msgid "too compressed"
 msgstr ""
 
-#: includes/bundle.php:955
+#: includes/bundle.php:953
 msgid "The file has more fonts and pictures than are taken at once; the rest were left out."
 msgstr ""
 
 #. translators: %s: a file name from the file.
-#: includes/bundle.php:964
+#: includes/bundle.php:962
 #, php-format
 msgid "%s was left out: it is not a font or picture with a plain name."
 msgstr ""
 
 #. translators: 1: a file name from the file, 2: what is wrong with it (encrypted, a link, named twice…).
-#: includes/bundle.php:972
+#: includes/bundle.php:970
 #, php-format
 msgid "%1$s was left out: it is %2$s."
 msgstr ""
 
 #. translators: %s: a file name from the file.
-#: includes/bundle.php:977
+#: includes/bundle.php:975
 #, php-format
 msgid "%s was left out: it is missing or too big."
 msgstr ""
 
 #. translators: %s: a file name from the file.
-#: includes/bundle.php:983
+#: includes/bundle.php:981
 #, php-format
 msgid "%s was left out: it could not be read."
 msgstr ""
 
 #. translators: %s: a file name from the file.
-#: includes/bundle.php:1020
+#: includes/bundle.php:1018
 #, php-format
 msgid "%s was left out: it is not what the file says it is."
 msgstr ""
 
-#: includes/bundle.php:1062
+#: includes/bundle.php:1060
 msgid "This server cannot open ZIP files (PHP ZipArchive is missing)."
 msgstr ""
 
-#: includes/bundle.php:1066
-#: includes/bundle.php:1073
-#: includes/bundle.php:1104
+#: includes/bundle.php:1064
+#: includes/bundle.php:1071
+#: includes/bundle.php:1102
 msgid "That is not an Events Certificates file."
 msgstr ""
 
 #. translators: %s: what the site does not allow (e.g. "Fonts in packages").
-#: includes/bundle.php:1185
+#: includes/bundle.php:1183
 #, php-format
 msgid "%s were left out of the import: this site does not allow them."
 msgstr ""
 
 #. translators: 1: template name, 2: elements removed, 3: pictures removed, 4: paths removed.
-#: includes/bundle.php:1342
+#: includes/bundle.php:1340
 #, php-format
 msgid "Template \"%1$s\": removed %2$d elements it may not have, %3$d pictures that are not in this site's Media Library and %4$d drawing paths that are not valid."
 msgstr ""
 
 #. translators: %s: the code of a certificate.
-#: includes/bundle.php:1643
+#: includes/bundle.php:1642
 #, php-format
 msgid "The certificate %s is already here with other content; it was left as it is."
 msgstr ""
 
-#: includes/bundle.php:1842
+#: includes/bundle.php:1841
 msgid "This site has certificates checked with its own secret key, so the one in the file was not used: document numbers of the imported certificates will not be matched here."
 msgstr ""
 
@@ -2237,8 +2233,8 @@ msgstr ""
 #: includes/class-templates-list-table.php:58
 #: includes/class-templates-list-table.php:184
 #: build/routes/editor/content.js:606
-#: build/routes/editor/content.js:10860
-#: build/routes/editor/content.js:11203
+#: build/routes/editor/content.js:10862
+#: build/routes/editor/content.js:11215
 msgid "Restore"
 msgstr ""
 
@@ -2353,7 +2349,7 @@ msgstr ""
 #: build-blocks/screen.js:1128
 #: build-blocks/settings-signature.js:535
 #: build-signer/index.js:493
-#: build/routes/editor/content.js:3625
+#: build/routes/editor/content.js:3626
 msgid "Date"
 msgstr ""
 
@@ -2371,7 +2367,6 @@ msgstr ""
 msgid "All dates"
 msgstr ""
 
-#. translators: %s: event name.
 #: includes/class-events-list-table.php:157
 #: includes/class-events-list-table.php:268
 #: includes/class-events-list-table.php:282
@@ -2397,7 +2392,7 @@ msgstr ""
 #: includes/class-people-list-table.php:328
 #: includes/class-templates-list-table.php:193
 #: build-signer/index.js:1614
-#: build/routes/editor/content.js:6284
+#: build/routes/editor/content.js:6285
 msgid "Edit"
 msgstr ""
 
@@ -2440,7 +2435,7 @@ msgstr ""
 #: includes/class-list-table.php:94
 #: includes/compat/camptix-front.php:497
 #: includes/mine.php:551
-#: includes/verify.php:718
+#: includes/verify.php:688
 #: build-blocks/event-pictures.js:590
 #: build-blocks/event-pictures.js:1256
 #: build-blocks/screen.js:1123
@@ -2449,8 +2444,8 @@ msgstr ""
 #: build-blocks/settings-signature.js:1068
 #: build-signer/index.js:488
 #: build-signer/index.js:1252
-#: build/routes/editor/content.js:3620
-#: build/routes/editor/content.js:7109
+#: build/routes/editor/content.js:3621
+#: build/routes/editor/content.js:7110
 msgid "Code"
 msgstr ""
 
@@ -2475,15 +2470,14 @@ msgstr ""
 #: includes/class-list-table.php:348
 #: includes/class-people-list-table.php:410
 #: includes/mine.php:601
-#: build/routes/editor/content.js:8341
+#: build/routes/editor/content.js:8342
 msgid "View"
 msgstr ""
 
-#. translators: %s: a participant's name.
 #: includes/class-list-table.php:351
 #: includes/events-generator.php:412
 #: includes/preview.php:303
-#: includes/verify.php:663
+#: includes/verify.php:633
 msgid "PDF"
 msgstr ""
 
@@ -2598,8 +2592,8 @@ msgid "Download current"
 msgstr ""
 
 #: includes/class-people-list-table.php:411
-#: includes/verify.php:396
-#: includes/verify.php:540
+#: includes/verify.php:366
+#: includes/verify.php:510
 msgid "Revoked"
 msgstr ""
 
@@ -2614,7 +2608,7 @@ msgstr ""
 
 #: includes/class-templates-list-table.php:47
 #: includes/templates.php:380
-#: build/routes/editor/content.js:4589
+#: build/routes/editor/content.js:4590
 msgid "Applies to"
 msgstr ""
 
@@ -2630,15 +2624,14 @@ msgstr ""
 msgid "Quick Edit"
 msgstr ""
 
-#. translators: %s: template name.
 #: includes/class-templates-list-table.php:196
 #: build-blocks/event-pictures.js:1018
 #: build-blocks/screen.js:1551
 #: build-blocks/settings-signature.js:830
 #: build-signer/index.js:1014
 #: build/routes/editor/content.js:580
-#: build/routes/editor/content.js:5962
-#: build/routes/editor/content.js:6875
+#: build/routes/editor/content.js:5963
+#: build/routes/editor/content.js:6876
 msgid "Duplicate"
 msgstr ""
 
@@ -2655,9 +2648,9 @@ msgstr ""
 #: build-blocks/screen.js:1234
 #: build-blocks/settings-signature.js:641
 #: build-signer/index.js:599
-#: build/routes/editor/content.js:3797
-#: build/routes/editor/content.js:7262
-#: build/routes/editor/content.js:7590
+#: build/routes/editor/content.js:3798
+#: build/routes/editor/content.js:7263
+#: build/routes/editor/content.js:7591
 msgid "Default"
 msgstr ""
 
@@ -2667,7 +2660,7 @@ msgid "Quick"
 msgstr ""
 
 #: includes/class-templates-list-table.php:241
-#: build/routes/editor/content.js:4590
+#: build/routes/editor/content.js:4591
 msgid "Everyone else"
 msgstr ""
 
@@ -2676,7 +2669,7 @@ msgid "The Quick generator"
 msgstr ""
 
 #: includes/class-templates-list-table.php:255
-#: build/routes/editor/content.js:4590
+#: build/routes/editor/content.js:4591
 msgid "Nobody yet"
 msgstr ""
 
@@ -2758,7 +2751,7 @@ msgstr ""
 
 #: includes/compat/camptix-days.php:168
 #: includes/compat/camptix-days.php:172
-#: build/routes/editor/content.js:5036
+#: build/routes/editor/content.js:5037
 msgid "Days"
 msgstr ""
 
@@ -2814,13 +2807,13 @@ msgstr ""
 #: build-blocks/settings-signature.js:1453
 #: build-blocks/settings-signature.js:1701
 #: build-signer/index.js:1510
-#: build/routes/editor/content.js:4691
-#: build/routes/editor/content.js:4735
-#: build/routes/editor/content.js:4773
-#: build/routes/editor/content.js:6360
-#: build/routes/editor/content.js:6664
-#: build/routes/editor/content.js:8621
-#: build/routes/editor/content.js:11204
+#: build/routes/editor/content.js:4692
+#: build/routes/editor/content.js:4736
+#: build/routes/editor/content.js:4774
+#: build/routes/editor/content.js:6361
+#: build/routes/editor/content.js:6665
+#: build/routes/editor/content.js:8622
+#: build/routes/editor/content.js:11216
 msgid "Cancel"
 msgstr ""
 
@@ -2833,9 +2826,9 @@ msgstr ""
 #: build-blocks/screen.js:3412
 #: build-signer/index.js:1595
 #: build/routes/editor/content.js:3580
-#: build/routes/editor/content.js:5051
-#: build/routes/editor/content.js:11018
-#: build/routes/editor/content.js:11171
+#: build/routes/editor/content.js:5052
+#: build/routes/editor/content.js:11020
+#: build/routes/editor/content.js:11183
 msgid "Certificate"
 msgstr ""
 
@@ -2902,12 +2895,12 @@ msgid "Your certificate was corrected. The previous code now says it was replace
 msgstr ""
 
 #: includes/compat/camptix-front.php:499
-#: includes/verify.php:716
+#: includes/verify.php:686
 #: build-blocks/event-pictures.js:600
 #: build-blocks/screen.js:1133
 #: build-blocks/settings-signature.js:540
 #: build-signer/index.js:498
-#: build/routes/editor/content.js:3630
+#: build/routes/editor/content.js:3631
 msgid "Issued on"
 msgstr ""
 
@@ -2930,7 +2923,7 @@ msgstr ""
 #: includes/compat/camptix-front.php:525
 #: includes/csv.php:60
 #: includes/events-admin.php:1439
-#: includes/verify.php:473
+#: includes/verify.php:443
 msgid "E-mail"
 msgstr ""
 
@@ -3040,13 +3033,13 @@ msgstr ""
 #: includes/events-admin.php:1237
 #: includes/quick-generator.php:476
 #: build-blocks/screen.js:3490
-#: build/routes/editor/content.js:5014
+#: build/routes/editor/content.js:5015
 msgid "Community"
 msgstr ""
 
 #: includes/csv.php:50
 #: includes/events-admin.php:1247
-#: build/routes/editor/content.js:5015
+#: build/routes/editor/content.js:5016
 msgid "Speakers"
 msgstr ""
 
@@ -3093,7 +3086,6 @@ msgstr ""
 msgid "%s (copy)"
 msgstr ""
 
-#. translators: %s: name of the certificate template copied.
 #: includes/designs.php:226
 #: build-blocks/admin-commands.js:90
 msgid "New template"
@@ -3107,7 +3099,7 @@ msgid "Certificate templates"
 msgstr ""
 
 #: includes/designs.php:651
-#: build/routes/editor/content.js:10805
+#: build/routes/editor/content.js:10807
 msgid "Certificate template"
 msgstr ""
 
@@ -3128,6 +3120,16 @@ msgstr ""
 
 #: includes/documents.php:229
 msgid "Passport"
+msgstr ""
+
+#: includes/environment.php:222
+msgid "Events Certificates cannot make PDFs or QR codes: the libraries it brings are missing. Install the plugin again from WordPress.org."
+msgstr ""
+
+#. translators: %s: names of PHP extensions, comma-separated (e.g. "dom, mbstring").
+#: includes/environment.php:226
+#, php-format
+msgid "Events Certificates cannot make PDFs or QR codes: the PHP extensions %s are not turned on. Ask your host to turn them on."
 msgstr ""
 
 #: includes/events-admin.php:229
@@ -3428,7 +3430,7 @@ msgstr ""
 #: includes/events-admin.php:1223
 #: includes/quick-generator.php:558
 #: build-blocks/screen.js:3579
-#: build/routes/editor/content.js:5017
+#: build/routes/editor/content.js:5018
 msgid "Event link"
 msgstr ""
 
@@ -3460,11 +3462,11 @@ msgstr ""
 #: build-signer/index.js:1613
 #: build/routes/editor/content.js:541
 #: build/routes/editor/content.js:2582
-#: build/routes/editor/content.js:3635
-#: build/routes/editor/content.js:6177
-#: build/routes/editor/content.js:7676
-#: build/routes/editor/content.js:9363
-#: build/routes/editor/content.js:9832
+#: build/routes/editor/content.js:3636
+#: build/routes/editor/content.js:6178
+#: build/routes/editor/content.js:7677
+#: build/routes/editor/content.js:9364
+#: build/routes/editor/content.js:9833
 msgid "Signature"
 msgstr ""
 
@@ -3601,7 +3603,7 @@ msgstr ""
 #: includes/events-generator.php:412
 #: includes/quick-generator.php:176
 #: build-blocks/screen.js:3458
-#, php-format,js-format
+#, js-format,php-format
 msgid "Download the certificate of %s"
 msgstr ""
 
@@ -3617,11 +3619,11 @@ msgstr ""
 msgid "The event needs a start date."
 msgstr ""
 
-#: includes/fonts.php:138
+#: includes/fonts.php:144
 msgid "Serif"
 msgstr ""
 
-#: includes/fonts.php:138
+#: includes/fonts.php:144
 msgid "Sans-serif"
 msgstr ""
 
@@ -3645,7 +3647,7 @@ msgstr ""
 #. translators: %s: language name.
 #: includes/generator.php:202
 #: build-signer/index.js:1557
-#, php-format,js-format
+#, js-format,php-format
 msgid "Switch to %s"
 msgstr ""
 
@@ -3761,7 +3763,6 @@ msgstr ""
 msgid "Thank you for taking part in %s! Here are your certificates."
 msgstr ""
 
-#. translators: %s: event title.
 #: includes/mine.php:583
 #, php-format
 msgid "Thank you for taking part in %s! Here is your certificate."
@@ -3784,8 +3785,8 @@ msgid "To get the certificate itself, confirm that this e-mail is yours."
 msgstr ""
 
 #: includes/mine.php:615
-#: includes/verify.php:652
-#: includes/verify.php:661
+#: includes/verify.php:622
+#: includes/verify.php:631
 msgid "Authenticate"
 msgstr ""
 
@@ -3827,7 +3828,7 @@ msgid "Not a certificate design."
 msgstr ""
 
 #: includes/preview.php:286
-#: includes/verify.php:639
+#: includes/verify.php:609
 msgid "Certificate tools"
 msgstr ""
 
@@ -3841,20 +3842,20 @@ msgstr ""
 #: build-blocks/settings-signature.js:1261
 #: build-signer/index.js:1342
 #: build-signer/index.js:1445
-#: build/routes/editor/content.js:8454
-#: build/routes/editor/content.js:8556
+#: build/routes/editor/content.js:8455
+#: build/routes/editor/content.js:8557
 msgid "Preview"
 msgstr ""
 
 #: includes/preview.php:300
-#: includes/verify.php:678
-#: build/routes/editor/content.js:4187
+#: includes/verify.php:648
+#: build/routes/editor/content.js:4188
 msgid "Light"
 msgstr ""
 
 #: includes/preview.php:300
-#: includes/verify.php:678
-#: build/routes/editor/content.js:4188
+#: includes/verify.php:648
+#: build/routes/editor/content.js:4189
 msgid "Dark"
 msgstr ""
 
@@ -3945,13 +3946,13 @@ msgstr ""
 #. translators: %s: person's name.
 #: includes/quick-generator.php:173
 #: build-blocks/screen.js:3433
-#, php-format,js-format
+#, js-format,php-format
 msgid "Include %s"
 msgstr ""
 
 #: includes/quick-generator.php:174
 #: build-blocks/screen.js:3443
-#: build/routes/editor/content.js:5012
+#: build/routes/editor/content.js:5013
 msgid "Participant name"
 msgstr ""
 
@@ -3968,7 +3969,7 @@ msgstr ""
 #. translators: 1: people selected, 2: people in the list.
 #: includes/quick-generator.php:180
 #: build-blocks/screen.js:3421
-#, php-format,js-format
+#, js-format,php-format
 msgid "%1$d of %2$d selected"
 msgstr ""
 
@@ -3987,21 +3988,21 @@ msgstr ""
 #. translators: %d: number of people.
 #: includes/quick-generator.php:184
 #: build-blocks/screen.js:3287
-#, php-format,js-format
+#, js-format,php-format
 msgid "%d people imported"
 msgstr ""
 
 #. translators: %d: number of people.
 #: includes/quick-generator.php:186
 #: build-blocks/screen.js:3289
-#, php-format,js-format
+#, js-format,php-format
 msgid "%d with RSVP \"No\" left out"
 msgstr ""
 
 #. translators: %d: number of people.
 #: includes/quick-generator.php:188
 #: build-blocks/screen.js:3292
-#, php-format,js-format
+#, js-format,php-format
 msgid "%d marked as absent were left unchecked"
 msgstr ""
 
@@ -4022,14 +4023,14 @@ msgstr ""
 #. translators: %d: number of names.
 #: includes/quick-generator.php:193
 #: build-blocks/screen.js:3287
-#, php-format,js-format
+#, js-format,php-format
 msgid "%d name(s) added."
 msgstr ""
 
 #. translators: %s: what is missing (the title, the date).
 #: includes/quick-generator.php:195
 #: build-blocks/screen.js:3259
-#, php-format,js-format
+#, js-format,php-format
 msgid "Fill in %s of the meetup before generating."
 msgstr ""
 
@@ -4343,8 +4344,8 @@ msgid "Certificates of participation"
 msgstr ""
 
 #: includes/quick-generator.php:1161
-#: includes/tools.php:192
-#: includes/tools.php:294
+#: includes/tools.php:191
+#: includes/tools.php:290
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -4356,25 +4357,25 @@ msgstr ""
 msgid "Recreate the generator page"
 msgstr ""
 
-#: includes/quick-generator.php:1196
-#: includes/tools.php:199
+#: includes/quick-generator.php:1201
+#: includes/tools.php:198
 msgid "The generator page was made again, in the language of the site."
 msgstr ""
 
-#: includes/quick-generator.php:1198
+#: includes/quick-generator.php:1203
 msgid "View the page"
 msgstr ""
 
-#: includes/quick-generator.php:1201
+#: includes/quick-generator.php:1206
 msgid "The generator page could not be made again."
 msgstr ""
 
-#: includes/quick-generator.php:1229
-#: includes/quick-generator.php:1245
+#: includes/quick-generator.php:1234
+#: includes/quick-generator.php:1250
 msgid "Certificate generator (blank canvas)"
 msgstr ""
 
-#: includes/quick-generator.php:1230
+#: includes/quick-generator.php:1235
 msgid "The page's content on its own, with no header or footer: for the certificate generator."
 msgstr ""
 
@@ -4387,9 +4388,9 @@ msgstr ""
 
 #. translators: 1: a name, a label or a date, 2: its value or name (e.g. "Language: English", "Contributor Day", "Brazil: CPF").
 #: includes/render.php:983
-#: includes/verify.php:640
-#: includes/verify.php:654
-#: includes/verify.php:673
+#: includes/verify.php:610
+#: includes/verify.php:624
+#: includes/verify.php:643
 #, php-format
 msgid "%1$s — %2$s"
 msgstr ""
@@ -4410,23 +4411,23 @@ msgstr ""
 
 #: includes/render.php:1269
 #: includes/render.php:1308
-#: build/routes/editor/content.js:5041
+#: build/routes/editor/content.js:5042
 msgid "Declaration of participation"
 msgstr ""
 
 #: includes/render.php:1278
 #: includes/render.php:1309
-#: build/routes/editor/content.js:5042
+#: build/routes/editor/content.js:5043
 msgid "Activities and workload declared by the participant. The event confirms only their presence on each day; sessions are chosen freely and are not checked one by one."
 msgstr ""
 
 #: includes/render.php:1294
-#: build/routes/editor/content.js:5050
+#: build/routes/editor/content.js:5051
 msgid "Certificate of participation"
 msgstr ""
 
 #: includes/render.php:1297
-#: build/routes/editor/content.js:5052
+#: build/routes/editor/content.js:5053
 msgid "This is to certify that"
 msgstr ""
 
@@ -4436,42 +4437,42 @@ msgstr ""
 #: build-blocks/settings-signature.js:534
 #: build-signer/index.js:492
 #: build/routes/editor/content.js:540
-#: build/routes/editor/content.js:3624
-#: build/routes/editor/content.js:5053
-#: build/routes/editor/content.js:6179
-#: build/routes/editor/content.js:7668
-#: build/routes/editor/content.js:9832
+#: build/routes/editor/content.js:3625
+#: build/routes/editor/content.js:5054
+#: build/routes/editor/content.js:6180
+#: build/routes/editor/content.js:7669
+#: build/routes/editor/content.js:9833
 msgid "Date of emission"
 msgstr ""
 
 #: includes/render.php:1301
-#: build/routes/editor/content.js:5044
+#: build/routes/editor/content.js:5045
 msgid "took part in"
 msgstr ""
 
 #: includes/render.php:1303
-#: build/routes/editor/content.js:5046
+#: build/routes/editor/content.js:5047
 msgid "DATE"
 msgstr ""
 
 #: includes/render.php:1304
-#: build/routes/editor/content.js:5047
+#: build/routes/editor/content.js:5048
 msgid "TIME"
 msgstr ""
 
 #: includes/render.php:1305
-#: build/routes/editor/content.js:5048
+#: build/routes/editor/content.js:5049
 msgid "VENUE"
 msgstr ""
 
 #: includes/render.php:1306
 #: build/routes/editor/content.js:2580
-#: build/routes/editor/content.js:5054
+#: build/routes/editor/content.js:5055
 msgid "Place and date"
 msgstr ""
 
 #: includes/render.php:1307
-#: build/routes/editor/content.js:5055
+#: build/routes/editor/content.js:5056
 msgid "Use the code above to verify at:"
 msgstr ""
 
@@ -4564,21 +4565,21 @@ msgstr ""
 msgid "“%1$s” and “%2$s” happen at the same time: choose one."
 msgstr ""
 
-#: includes/share-image.php:181
+#: includes/share-image.php:179
 msgid "Certificate not found."
 msgstr ""
 
-#: includes/share-image.php:185
+#: includes/share-image.php:183
 msgid "Unknown language."
 msgstr ""
 
-#: includes/share-image.php:188
-#: includes/share-image.php:193
-#: includes/share-image.php:200
+#: includes/share-image.php:186
+#: includes/share-image.php:191
+#: includes/share-image.php:198
 msgid "Expected a 1200×630 PNG image."
 msgstr ""
 
-#: includes/share-image.php:217
+#: includes/share-image.php:215
 msgid "The image could not be saved."
 msgstr ""
 
@@ -4770,7 +4771,7 @@ msgid "Caches"
 msgstr ""
 
 #: includes/tools.php:129
-msgid "Empties the share images, the fonts of the PDFs and the language names. They are made again when needed."
+msgid "Empties the share images and the fonts of the PDFs. They are made again when needed."
 msgstr ""
 
 #: includes/tools.php:130
@@ -4791,57 +4792,56 @@ msgstr[1] ""
 msgid "Page %1$d: %2$s"
 msgstr ""
 
-#: includes/tools.php:200
+#: includes/tools.php:199
 msgid "The generator page was not made: this site does not use it (an integration is active)."
 msgstr ""
 
-#: includes/tools.php:208
+#: includes/tools.php:207
 msgid "Both starter templates are there."
 msgstr ""
 
-#. translators: %s: names of the templates made, separated by commas.
-#: includes/tools.php:212
+#: includes/tools.php:211
 #, php-format
 msgid "Made: %s."
 msgstr ""
 
-#: includes/tools.php:215
+#: includes/tools.php:214
 msgid "Basic is the default template and Meetup the Quick generator's."
 msgstr ""
 
-#: includes/tools.php:222
+#: includes/tools.php:221
 msgid "The tables are up to date."
 msgstr ""
 
-#: includes/tools.php:227
+#: includes/tools.php:226
 msgid "The addresses were updated."
 msgstr ""
 
 #. translators: %s: number of files removed.
-#: includes/tools.php:233
+#: includes/tools.php:232
 #, php-format
 msgid "The caches were emptied (%s file)."
 msgid_plural "The caches were emptied (%s files)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/tools.php:236
+#: includes/tools.php:235
 msgid "That action does not exist."
 msgstr ""
 
-#: includes/tools.php:252
+#: includes/tools.php:251
 msgid "The page is there; nothing was changed."
 msgstr ""
 
-#: includes/tools.php:263
+#: includes/tools.php:262
 msgid "The page was made."
 msgstr ""
 
-#: includes/tools.php:264
+#: includes/tools.php:263
 msgid "The page was not made: another page already has its address."
 msgstr ""
 
-#: includes/tools.php:323
+#: includes/tools.php:319
 msgid "Make again what the plugin makes once. Nothing here deletes what you made: a page that is there goes to the Trash, a template that is there stays."
 msgstr ""
 
@@ -4867,8 +4867,8 @@ msgstr ""
 
 #: includes/tutorial-step-image.php:69
 #: includes/verify-page.php:176
-#: includes/verify.php:731
-#: includes/verify.php:767
+#: includes/verify.php:701
+#: includes/verify.php:737
 msgid "Check"
 msgstr ""
 
@@ -4881,7 +4881,7 @@ msgid "Comment"
 msgstr ""
 
 #: includes/tutorial-step-image.php:72
-#: build/routes/editor/content.js:5960
+#: build/routes/editor/content.js:5961
 msgid "Copy"
 msgstr ""
 
@@ -4910,7 +4910,7 @@ msgid "People"
 msgstr ""
 
 #: includes/tutorial-step-image.php:79
-#: build/routes/editor/content.js:6383
+#: build/routes/editor/content.js:6384
 msgid "Search"
 msgstr ""
 
@@ -5116,7 +5116,6 @@ msgctxt "Meetup"
 msgid "%1$s %2$s"
 msgstr ""
 
-#. translators: Meetup's own wording. %1$s: the main host. %2$d: how many other hosts. Write it as Meetup shows it in your language.
 #: includes/tutorial-step-image.php:337
 #, php-format
 msgctxt "Meetup"
@@ -5139,7 +5138,6 @@ msgctxt "Meetup"
 msgid "%1$s is a %2$s"
 msgstr ""
 
-#. translators: Meetup's own wording. %1$s: the host. %2$s: the title, in bold. Write it as Meetup shows it in your language.
 #: includes/tutorial-step-image.php:355
 msgctxt "Meetup"
 msgid "Super Organizer"
@@ -5274,8 +5272,8 @@ msgstr ""
 
 #. translators: %s: person's name.
 #: includes/verify-page.php:143
-#: includes/verify.php:534
-#: includes/verify.php:762
+#: includes/verify.php:504
+#: includes/verify.php:732
 #: build-blocks/blocks.js:170
 msgid "Check a certificate"
 msgstr ""
@@ -5285,143 +5283,143 @@ msgid "No certificate has this code. Check it and try again."
 msgstr ""
 
 #: includes/verify-page.php:160
-#: includes/verify.php:765
-#: build/routes/editor/content.js:5033
+#: includes/verify.php:735
+#: build/routes/editor/content.js:5034
 msgid "Certificate code"
 msgstr ""
 
-#: includes/verify.php:387
+#: includes/verify.php:357
 msgid "Replaced by a corrected certificate"
 msgstr ""
 
 #. translators: %s: link to the new certificate.
-#: includes/verify.php:390
+#: includes/verify.php:360
 #, php-format
 msgid "This code was valid, but the certificate was corrected. See the current one: %s"
 msgstr ""
 
-#: includes/verify.php:403
+#: includes/verify.php:373
 msgid "Certificate on record"
 msgstr ""
 
 #. translators: %s: event name.
-#: includes/verify.php:442
+#: includes/verify.php:412
 #, php-format
 msgid "Certificate of participation: %s"
 msgstr ""
 
 #. translators: %s: event name.
-#: includes/verify.php:447
+#: includes/verify.php:417
 #, php-format
 msgid "My certificate from %s"
 msgstr ""
 
-#: includes/verify.php:453
+#: includes/verify.php:423
 msgid "Add to LinkedIn profile"
 msgstr ""
 
 #. translators: %s: person's name.
-#: includes/verify.php:534
+#: includes/verify.php:504
 #, php-format
 msgid "Certificate: %s"
 msgstr ""
 
-#: includes/verify.php:536
+#: includes/verify.php:506
 msgid "Not authenticated yet"
 msgstr ""
 
-#: includes/verify.php:538
+#: includes/verify.php:508
 msgid "On record"
 msgstr ""
 
-#: includes/verify.php:539
+#: includes/verify.php:509
 msgid "Replaced"
 msgstr ""
 
 #. translators: 1: page title, 2: site name.
-#: includes/verify.php:563
+#: includes/verify.php:533
 #, php-format
 msgid "%1$s – %2$s"
 msgstr ""
 
 #. translators: 1: a name, a label or a date, 2: its value or name (e.g. "Language: English", "Contributor Day", "Brazil: CPF").
-#: includes/verify.php:640
+#: includes/verify.php:610
 msgid "Show tools"
 msgstr ""
 
 #. translators: 1: a name, a label or a date, 2: its value or name (e.g. "Language: English", "Contributor Day", "Brazil: CPF").
-#: includes/verify.php:654
-#: includes/verify.php:681
+#: includes/verify.php:624
+#: includes/verify.php:651
 msgid "Details"
 msgstr ""
 
-#: includes/verify.php:656
+#: includes/verify.php:626
 msgid "Dock to the left corner"
 msgstr ""
 
-#: includes/verify.php:657
+#: includes/verify.php:627
 msgid "Dock to the right corner"
 msgstr ""
 
-#: includes/verify.php:666
+#: includes/verify.php:636
 msgid "Share"
 msgstr ""
 
 #. translators: 1: a name, a label or a date, 2: its value or name (e.g. "Language: English", "Contributor Day", "Brazil: CPF").
-#: includes/verify.php:673
-#: includes/verify.php:675
+#: includes/verify.php:643
+#: includes/verify.php:645
 #: build-signer/index.js:1560
-#: build/routes/editor/content.js:8370
+#: build/routes/editor/content.js:8371
 msgid "Language"
 msgstr ""
 
-#: includes/verify.php:689
+#: includes/verify.php:659
 msgid "This is a simplified view. Confirm that the e-mail is yours to get the full certificate, with its PDF."
 msgstr ""
 
-#: includes/verify.php:694
+#: includes/verify.php:664
 msgid "Send me a code"
 msgstr ""
 
 #. translators: %s: document type, e.g. CPF.
-#: includes/verify.php:728
+#: includes/verify.php:698
 #, php-format
 msgid "Check the %s"
 msgstr ""
 
-#: includes/verify.php:733
+#: includes/verify.php:703
 msgid "It matches the document on this certificate."
 msgstr ""
 
-#: includes/verify.php:735
+#: includes/verify.php:705
 msgid "It doesn’t match the document on this certificate."
 msgstr ""
 
-#: includes/verify.php:737
+#: includes/verify.php:707
 msgid "Too many tries. Please try again later."
 msgstr ""
 
-#: includes/verify.php:744
+#: includes/verify.php:714
 msgid "Share…"
 msgstr ""
 
-#: includes/verify.php:748
+#: includes/verify.php:718
 msgid "Link copied"
 msgstr ""
 
-#: includes/verify.php:748
+#: includes/verify.php:718
 msgid "Copy link"
 msgstr ""
 
-#: includes/verify.php:762
+#: includes/verify.php:732
 msgid "Certificate not found"
 msgstr ""
 
-#: includes/verify.php:763
+#: includes/verify.php:733
 msgid "No certificate has this code. Check it and try again: it has 16 letters and numbers, like 2611-04K7-M29Q-XAP3."
 msgstr ""
 
-#: includes/verify.php:763
+#: includes/verify.php:733
 msgid "Type the code printed on the certificate, below its QR code."
 msgstr ""
 
@@ -5542,7 +5540,7 @@ msgstr ""
 #: build-blocks/screen.js:1156
 #: build-blocks/settings-signature.js:563
 #: build-signer/index.js:521
-#: build/routes/editor/content.js:3653
+#: build/routes/editor/content.js:3654
 msgid "Title"
 msgstr ""
 
@@ -5566,7 +5564,7 @@ msgstr ""
 #: build-blocks/screen.js:926
 #: build-blocks/settings-signature.js:321
 #: build-signer/index.js:812
-#: build/routes/editor/content.js:6697
+#: build/routes/editor/content.js:6698
 msgid "That is not SVG code: it should start with <svg>."
 msgstr ""
 
@@ -5574,7 +5572,7 @@ msgstr ""
 #: build-blocks/screen.js:928
 #: build-blocks/settings-signature.js:323
 #: build-signer/index.js:814
-#: build/routes/editor/content.js:6699
+#: build/routes/editor/content.js:6700
 msgid "That SVG has parts that are not allowed (a script, an event handler, a DOCTYPE or an entity)."
 msgstr ""
 
@@ -5582,7 +5580,7 @@ msgstr ""
 #: build-blocks/screen.js:930
 #: build-blocks/settings-signature.js:325
 #: build-signer/index.js:816
-#: build/routes/editor/content.js:6701
+#: build/routes/editor/content.js:6702
 msgid "That SVG is too big."
 msgstr ""
 
@@ -5590,7 +5588,7 @@ msgstr ""
 #: build-blocks/screen.js:932
 #: build-blocks/settings-signature.js:327
 #: build-signer/index.js:818
-#: build/routes/editor/content.js:6703
+#: build/routes/editor/content.js:6704
 msgid "That SVG has no paths: only filled <path d=\"…\"> elements are read (strokes are not drawn yet), so shapes, text and strokes must be converted to filled paths first."
 msgstr ""
 
@@ -5598,7 +5596,7 @@ msgstr ""
 #: build-blocks/screen.js:945
 #: build-blocks/settings-signature.js:340
 #: build-signer/index.js:831
-#: build/routes/editor/content.js:6716
+#: build/routes/editor/content.js:6717
 msgid "Strokes are not drawn yet, and shapes and text are left out: only filled <path d=\"…\"> elements are used."
 msgstr ""
 
@@ -5606,7 +5604,7 @@ msgstr ""
 #: build-blocks/screen.js:948
 #: build-blocks/settings-signature.js:343
 #: build-signer/index.js:834
-#: build/routes/editor/content.js:6719
+#: build/routes/editor/content.js:6720
 msgid "Strokes are not drawn yet: only the fill of each <path d=\"…\"> is used."
 msgstr ""
 
@@ -5614,7 +5612,7 @@ msgstr ""
 #: build-blocks/screen.js:951
 #: build-blocks/settings-signature.js:346
 #: build-signer/index.js:837
-#: build/routes/editor/content.js:6722
+#: build/routes/editor/content.js:6723
 msgid "Shapes and text are left out: only filled <path d=\"…\"> elements are used."
 msgstr ""
 
@@ -5623,7 +5621,7 @@ msgstr ""
 #: build-blocks/screen.js:958
 #: build-blocks/settings-signature.js:353
 #: build-signer/index.js:844
-#: build/routes/editor/content.js:6729
+#: build/routes/editor/content.js:6730
 #, js-format
 msgid "%d path was left out: it is too long, or not made of path commands."
 msgid_plural "%d paths were left out: they are too long, or not made of path commands."
@@ -5634,7 +5632,7 @@ msgstr[1] ""
 #: build-blocks/screen.js:1119
 #: build-blocks/settings-signature.js:526
 #: build-signer/index.js:484
-#: build/routes/editor/content.js:3616
+#: build/routes/editor/content.js:3617
 msgid "took part in "
 msgstr ""
 
@@ -5642,7 +5640,7 @@ msgstr ""
 #: build-blocks/screen.js:1120
 #: build-blocks/settings-signature.js:527
 #: build-signer/index.js:485
-#: build/routes/editor/content.js:3617
+#: build/routes/editor/content.js:3618
 msgid ", with a workload of "
 msgstr ""
 
@@ -5650,8 +5648,8 @@ msgstr ""
 #: build-blocks/screen.js:1122
 #: build-blocks/settings-signature.js:529
 #: build-signer/index.js:487
-#: build/routes/editor/content.js:3619
-#: build/routes/editor/content.js:7677
+#: build/routes/editor/content.js:3620
+#: build/routes/editor/content.js:7678
 msgid "Authenticity"
 msgstr ""
 
@@ -5659,7 +5657,7 @@ msgstr ""
 #: build-blocks/screen.js:1124
 #: build-blocks/settings-signature.js:531
 #: build-signer/index.js:489
-#: build/routes/editor/content.js:3621
+#: build/routes/editor/content.js:3622
 msgid "Background frame"
 msgstr ""
 
@@ -5667,7 +5665,7 @@ msgstr ""
 #: build-blocks/screen.js:1125
 #: build-blocks/settings-signature.js:532
 #: build-signer/index.js:490
-#: build/routes/editor/content.js:3622
+#: build/routes/editor/content.js:3623
 msgid "Background rings"
 msgstr ""
 
@@ -5676,8 +5674,8 @@ msgstr ""
 #: build-blocks/settings-signature.js:533
 #: build-signer/index.js:491
 #: build/routes/editor/content.js:539
-#: build/routes/editor/content.js:3623
-#: build/routes/editor/content.js:9387
+#: build/routes/editor/content.js:3624
+#: build/routes/editor/content.js:9388
 msgid "Logo"
 msgstr ""
 
@@ -5685,7 +5683,7 @@ msgstr ""
 #: build-blocks/screen.js:1129
 #: build-blocks/settings-signature.js:536
 #: build-signer/index.js:494
-#: build/routes/editor/content.js:3626
+#: build/routes/editor/content.js:3627
 msgid "Date label"
 msgstr ""
 
@@ -5693,7 +5691,7 @@ msgstr ""
 #: build-blocks/screen.js:1130
 #: build-blocks/settings-signature.js:537
 #: build-signer/index.js:495
-#: build/routes/editor/content.js:3627
+#: build/routes/editor/content.js:3628
 msgid "Date line"
 msgstr ""
 
@@ -5701,7 +5699,7 @@ msgstr ""
 #: build-blocks/screen.js:1131
 #: build-blocks/settings-signature.js:538
 #: build-signer/index.js:496
-#: build/routes/editor/content.js:3628
+#: build/routes/editor/content.js:3629
 msgid "Event title"
 msgstr ""
 
@@ -5709,7 +5707,7 @@ msgstr ""
 #: build-blocks/screen.js:1132
 #: build-blocks/settings-signature.js:539
 #: build-signer/index.js:497
-#: build/routes/editor/content.js:3629
+#: build/routes/editor/content.js:3630
 msgid "Hours"
 msgstr ""
 
@@ -5717,7 +5715,7 @@ msgstr ""
 #: build-blocks/screen.js:1134
 #: build-blocks/settings-signature.js:541
 #: build-signer/index.js:499
-#: build/routes/editor/content.js:3631
+#: build/routes/editor/content.js:3632
 msgid "Intro"
 msgstr ""
 
@@ -5725,7 +5723,7 @@ msgstr ""
 #: build-blocks/screen.js:1136
 #: build-blocks/settings-signature.js:543
 #: build-signer/index.js:501
-#: build/routes/editor/content.js:3633
+#: build/routes/editor/content.js:3634
 msgid "Name band"
 msgstr ""
 
@@ -5733,7 +5731,7 @@ msgstr ""
 #: build-blocks/screen.js:1137
 #: build-blocks/settings-signature.js:544
 #: build-signer/index.js:502
-#: build/routes/editor/content.js:3634
+#: build/routes/editor/content.js:3635
 msgid "Name line"
 msgstr ""
 
@@ -5741,7 +5739,7 @@ msgstr ""
 #: build-blocks/screen.js:1140
 #: build-blocks/settings-signature.js:547
 #: build-signer/index.js:505
-#: build/routes/editor/content.js:3637
+#: build/routes/editor/content.js:3638
 msgid "Signature line"
 msgstr ""
 
@@ -5750,8 +5748,8 @@ msgstr ""
 #: build-blocks/settings-signature.js:548
 #: build-signer/index.js:506
 #: build/routes/editor/content.js:2583
-#: build/routes/editor/content.js:3638
-#: build/routes/editor/content.js:5031
+#: build/routes/editor/content.js:3639
+#: build/routes/editor/content.js:5032
 msgid "Signer name"
 msgstr ""
 
@@ -5764,11 +5762,11 @@ msgstr ""
 #: build-signer/index.js:508
 #: build-signer/index.js:1545
 #: build/routes/editor/content.js:532
-#: build/routes/editor/content.js:3640
-#: build/routes/editor/content.js:6178
-#: build/routes/editor/content.js:7668
-#: build/routes/editor/content.js:9832
-#: build/routes/editor/content.js:10979
+#: build/routes/editor/content.js:3641
+#: build/routes/editor/content.js:6179
+#: build/routes/editor/content.js:7669
+#: build/routes/editor/content.js:9833
+#: build/routes/editor/content.js:10981
 msgid "Text"
 msgstr ""
 
@@ -5777,9 +5775,9 @@ msgstr ""
 #: build-blocks/settings-signature.js:552
 #: build-signer/index.js:510
 #: build/routes/editor/content.js:534
-#: build/routes/editor/content.js:3642
-#: build/routes/editor/content.js:7670
-#: build/routes/editor/content.js:9832
+#: build/routes/editor/content.js:3643
+#: build/routes/editor/content.js:7671
+#: build/routes/editor/content.js:9833
 msgid "Rectangle"
 msgstr ""
 
@@ -5788,9 +5786,9 @@ msgstr ""
 #: build-blocks/settings-signature.js:553
 #: build-signer/index.js:511
 #: build/routes/editor/content.js:535
-#: build/routes/editor/content.js:3643
-#: build/routes/editor/content.js:7671
-#: build/routes/editor/content.js:9832
+#: build/routes/editor/content.js:3644
+#: build/routes/editor/content.js:7672
+#: build/routes/editor/content.js:9833
 msgid "Ellipse"
 msgstr ""
 
@@ -5799,13 +5797,13 @@ msgstr ""
 #: build-blocks/settings-signature.js:554
 #: build-signer/index.js:512
 #: build/routes/editor/content.js:533
-#: build/routes/editor/content.js:3644
-#: build/routes/editor/content.js:7669
-#: build/routes/editor/content.js:7807
+#: build/routes/editor/content.js:3645
+#: build/routes/editor/content.js:7670
 #: build/routes/editor/content.js:7808
 #: build/routes/editor/content.js:7809
-#: build/routes/editor/content.js:7815
-#: build/routes/editor/content.js:9832
+#: build/routes/editor/content.js:7810
+#: build/routes/editor/content.js:7816
+#: build/routes/editor/content.js:9833
 msgid "Line"
 msgstr ""
 
@@ -5814,10 +5812,10 @@ msgstr ""
 #: build-blocks/settings-signature.js:555
 #: build-signer/index.js:513
 #: build/routes/editor/content.js:537
-#: build/routes/editor/content.js:3645
-#: build/routes/editor/content.js:5724
-#: build/routes/editor/content.js:7674
-#: build/routes/editor/content.js:9832
+#: build/routes/editor/content.js:3646
+#: build/routes/editor/content.js:5725
+#: build/routes/editor/content.js:7675
+#: build/routes/editor/content.js:9833
 msgid "Image"
 msgstr ""
 
@@ -5829,10 +5827,10 @@ msgstr ""
 #: build-blocks/settings-signature.js:1490
 #: build-signer/index.js:514
 #: build/routes/editor/content.js:538
-#: build/routes/editor/content.js:3646
-#: build/routes/editor/content.js:6176
-#: build/routes/editor/content.js:7675
-#: build/routes/editor/content.js:9832
+#: build/routes/editor/content.js:3647
+#: build/routes/editor/content.js:6177
+#: build/routes/editor/content.js:7676
+#: build/routes/editor/content.js:9833
 msgid "SVG"
 msgstr ""
 
@@ -5842,11 +5840,11 @@ msgstr ""
 #: build-signer/index.js:515
 #: build/routes/editor/content.js:536
 #: build/routes/editor/content.js:582
-#: build/routes/editor/content.js:3647
-#: build/routes/editor/content.js:5861
-#: build/routes/editor/content.js:5986
-#: build/routes/editor/content.js:7672
-#: build/routes/editor/content.js:9832
+#: build/routes/editor/content.js:3648
+#: build/routes/editor/content.js:5862
+#: build/routes/editor/content.js:5987
+#: build/routes/editor/content.js:7673
+#: build/routes/editor/content.js:9833
 msgid "Group"
 msgstr ""
 
@@ -5854,11 +5852,11 @@ msgstr ""
 #: build-blocks/screen.js:1151
 #: build-blocks/settings-signature.js:558
 #: build-signer/index.js:516
-#: build/routes/editor/content.js:3648
-#: build/routes/editor/content.js:5862
-#: build/routes/editor/content.js:5989
-#: build/routes/editor/content.js:8018
-#: build/routes/editor/content.js:9832
+#: build/routes/editor/content.js:3649
+#: build/routes/editor/content.js:5863
+#: build/routes/editor/content.js:5990
+#: build/routes/editor/content.js:8019
+#: build/routes/editor/content.js:9833
 msgid "Row"
 msgstr ""
 
@@ -5866,11 +5864,11 @@ msgstr ""
 #: build-blocks/screen.js:1152
 #: build-blocks/settings-signature.js:559
 #: build-signer/index.js:517
-#: build/routes/editor/content.js:3649
-#: build/routes/editor/content.js:5863
-#: build/routes/editor/content.js:5990
-#: build/routes/editor/content.js:8017
-#: build/routes/editor/content.js:9832
+#: build/routes/editor/content.js:3650
+#: build/routes/editor/content.js:5864
+#: build/routes/editor/content.js:5991
+#: build/routes/editor/content.js:8018
+#: build/routes/editor/content.js:9833
 msgid "Stack"
 msgstr ""
 
@@ -5878,10 +5876,10 @@ msgstr ""
 #: build-blocks/screen.js:1153
 #: build-blocks/settings-signature.js:560
 #: build-signer/index.js:518
-#: build/routes/editor/content.js:3650
-#: build/routes/editor/content.js:5864
-#: build/routes/editor/content.js:5991
-#: build/routes/editor/content.js:9832
+#: build/routes/editor/content.js:3651
+#: build/routes/editor/content.js:5865
+#: build/routes/editor/content.js:5992
+#: build/routes/editor/content.js:9833
 msgid "Grid"
 msgstr ""
 
@@ -5889,7 +5887,7 @@ msgstr ""
 #: build-blocks/screen.js:1154
 #: build-blocks/settings-signature.js:561
 #: build-signer/index.js:519
-#: build/routes/editor/content.js:3651
+#: build/routes/editor/content.js:3652
 msgid "Took part"
 msgstr ""
 
@@ -5897,7 +5895,7 @@ msgstr ""
 #: build-blocks/screen.js:1157
 #: build-blocks/settings-signature.js:564
 #: build-signer/index.js:522
-#: build/routes/editor/content.js:3654
+#: build/routes/editor/content.js:3655
 msgid "Verification hint"
 msgstr ""
 
@@ -5905,7 +5903,7 @@ msgstr ""
 #: build-blocks/screen.js:1159
 #: build-blocks/settings-signature.js:566
 #: build-signer/index.js:524
-#: build/routes/editor/content.js:3656
+#: build/routes/editor/content.js:3657
 msgid "Primary"
 msgstr ""
 
@@ -5913,7 +5911,7 @@ msgstr ""
 #: build-blocks/screen.js:1160
 #: build-blocks/settings-signature.js:567
 #: build-signer/index.js:525
-#: build/routes/editor/content.js:3657
+#: build/routes/editor/content.js:3658
 msgid "Soft text"
 msgstr ""
 
@@ -5921,7 +5919,7 @@ msgstr ""
 #: build-blocks/screen.js:1161
 #: build-blocks/settings-signature.js:568
 #: build-signer/index.js:526
-#: build/routes/editor/content.js:3658
+#: build/routes/editor/content.js:3659
 msgid "Brand"
 msgstr ""
 
@@ -5929,7 +5927,7 @@ msgstr ""
 #: build-blocks/screen.js:1162
 #: build-blocks/settings-signature.js:569
 #: build-signer/index.js:527
-#: build/routes/editor/content.js:3659
+#: build/routes/editor/content.js:3660
 msgid "Band"
 msgstr ""
 
@@ -5937,7 +5935,7 @@ msgstr ""
 #: build-blocks/screen.js:1163
 #: build-blocks/settings-signature.js:570
 #: build-signer/index.js:528
-#: build/routes/editor/content.js:3660
+#: build/routes/editor/content.js:3661
 msgid "Lines"
 msgstr ""
 
@@ -5945,9 +5943,9 @@ msgstr ""
 #: build-blocks/screen.js:1164
 #: build-blocks/settings-signature.js:571
 #: build-signer/index.js:529
-#: build/routes/editor/content.js:3661
-#: build/routes/editor/content.js:4625
-#: build/routes/editor/content.js:7803
+#: build/routes/editor/content.js:3662
+#: build/routes/editor/content.js:4626
+#: build/routes/editor/content.js:7804
 msgid "Background"
 msgstr ""
 
@@ -5955,7 +5953,7 @@ msgstr ""
 #: build-blocks/screen.js:1165
 #: build-blocks/settings-signature.js:572
 #: build-signer/index.js:530
-#: build/routes/editor/content.js:3662
+#: build/routes/editor/content.js:3663
 msgid "On primary"
 msgstr ""
 
@@ -5967,8 +5965,8 @@ msgstr ""
 #: build-blocks/settings-signature.js:641
 #: build-signer/index.js:591
 #: build-signer/index.js:599
-#: build/routes/editor/content.js:3789
-#: build/routes/editor/content.js:3797
+#: build/routes/editor/content.js:3790
+#: build/routes/editor/content.js:3798
 msgid "Transparent"
 msgstr ""
 
@@ -5980,8 +5978,8 @@ msgstr ""
 #: build-blocks/settings-signature.js:728
 #: build-signer/index.js:597
 #: build-signer/index.js:912
-#: build/routes/editor/content.js:3795
-#: build/routes/editor/content.js:6773
+#: build/routes/editor/content.js:3796
+#: build/routes/editor/content.js:6774
 msgid "Current color"
 msgstr ""
 
@@ -5989,8 +5987,8 @@ msgstr ""
 #: build-blocks/screen.js:1234
 #: build-blocks/settings-signature.js:641
 #: build-signer/index.js:599
-#: build/routes/editor/content.js:3797
-#: build/routes/editor/content.js:7795
+#: build/routes/editor/content.js:3798
+#: build/routes/editor/content.js:7796
 msgid "None"
 msgstr ""
 
@@ -5999,8 +5997,8 @@ msgstr ""
 #: build-blocks/settings-signature.js:665
 #: build-signer/index.js:751
 #: build/routes/editor/content.js:2872
-#: build/routes/editor/content.js:4267
-#: build/routes/editor/content.js:4438
+#: build/routes/editor/content.js:4268
+#: build/routes/editor/content.js:4439
 msgid "Theme"
 msgstr ""
 
@@ -6008,8 +6006,8 @@ msgstr ""
 #: build-blocks/screen.js:1386
 #: build-blocks/settings-signature.js:665
 #: build-signer/index.js:751
-#: build/routes/editor/content.js:4374
-#: build/routes/editor/content.js:4438
+#: build/routes/editor/content.js:4375
+#: build/routes/editor/content.js:4439
 msgid "Elements"
 msgstr ""
 
@@ -6017,9 +6015,9 @@ msgstr ""
 #: build-blocks/screen.js:1399
 #: build-blocks/settings-signature.js:678
 #: build-signer/index.js:764
-#: build/routes/editor/content.js:4174
-#: build/routes/editor/content.js:4451
-#: build/routes/editor/content.js:10864
+#: build/routes/editor/content.js:4175
+#: build/routes/editor/content.js:4452
+#: build/routes/editor/content.js:10866
 msgid "Clear"
 msgstr ""
 
@@ -6028,7 +6026,7 @@ msgstr ""
 #: build-blocks/screen.js:1448
 #: build-blocks/settings-signature.js:727
 #: build-signer/index.js:911
-#: build/routes/editor/content.js:6772
+#: build/routes/editor/content.js:6773
 #, js-format
 msgid "Fill: %s"
 msgstr ""
@@ -6038,7 +6036,7 @@ msgstr ""
 #: build-blocks/screen.js:1467
 #: build-blocks/settings-signature.js:746
 #: build-signer/index.js:930
-#: build/routes/editor/content.js:6791
+#: build/routes/editor/content.js:6792
 #, js-format
 msgid "Path %d data (d)"
 msgstr ""
@@ -6047,7 +6045,7 @@ msgstr ""
 #: build-blocks/screen.js:1492
 #: build-blocks/settings-signature.js:771
 #: build-signer/index.js:955
-#: build/routes/editor/content.js:6816
+#: build/routes/editor/content.js:6817
 msgid "Only path commands and numbers, starting with M."
 msgstr ""
 
@@ -6059,8 +6057,8 @@ msgstr ""
 #: build-blocks/settings-signature.js:1068
 #: build-signer/index.js:982
 #: build-signer/index.js:1252
-#: build/routes/editor/content.js:6843
-#: build/routes/editor/content.js:7109
+#: build/routes/editor/content.js:6844
+#: build/routes/editor/content.js:7110
 msgid "Paths"
 msgstr ""
 
@@ -6072,8 +6070,8 @@ msgstr ""
 #: build-blocks/settings-signature.js:1069
 #: build-signer/index.js:983
 #: build-signer/index.js:1253
-#: build/routes/editor/content.js:6844
-#: build/routes/editor/content.js:7110
+#: build/routes/editor/content.js:6845
+#: build/routes/editor/content.js:7111
 msgid "Add path"
 msgstr ""
 
@@ -6081,7 +6079,7 @@ msgstr ""
 #: build-blocks/screen.js:1530
 #: build-blocks/settings-signature.js:809
 #: build-signer/index.js:993
-#: build/routes/editor/content.js:6854
+#: build/routes/editor/content.js:6855
 msgid "Add path data"
 msgstr ""
 
@@ -6089,7 +6087,7 @@ msgstr ""
 #: build-blocks/screen.js:1535
 #: build-blocks/settings-signature.js:814
 #: build-signer/index.js:998
-#: build/routes/editor/content.js:6859
+#: build/routes/editor/content.js:6860
 msgid "Move up"
 msgstr ""
 
@@ -6097,7 +6095,7 @@ msgstr ""
 #: build-blocks/screen.js:1536
 #: build-blocks/settings-signature.js:815
 #: build-signer/index.js:999
-#: build/routes/editor/content.js:6860
+#: build/routes/editor/content.js:6861
 msgid "Move down"
 msgstr ""
 
@@ -6105,7 +6103,7 @@ msgstr ""
 #: build-blocks/screen.js:1538
 #: build-blocks/settings-signature.js:817
 #: build-signer/index.js:1001
-#: build/routes/editor/content.js:6862
+#: build/routes/editor/content.js:6863
 msgid "Path options"
 msgstr ""
 
@@ -6113,7 +6111,7 @@ msgstr ""
 #: build-blocks/screen.js:1543
 #: build-blocks/settings-signature.js:822
 #: build-signer/index.js:1006
-#: build/routes/editor/content.js:6867
+#: build/routes/editor/content.js:6868
 msgid "Move to bottom (behind)"
 msgstr ""
 
@@ -6121,7 +6119,7 @@ msgstr ""
 #: build-blocks/screen.js:1547
 #: build-blocks/settings-signature.js:826
 #: build-signer/index.js:1010
-#: build/routes/editor/content.js:6871
+#: build/routes/editor/content.js:6872
 msgid "Move to top (in front)"
 msgstr ""
 
@@ -6130,8 +6128,8 @@ msgstr ""
 #: build-blocks/settings-signature.js:835
 #: build-signer/index.js:1019
 #: build/routes/editor/content.js:581
-#: build/routes/editor/content.js:6005
-#: build/routes/editor/content.js:6880
+#: build/routes/editor/content.js:6006
+#: build/routes/editor/content.js:6881
 msgid "Delete"
 msgstr ""
 
@@ -6139,7 +6137,7 @@ msgstr ""
 #: build-blocks/screen.js:1574
 #: build-blocks/settings-signature.js:853
 #: build-signer/index.js:1037
-#: build/routes/editor/content.js:6898
+#: build/routes/editor/content.js:6899
 msgid "Unlock aspect ratio"
 msgstr ""
 
@@ -6147,7 +6145,7 @@ msgstr ""
 #: build-blocks/screen.js:1574
 #: build-blocks/settings-signature.js:853
 #: build-signer/index.js:1037
-#: build/routes/editor/content.js:6898
+#: build/routes/editor/content.js:6899
 msgid "Lock aspect ratio"
 msgstr ""
 
@@ -6159,8 +6157,8 @@ msgstr ""
 #: build-blocks/settings-signature.js:947
 #: build-signer/index.js:1130
 #: build-signer/index.js:1131
-#: build/routes/editor/content.js:6989
 #: build/routes/editor/content.js:6990
+#: build/routes/editor/content.js:6991
 msgid "View box"
 msgstr ""
 
@@ -6168,7 +6166,7 @@ msgstr ""
 #: build-blocks/screen.js:1668
 #: build-blocks/settings-signature.js:947
 #: build-signer/index.js:1131
-#: build/routes/editor/content.js:6990
+#: build/routes/editor/content.js:6991
 msgid "View box options"
 msgstr ""
 
@@ -6176,7 +6174,7 @@ msgstr ""
 #: build-blocks/screen.js:1683
 #: build-blocks/settings-signature.js:962
 #: build-signer/index.js:1146
-#: build/routes/editor/content.js:7005
+#: build/routes/editor/content.js:7006
 msgid "Origin"
 msgstr ""
 
@@ -6184,7 +6182,7 @@ msgstr ""
 #: build-blocks/screen.js:1690
 #: build-blocks/settings-signature.js:969
 #: build-signer/index.js:1153
-#: build/routes/editor/content.js:7012
+#: build/routes/editor/content.js:7013
 msgid "Reset"
 msgstr ""
 
@@ -6196,14 +6194,14 @@ msgstr ""
 #: build-blocks/settings-signature.js:976
 #: build-signer/index.js:1158
 #: build-signer/index.js:1160
-#: build/routes/editor/content.js:4603
-#: build/routes/editor/content.js:7017
-#: build/routes/editor/content.js:7019
-#: build/routes/editor/content.js:7285
-#: build/routes/editor/content.js:7315
-#: build/routes/editor/content.js:7340
-#: build/routes/editor/content.js:7765
-#: build/routes/editor/content.js:7780
+#: build/routes/editor/content.js:4604
+#: build/routes/editor/content.js:7018
+#: build/routes/editor/content.js:7020
+#: build/routes/editor/content.js:7286
+#: build/routes/editor/content.js:7316
+#: build/routes/editor/content.js:7341
+#: build/routes/editor/content.js:7766
+#: build/routes/editor/content.js:7781
 msgid "Size"
 msgstr ""
 
@@ -6211,10 +6209,10 @@ msgstr ""
 #: build-blocks/screen.js:1702
 #: build-blocks/settings-signature.js:981
 #: build-signer/index.js:1165
-#: build/routes/editor/content.js:7024
-#: build/routes/editor/content.js:7237
-#: build/routes/editor/content.js:7461
-#: build/routes/editor/content.js:8296
+#: build/routes/editor/content.js:7025
+#: build/routes/editor/content.js:7238
+#: build/routes/editor/content.js:7462
+#: build/routes/editor/content.js:8297
 msgid "Inline"
 msgstr ""
 
@@ -6222,11 +6220,11 @@ msgstr ""
 #: build-blocks/screen.js:1703
 #: build-blocks/settings-signature.js:982
 #: build-signer/index.js:1166
-#: build/routes/editor/content.js:7025
-#: build/routes/editor/content.js:7236
-#: build/routes/editor/content.js:7462
-#: build/routes/editor/content.js:8297
-#: build/routes/editor/content.js:11028
+#: build/routes/editor/content.js:7026
+#: build/routes/editor/content.js:7237
+#: build/routes/editor/content.js:7463
+#: build/routes/editor/content.js:8298
+#: build/routes/editor/content.js:11030
 msgid "Block"
 msgstr ""
 
@@ -6239,13 +6237,13 @@ msgstr ""
 #: build-signer/index.js:1169
 #: build-signer/index.js:1313
 #: build-signer/index.js:1618
-#: build/routes/editor/content.js:7028
-#: build/routes/editor/content.js:7189
-#: build/routes/editor/content.js:7465
-#: build/routes/editor/content.js:7735
-#: build/routes/editor/content.js:7822
+#: build/routes/editor/content.js:7029
+#: build/routes/editor/content.js:7190
+#: build/routes/editor/content.js:7466
+#: build/routes/editor/content.js:7736
 #: build/routes/editor/content.js:7823
-#: build/routes/editor/content.js:8300
+#: build/routes/editor/content.js:7824
+#: build/routes/editor/content.js:8301
 msgid "Width"
 msgstr ""
 
@@ -6258,11 +6256,11 @@ msgstr ""
 #: build-signer/index.js:1170
 #: build-signer/index.js:1315
 #: build-signer/index.js:1619
-#: build/routes/editor/content.js:7029
-#: build/routes/editor/content.js:7191
-#: build/routes/editor/content.js:7466
-#: build/routes/editor/content.js:7746
-#: build/routes/editor/content.js:8303
+#: build/routes/editor/content.js:7030
+#: build/routes/editor/content.js:7192
+#: build/routes/editor/content.js:7467
+#: build/routes/editor/content.js:7747
+#: build/routes/editor/content.js:8304
 msgid "Height"
 msgstr ""
 
@@ -6270,7 +6268,7 @@ msgstr ""
 #: build-blocks/screen.js:1758
 #: build-blocks/settings-signature.js:1037
 #: build-signer/index.js:1221
-#: build/routes/editor/content.js:7078
+#: build/routes/editor/content.js:7079
 msgid "Content"
 msgstr ""
 
@@ -6278,7 +6276,7 @@ msgstr ""
 #: build-blocks/screen.js:1759
 #: build-blocks/settings-signature.js:1038
 #: build-signer/index.js:1222
-#: build/routes/editor/content.js:7079
+#: build/routes/editor/content.js:7080
 msgid "Content options"
 msgstr ""
 
@@ -6286,7 +6284,7 @@ msgstr ""
 #: build-blocks/screen.js:1773
 #: build-blocks/settings-signature.js:1052
 #: build-signer/index.js:1236
-#: build/routes/editor/content.js:7093
+#: build/routes/editor/content.js:7094
 msgid "Edit as list"
 msgstr ""
 
@@ -6298,8 +6296,8 @@ msgstr ""
 #: build-blocks/settings-signature.js:1253
 #: build-signer/index.js:1236
 #: build-signer/index.js:1437
-#: build/routes/editor/content.js:7093
-#: build/routes/editor/content.js:8548
+#: build/routes/editor/content.js:7094
+#: build/routes/editor/content.js:8549
 msgid "Paste another SVG"
 msgstr ""
 
@@ -6307,7 +6305,7 @@ msgstr ""
 #: build-blocks/screen.js:1779
 #: build-blocks/settings-signature.js:1058
 #: build-signer/index.js:1242
-#: build/routes/editor/content.js:7099
+#: build/routes/editor/content.js:7100
 msgid "Download"
 msgstr ""
 
@@ -6315,7 +6313,7 @@ msgstr ""
 #: build-blocks/screen.js:1785
 #: build-blocks/settings-signature.js:1064
 #: build-signer/index.js:1248
-#: build/routes/editor/content.js:7105
+#: build/routes/editor/content.js:7106
 msgid "Remove all"
 msgstr ""
 
@@ -6327,8 +6325,8 @@ msgstr ""
 #: build-blocks/settings-signature.js:1268
 #: build-signer/index.js:1262
 #: build-signer/index.js:1452
-#: build/routes/editor/content.js:7119
-#: build/routes/editor/content.js:8563
+#: build/routes/editor/content.js:7120
+#: build/routes/editor/content.js:8564
 msgid "SVG code"
 msgstr ""
 
@@ -6336,7 +6334,7 @@ msgstr ""
 #: build-blocks/screen.js:1801
 #: build-blocks/settings-signature.js:1080
 #: build-signer/index.js:1264
-#: build/routes/editor/content.js:7121
+#: build/routes/editor/content.js:7122
 msgid "Paste the code of an SVG here. Only filled <path d=\"…\"> elements are read: strokes are not drawn yet."
 msgstr ""
 
@@ -6344,8 +6342,8 @@ msgstr ""
 #: build-blocks/screen.js:1848
 #: build-blocks/settings-signature.js:1127
 #: build-signer/index.js:1311
-#: build/routes/editor/content.js:7187
-#: build/routes/editor/content.js:7729
+#: build/routes/editor/content.js:7188
+#: build/routes/editor/content.js:7730
 msgid "Dimensions"
 msgstr ""
 
@@ -6353,7 +6351,7 @@ msgstr ""
 #: build-blocks/screen.js:1898
 #: build-blocks/settings-signature.js:1177
 #: build-signer/index.js:1361
-#: build/routes/editor/content.js:8473
+#: build/routes/editor/content.js:8474
 msgid "The size to show it at, e.g. an icon of 24 × 24 shown at 512 × 512. Empty, it is the viewBox’s; the certificate fits it in its place with this proportion."
 msgstr ""
 
@@ -6361,7 +6359,7 @@ msgstr ""
 #: build-blocks/screen.js:1990
 #: build-blocks/settings-signature.js:1269
 #: build-signer/index.js:1453
-#: build/routes/editor/content.js:8564
+#: build/routes/editor/content.js:8565
 msgid "Paste the code of an SVG here, or drop an .svg file on this window. Only filled <path d=\"…\"> elements are read: strokes are not drawn yet."
 msgstr ""
 
@@ -6369,7 +6367,7 @@ msgstr ""
 #: build-blocks/screen.js:2014
 #: build-blocks/settings-signature.js:1293
 #: build-signer/index.js:1477
-#: build/routes/editor/content.js:8588
+#: build/routes/editor/content.js:8589
 msgid "Drop an .svg file to read its paths"
 msgstr ""
 
@@ -6377,7 +6375,7 @@ msgstr ""
 #: build-blocks/event-pictures.js:1509
 #: build-blocks/screen.js:2042
 #: build-signer/index.js:1505
-#: build/routes/editor/content.js:8616
+#: build/routes/editor/content.js:8617
 #, js-format
 msgid "Edit SVG: %s"
 msgstr ""
@@ -6386,8 +6384,8 @@ msgstr ""
 #: build-blocks/screen.js:2044
 #: build-blocks/settings-signature.js:1683
 #: build-signer/index.js:1507
-#: build/routes/editor/content.js:6284
-#: build/routes/editor/content.js:8618
+#: build/routes/editor/content.js:6285
+#: build/routes/editor/content.js:8619
 msgid "Edit SVG"
 msgstr ""
 
@@ -6398,10 +6396,10 @@ msgstr ""
 #: build-blocks/settings-signature.js:1454
 #: build-blocks/settings-signature.js:1702
 #: build-signer/index.js:1530
-#: build/routes/editor/content.js:4692
-#: build/routes/editor/content.js:5713
-#: build/routes/editor/content.js:6361
-#: build/routes/editor/content.js:8640
+#: build/routes/editor/content.js:4693
+#: build/routes/editor/content.js:5714
+#: build/routes/editor/content.js:6362
+#: build/routes/editor/content.js:8641
 msgid "Apply"
 msgstr ""
 
@@ -6420,9 +6418,9 @@ msgstr ""
 #: build-blocks/event-pictures.js:1675
 #: build-blocks/screen.js:2208
 #: build-blocks/settings-signature.js:1439
-#: build/routes/editor/content.js:6381
-#: build/routes/editor/content.js:10794
-#: build/routes/editor/content.js:10901
+#: build/routes/editor/content.js:6382
+#: build/routes/editor/content.js:10796
+#: build/routes/editor/content.js:10903
 msgid "Close"
 msgstr ""
 
@@ -6459,7 +6457,7 @@ msgstr ""
 
 #: build-blocks/event-pictures.js:1865
 #: build-blocks/screen.js:2398
-#: build/routes/editor/content.js:5755
+#: build/routes/editor/content.js:5756
 msgid "Replace"
 msgstr ""
 
@@ -6610,7 +6608,7 @@ msgid "Upload files"
 msgstr ""
 
 #: build-blocks/settings-signature.js:1682
-#: build/routes/editor/content.js:5730
+#: build/routes/editor/content.js:5731
 msgid "Media Library"
 msgstr ""
 
@@ -6658,12 +6656,12 @@ msgid "ViewBox"
 msgstr ""
 
 #: build/routes/editor/content.js:553
-#: build/routes/editor/content.js:10797
+#: build/routes/editor/content.js:10799
 msgid "Undo"
 msgstr ""
 
 #: build/routes/editor/content.js:554
-#: build/routes/editor/content.js:10798
+#: build/routes/editor/content.js:10800
 msgid "Redo"
 msgstr ""
 
@@ -6710,12 +6708,12 @@ msgid "Preview in a new tab"
 msgstr ""
 
 #: build/routes/editor/content.js:567
-#: build/routes/editor/content.js:8381
+#: build/routes/editor/content.js:8382
 msgid "Switch to light colors"
 msgstr ""
 
 #: build/routes/editor/content.js:567
-#: build/routes/editor/content.js:8381
+#: build/routes/editor/content.js:8382
 msgid "Switch to dark colors"
 msgstr ""
 
@@ -6726,27 +6724,27 @@ msgid "Edit the texts in %s"
 msgstr ""
 
 #: build/routes/editor/content.js:573
-#: build/routes/editor/content.js:9860
+#: build/routes/editor/content.js:9861
 msgid "Fit horizontal"
 msgstr ""
 
 #: build/routes/editor/content.js:574
-#: build/routes/editor/content.js:9861
+#: build/routes/editor/content.js:9862
 msgid "Fit vertical"
 msgstr ""
 
 #: build/routes/editor/content.js:575
-#: build/routes/editor/content.js:9862
+#: build/routes/editor/content.js:9863
 msgid "Fit view"
 msgstr ""
 
 #: build/routes/editor/content.js:576
-#: build/routes/editor/content.js:9909
+#: build/routes/editor/content.js:9910
 msgid "Zoom in"
 msgstr ""
 
 #: build/routes/editor/content.js:577
-#: build/routes/editor/content.js:9866
+#: build/routes/editor/content.js:9867
 msgid "Zoom out"
 msgstr ""
 
@@ -6755,37 +6753,37 @@ msgid "Zoom to 100%"
 msgstr ""
 
 #: build/routes/editor/content.js:583
-#: build/routes/editor/content.js:5984
+#: build/routes/editor/content.js:5985
 msgid "Ungroup"
 msgstr ""
 
 #: build/routes/editor/content.js:584
-#: build/routes/editor/content.js:5995
-#: build/routes/editor/content.js:6068
+#: build/routes/editor/content.js:5996
+#: build/routes/editor/content.js:6069
 msgid "Unlock"
 msgstr ""
 
 #: build/routes/editor/content.js:584
-#: build/routes/editor/content.js:5995
-#: build/routes/editor/content.js:6068
+#: build/routes/editor/content.js:5996
+#: build/routes/editor/content.js:6069
 msgid "Lock"
 msgstr ""
 
 #: build/routes/editor/content.js:585
-#: build/routes/editor/content.js:5999
+#: build/routes/editor/content.js:6000
 msgid "Show"
 msgstr ""
 
 #: build/routes/editor/content.js:585
-#: build/routes/editor/content.js:5999
+#: build/routes/editor/content.js:6000
 msgid "Hide"
 msgstr ""
 
 #: build/routes/editor/content.js:586
-#: build/routes/editor/content.js:3599
-#: build/routes/editor/content.js:4723
-#: build/routes/editor/content.js:4763
-#: build/routes/editor/content.js:5997
+#: build/routes/editor/content.js:3600
+#: build/routes/editor/content.js:4724
+#: build/routes/editor/content.js:4764
+#: build/routes/editor/content.js:5998
 msgid "Rename"
 msgstr ""
 
@@ -6794,12 +6792,12 @@ msgid "Rename template"
 msgstr ""
 
 #: build/routes/editor/content.js:588
-#: build/routes/editor/content.js:5964
+#: build/routes/editor/content.js:5965
 msgid "Add before"
 msgstr ""
 
 #: build/routes/editor/content.js:589
-#: build/routes/editor/content.js:5965
+#: build/routes/editor/content.js:5966
 msgid "Add after"
 msgstr ""
 
@@ -6808,12 +6806,12 @@ msgid "Bring to front"
 msgstr ""
 
 #: build/routes/editor/content.js:591
-#: build/routes/editor/content.js:5923
+#: build/routes/editor/content.js:5924
 msgid "Bring forward"
 msgstr ""
 
 #: build/routes/editor/content.js:592
-#: build/routes/editor/content.js:5936
+#: build/routes/editor/content.js:5937
 msgid "Send backward"
 msgstr ""
 
@@ -6822,48 +6820,48 @@ msgid "Send to back"
 msgstr ""
 
 #: build/routes/editor/content.js:595
-#: build/routes/editor/content.js:5973
-#: build/routes/editor/content.js:9163
+#: build/routes/editor/content.js:5974
+#: build/routes/editor/content.js:9164
 msgid "Align left"
 msgstr ""
 
 #: build/routes/editor/content.js:596
-#: build/routes/editor/content.js:5974
-#: build/routes/editor/content.js:9164
+#: build/routes/editor/content.js:5975
+#: build/routes/editor/content.js:9165
 msgid "Align center"
 msgstr ""
 
 #: build/routes/editor/content.js:597
-#: build/routes/editor/content.js:5975
-#: build/routes/editor/content.js:9165
+#: build/routes/editor/content.js:5976
+#: build/routes/editor/content.js:9166
 msgid "Align right"
 msgstr ""
 
 #: build/routes/editor/content.js:598
-#: build/routes/editor/content.js:5976
-#: build/routes/editor/content.js:9166
+#: build/routes/editor/content.js:5977
+#: build/routes/editor/content.js:9167
 msgid "Align top"
 msgstr ""
 
 #: build/routes/editor/content.js:599
-#: build/routes/editor/content.js:5977
-#: build/routes/editor/content.js:9167
+#: build/routes/editor/content.js:5978
+#: build/routes/editor/content.js:9168
 msgid "Align middle"
 msgstr ""
 
 #: build/routes/editor/content.js:600
-#: build/routes/editor/content.js:5978
-#: build/routes/editor/content.js:9168
+#: build/routes/editor/content.js:5979
+#: build/routes/editor/content.js:9169
 msgid "Align bottom"
 msgstr ""
 
 #: build/routes/editor/content.js:603
-#: build/routes/editor/content.js:10852
+#: build/routes/editor/content.js:10854
 msgid "Export with its files (.zip)"
 msgstr ""
 
 #: build/routes/editor/content.js:604
-#: build/routes/editor/content.js:10856
+#: build/routes/editor/content.js:10858
 msgid "Import…"
 msgstr ""
 
@@ -6880,7 +6878,7 @@ msgid "Statement"
 msgstr ""
 
 #: build/routes/editor/content.js:2579
-#: build/routes/editor/content.js:5040
+#: build/routes/editor/content.js:5041
 msgid "Activities"
 msgstr ""
 
@@ -6893,1243 +6891,1243 @@ msgid "Actions"
 msgstr ""
 
 #. translators: %d: a number.
-#: build/routes/editor/content.js:4139
+#: build/routes/editor/content.js:4140
 #, js-format
 msgid "Color %d"
 msgstr ""
 
-#: build/routes/editor/content.js:4175
+#: build/routes/editor/content.js:4176
 msgid "Use the Light color"
 msgstr ""
 
-#: build/routes/editor/content.js:4175
+#: build/routes/editor/content.js:4176
 msgid "No color of its own in the dark mode: it uses the Light one."
 msgstr ""
 
-#: build/routes/editor/content.js:4215
+#: build/routes/editor/content.js:4216
 msgid "Done"
 msgstr ""
 
 #. translators: %s: the name of a group of colors.
-#: build/routes/editor/content.js:4219
+#: build/routes/editor/content.js:4220
 #, js-format
 msgid "%s options"
 msgstr ""
 
 #. translators: %s: color name.
-#: build/routes/editor/content.js:4235
-#: build/routes/editor/content.js:4254
+#: build/routes/editor/content.js:4236
+#: build/routes/editor/content.js:4255
 #, js-format
 msgid "Edit %s"
 msgstr ""
 
-#: build/routes/editor/content.js:4274
-#: build/routes/editor/content.js:4378
+#: build/routes/editor/content.js:4275
+#: build/routes/editor/content.js:4379
 msgid "Add color"
 msgstr ""
 
-#: build/routes/editor/content.js:4284
-#: build/routes/editor/content.js:4387
+#: build/routes/editor/content.js:4285
+#: build/routes/editor/content.js:4388
 msgid "Show details"
 msgstr ""
 
-#: build/routes/editor/content.js:4295
-#: build/routes/editor/content.js:4398
+#: build/routes/editor/content.js:4296
+#: build/routes/editor/content.js:4399
 msgid "Remove all colors"
 msgstr ""
 
 #. translators: %s: color name.
-#: build/routes/editor/content.js:4305
-#: build/routes/editor/content.js:4409
+#: build/routes/editor/content.js:4306
+#: build/routes/editor/content.js:4410
 #, js-format
 msgid "Name of %s"
 msgstr ""
 
 #. translators: %s: color name.
-#: build/routes/editor/content.js:4310
-#: build/routes/editor/content.js:4414
+#: build/routes/editor/content.js:4311
+#: build/routes/editor/content.js:4415
 #, js-format
 msgid "Remove color: %s"
 msgstr ""
 
 #. translators: %s: color names.
-#: build/routes/editor/content.js:4356
+#: build/routes/editor/content.js:4357
 #, js-format
 msgid "Elements that used %s now use its Light color."
 msgstr ""
 
-#: build/routes/editor/content.js:4366
+#: build/routes/editor/content.js:4367
 msgid "Colors"
 msgstr ""
 
-#: build/routes/editor/content.js:4527
+#: build/routes/editor/content.js:4528
 msgid "Letter"
 msgstr ""
 
 #. translators: 1: width, 2: height, 3: unit (mm, in or px).
-#: build/routes/editor/content.js:4533
+#: build/routes/editor/content.js:4534
 #, js-format
 msgid "%1$s × %2$s %3$s"
 msgstr ""
 
-#: build/routes/editor/content.js:4571
+#: build/routes/editor/content.js:4572
 msgid "On the declaration page"
 msgstr ""
 
-#: build/routes/editor/content.js:4571
+#: build/routes/editor/content.js:4572
 msgid "On the first page"
 msgstr ""
 
-#: build/routes/editor/content.js:4575
+#: build/routes/editor/content.js:4576
 msgid "QR code, code and hint"
 msgstr ""
 
-#: build/routes/editor/content.js:4578
+#: build/routes/editor/content.js:4579
 msgid "Always on the first page"
 msgstr ""
 
-#: build/routes/editor/content.js:4579
+#: build/routes/editor/content.js:4580
 msgid "On the declaration page when there is one"
 msgstr ""
 
-#: build/routes/editor/content.js:4591
+#: build/routes/editor/content.js:4592
 msgid "The default template: certificates no other template applies to."
 msgstr ""
 
-#: build/routes/editor/content.js:4603
-#: build/routes/editor/content.js:4619
-#: build/routes/editor/content.js:8332
-#: build/routes/editor/content.js:11189
+#: build/routes/editor/content.js:4604
+#: build/routes/editor/content.js:4620
+#: build/routes/editor/content.js:8333
+#: build/routes/editor/content.js:11201
 msgid "Landscape"
 msgstr ""
 
-#: build/routes/editor/content.js:4603
-#: build/routes/editor/content.js:4620
-#: build/routes/editor/content.js:8333
-#: build/routes/editor/content.js:11189
+#: build/routes/editor/content.js:4604
+#: build/routes/editor/content.js:4621
+#: build/routes/editor/content.js:8334
+#: build/routes/editor/content.js:11201
 msgid "Portrait"
 msgstr ""
 
-#: build/routes/editor/content.js:4609
+#: build/routes/editor/content.js:4610
 msgid "Paper"
 msgstr ""
 
-#: build/routes/editor/content.js:4618
-#: build/routes/editor/content.js:5894
-#: build/routes/editor/content.js:8359
+#: build/routes/editor/content.js:4619
+#: build/routes/editor/content.js:5895
+#: build/routes/editor/content.js:8360
 msgid "Orientation"
 msgstr ""
 
-#: build/routes/editor/content.js:4624
-#: build/routes/editor/content.js:8307
+#: build/routes/editor/content.js:4625
+#: build/routes/editor/content.js:8308
 msgid "Safe margin"
 msgstr ""
 
-#: build/routes/editor/content.js:4629
+#: build/routes/editor/content.js:4630
 msgid "Preview data"
 msgstr ""
 
-#: build/routes/editor/content.js:4641
+#: build/routes/editor/content.js:4642
 msgid "Reset preview data"
 msgstr ""
 
-#: build/routes/editor/content.js:4672
+#: build/routes/editor/content.js:4673
 msgid "Hide blocks"
 msgstr ""
 
-#: build/routes/editor/content.js:4672
+#: build/routes/editor/content.js:4673
 msgid "Hide block"
 msgstr ""
 
-#: build/routes/editor/content.js:4684
+#: build/routes/editor/content.js:4685
 msgid "Select where you want to hide the blocks. Changes will apply to all selected blocks."
 msgstr ""
 
-#: build/routes/editor/content.js:4684
+#: build/routes/editor/content.js:4685
 msgid "Select where you want to hide the block."
 msgstr ""
 
-#: build/routes/editor/content.js:4686
+#: build/routes/editor/content.js:4687
 msgid "Hide in the editor"
 msgstr ""
 
-#: build/routes/editor/content.js:4687
+#: build/routes/editor/content.js:4688
 msgid "Omit from the certificate"
 msgstr ""
 
 #. translators: %s: the block's name.
-#: build/routes/editor/content.js:4715
+#: build/routes/editor/content.js:4716
 #, js-format
 msgid "Block name reset to: \"%s\"."
 msgstr ""
 
 #. translators: %s: the block's name.
-#: build/routes/editor/content.js:4718
+#: build/routes/editor/content.js:4719
 #, js-format
 msgid "Block name changed to: \"%s\"."
 msgstr ""
 
 #. translators: %s: the name of the template.
-#: build/routes/editor/content.js:4757
+#: build/routes/editor/content.js:4758
 #, js-format
 msgid "Template name changed to: \"%s\"."
 msgstr ""
 
 #. translators: The hint of an empty text in the editor: "/" opens the list of blocks and "[[" the list of fields. Keep "/" and "[[" as they are: they are the keys.
-#: build/routes/editor/content.js:4835
+#: build/routes/editor/content.js:4836
 msgid "Block / and Field [["
 msgstr ""
 
 #. translators: %d: the number of results.
-#: build/routes/editor/content.js:4885
+#: build/routes/editor/content.js:4886
 #, js-format
 msgid "%d result found, use up and down arrow keys to navigate."
 msgid_plural "%d results found, use up and down arrow keys to navigate."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/routes/editor/content.js:4887
+#: build/routes/editor/content.js:4888
 msgid "No results."
-msgstr ""
-
-#: build/routes/editor/content.js:4897
-#: build/routes/editor/content.js:7617
-msgid "Align text left"
 msgstr ""
 
 #: build/routes/editor/content.js:4898
 #: build/routes/editor/content.js:7618
-msgid "Align text center"
+msgid "Align text left"
 msgstr ""
 
 #: build/routes/editor/content.js:4899
 #: build/routes/editor/content.js:7619
+msgid "Align text center"
+msgstr ""
+
+#: build/routes/editor/content.js:4900
+#: build/routes/editor/content.js:7620
 msgid "Align text right"
 msgstr ""
 
-#: build/routes/editor/content.js:4905
+#: build/routes/editor/content.js:4906
 msgid "Align text"
 msgstr ""
 
-#: build/routes/editor/content.js:5004
+#: build/routes/editor/content.js:5005
 msgid "Site default"
 msgstr ""
 
-#: build/routes/editor/content.js:5005
+#: build/routes/editor/content.js:5006
 msgid "Long (5 November 2026)"
 msgstr ""
 
-#: build/routes/editor/content.js:5006
+#: build/routes/editor/content.js:5007
 msgid "Medium (5 Nov 2026)"
 msgstr ""
 
-#: build/routes/editor/content.js:5007
+#: build/routes/editor/content.js:5008
 msgid "Short (05/11/2026)"
 msgstr ""
 
-#: build/routes/editor/content.js:5008
+#: build/routes/editor/content.js:5009
 msgid "Month and year"
 msgstr ""
 
-#: build/routes/editor/content.js:5009
+#: build/routes/editor/content.js:5010
 msgid "ISO (2026-11-05)"
 msgstr ""
 
-#: build/routes/editor/content.js:5016
+#: build/routes/editor/content.js:5017
 msgid "Event time"
 msgstr ""
 
-#: build/routes/editor/content.js:5018
+#: build/routes/editor/content.js:5019
 msgid "Issued on (date)"
 msgstr ""
 
-#: build/routes/editor/content.js:5020
+#: build/routes/editor/content.js:5021
 msgid "Event date"
 msgstr ""
 
-#: build/routes/editor/content.js:5025
+#: build/routes/editor/content.js:5026
 msgid "8 hours"
 msgstr ""
 
-#: build/routes/editor/content.js:5026
+#: build/routes/editor/content.js:5027
 msgid "8h"
 msgstr ""
 
-#: build/routes/editor/content.js:5030
+#: build/routes/editor/content.js:5031
 msgid "Details (talk title)"
 msgstr ""
 
-#: build/routes/editor/content.js:5034
+#: build/routes/editor/content.js:5035
 msgid "Verification address"
 msgstr ""
 
-#: build/routes/editor/content.js:5035
+#: build/routes/editor/content.js:5036
 msgid "Document (masked)"
 msgstr ""
 
-#: build/routes/editor/content.js:5037
+#: build/routes/editor/content.js:5038
 msgid "Table"
 msgstr ""
 
-#: build/routes/editor/content.js:5038
+#: build/routes/editor/content.js:5039
 msgid "Talks attended"
 msgstr ""
 
-#: build/routes/editor/content.js:5039
+#: build/routes/editor/content.js:5040
 msgid "Declaration statement"
 msgstr ""
 
-#: build/routes/editor/content.js:5043
+#: build/routes/editor/content.js:5044
 msgid "Band text"
 msgstr ""
 
-#: build/routes/editor/content.js:5445
+#: build/routes/editor/content.js:5446
 msgid "Preview value"
 msgstr ""
 
-#: build/routes/editor/content.js:5455
+#: build/routes/editor/content.js:5456
 msgid "Format"
 msgstr ""
 
-#: build/routes/editor/content.js:5475
+#: build/routes/editor/content.js:5476
 msgid "Remove field"
 msgstr ""
 
-#: build/routes/editor/content.js:5538
-#: build/routes/editor/content.js:6287
+#: build/routes/editor/content.js:5539
+#: build/routes/editor/content.js:6288
 msgid "Bold"
 msgstr ""
 
-#: build/routes/editor/content.js:5542
-#: build/routes/editor/content.js:6288
+#: build/routes/editor/content.js:5543
+#: build/routes/editor/content.js:6289
 msgid "Italic"
 msgstr ""
 
-#: build/routes/editor/content.js:5547
+#: build/routes/editor/content.js:5548
 msgid "+ Field"
 msgstr ""
 
-#: build/routes/editor/content.js:5548
+#: build/routes/editor/content.js:5549
 msgid "Translated texts"
 msgstr ""
 
-#: build/routes/editor/content.js:5548
-#: build/routes/editor/content.js:6254
+#: build/routes/editor/content.js:5549
+#: build/routes/editor/content.js:6255
 msgid "Insert a field"
 msgstr ""
 
-#: build/routes/editor/content.js:5629
+#: build/routes/editor/content.js:5630
 msgid "Select or upload an image"
 msgstr ""
 
-#: build/routes/editor/content.js:5631
+#: build/routes/editor/content.js:5632
 msgid "Select"
 msgstr ""
 
-#: build/routes/editor/content.js:5691
+#: build/routes/editor/content.js:5692
 msgid "The upload failed."
 msgstr ""
 
-#: build/routes/editor/content.js:5712
+#: build/routes/editor/content.js:5713
 msgid "URL"
 msgstr ""
 
-#: build/routes/editor/content.js:5712
+#: build/routes/editor/content.js:5713
 msgid "Paste or type URL"
 msgstr ""
 
-#: build/routes/editor/content.js:5725
+#: build/routes/editor/content.js:5726
 msgid "Upload a PNG, JPEG or GIF, pick one from your media library, or add one with a URL."
 msgstr ""
 
-#: build/routes/editor/content.js:5729
-#: build/routes/editor/content.js:5765
+#: build/routes/editor/content.js:5730
+#: build/routes/editor/content.js:5766
 msgid "Upload"
 msgstr ""
 
-#: build/routes/editor/content.js:5735
+#: build/routes/editor/content.js:5736
 msgid "Insert from URL"
 msgstr ""
 
-#: build/routes/editor/content.js:5755
+#: build/routes/editor/content.js:5756
 msgid "Add image"
 msgstr ""
 
-#: build/routes/editor/content.js:5761
+#: build/routes/editor/content.js:5762
 msgid "Open Media Library"
 msgstr ""
 
-#: build/routes/editor/content.js:5768
+#: build/routes/editor/content.js:5769
 msgid "Current media URL:"
 msgstr ""
 
-#: build/routes/editor/content.js:5867
+#: build/routes/editor/content.js:5868
 msgid "Justify items left"
 msgstr ""
 
-#: build/routes/editor/content.js:5868
+#: build/routes/editor/content.js:5869
 msgid "Justify items center"
 msgstr ""
 
-#: build/routes/editor/content.js:5869
-msgid "Justify items right"
-msgstr ""
-
 #: build/routes/editor/content.js:5870
-#: build/routes/editor/content.js:5877
-msgid "Space between items"
+msgid "Justify items right"
 msgstr ""
 
 #: build/routes/editor/content.js:5871
 #: build/routes/editor/content.js:5878
+msgid "Space between items"
+msgstr ""
+
+#: build/routes/editor/content.js:5872
+#: build/routes/editor/content.js:5879
 msgid "Stretch items"
 msgstr ""
 
-#: build/routes/editor/content.js:5874
+#: build/routes/editor/content.js:5875
 msgid "Align items top"
 msgstr ""
 
-#: build/routes/editor/content.js:5875
+#: build/routes/editor/content.js:5876
 msgid "Align items center"
 msgstr ""
 
-#: build/routes/editor/content.js:5876
+#: build/routes/editor/content.js:5877
 msgid "Align items bottom"
 msgstr ""
 
-#: build/routes/editor/content.js:5895
+#: build/routes/editor/content.js:5896
 msgid "Horizontal"
 msgstr ""
 
-#: build/routes/editor/content.js:5896
+#: build/routes/editor/content.js:5897
 msgid "Vertical"
 msgstr ""
 
-#: build/routes/editor/content.js:5898
-#: build/routes/editor/content.js:8016
+#: build/routes/editor/content.js:5899
+#: build/routes/editor/content.js:8017
 msgid "Layout"
 msgstr ""
 
-#: build/routes/editor/content.js:5900
+#: build/routes/editor/content.js:5901
 msgid "Justification"
 msgstr ""
 
-#: build/routes/editor/content.js:5903
+#: build/routes/editor/content.js:5904
 msgid "Columns"
 msgstr ""
 
-#: build/routes/editor/content.js:5904
-#: build/routes/editor/content.js:8020
+#: build/routes/editor/content.js:5905
+#: build/routes/editor/content.js:8021
 msgid "Alignment"
 msgstr ""
 
-#: build/routes/editor/content.js:5905
+#: build/routes/editor/content.js:5906
 msgid "Clip content"
 msgstr ""
 
-#: build/routes/editor/content.js:5905
+#: build/routes/editor/content.js:5906
 msgid "Cut what goes out of the group’s box."
 msgstr ""
 
-#: build/routes/editor/content.js:5961
+#: build/routes/editor/content.js:5962
 msgid "Cut"
 msgstr ""
 
-#: build/routes/editor/content.js:5971
-#: build/routes/editor/content.js:11043
-#: build/routes/editor/content.js:11044
+#: build/routes/editor/content.js:5972
+#: build/routes/editor/content.js:11045
+#: build/routes/editor/content.js:11046
 msgid "Align"
 msgstr ""
 
-#: build/routes/editor/content.js:6008
+#: build/routes/editor/content.js:6009
 msgid "Required: it can be moved, not deleted."
 msgstr ""
 
-#: build/routes/editor/content.js:6008
+#: build/routes/editor/content.js:6009
 msgid "Required: they can be moved, not deleted."
 msgstr ""
 
-#: build/routes/editor/content.js:6067
+#: build/routes/editor/content.js:6068
 msgid "Hidden"
 msgstr ""
 
-#: build/routes/editor/content.js:6067
+#: build/routes/editor/content.js:6068
 msgid "Visible"
 msgstr ""
 
-#: build/routes/editor/content.js:6132
+#: build/routes/editor/content.js:6133
 msgid "Change content position"
 msgstr ""
 
-#: build/routes/editor/content.js:6137
+#: build/routes/editor/content.js:6138
 msgid "Content position"
 msgstr ""
 
-#: build/routes/editor/content.js:6200
+#: build/routes/editor/content.js:6201
 msgid "Parent block tools"
 msgstr ""
 
 #. translators: %s: the name of the block the selected one is in.
-#: build/routes/editor/content.js:6202
+#: build/routes/editor/content.js:6203
 #, js-format
 msgid "Select parent block: %s"
 msgstr ""
 
-#: build/routes/editor/content.js:6205
+#: build/routes/editor/content.js:6206
 msgid "Block tools"
 msgstr ""
 
-#: build/routes/editor/content.js:6216
+#: build/routes/editor/content.js:6217
 msgid "Change block type or style"
 msgstr ""
 
-#: build/routes/editor/content.js:6218
+#: build/routes/editor/content.js:6219
 msgid "Transform to"
 msgstr ""
 
-#: build/routes/editor/content.js:6244
+#: build/routes/editor/content.js:6245
 msgid "Edit text"
 msgstr ""
 
-#: build/routes/editor/content.js:6264
+#: build/routes/editor/content.js:6265
 msgid "Change items justification"
 msgstr ""
 
-#: build/routes/editor/content.js:6264
+#: build/routes/editor/content.js:6265
 msgid "Change vertical alignment"
 msgstr ""
 
-#: build/routes/editor/content.js:6290
-#: build/routes/editor/content.js:9198
-#: build/routes/editor/content.js:10844
+#: build/routes/editor/content.js:6291
+#: build/routes/editor/content.js:9199
+#: build/routes/editor/content.js:10846
 msgid "Options"
 msgstr ""
 
 #. translators: %s: the name of the block.
-#: build/routes/editor/content.js:6329
+#: build/routes/editor/content.js:6330
 #, js-format
 msgid "Lock %s"
 msgstr ""
 
-#: build/routes/editor/content.js:6343
+#: build/routes/editor/content.js:6344
 msgid "Select the features you want to lock"
 msgstr ""
 
-#: build/routes/editor/content.js:6345
+#: build/routes/editor/content.js:6346
 msgid "Lock all"
 msgstr ""
 
-#: build/routes/editor/content.js:6348
+#: build/routes/editor/content.js:6349
 msgid "Lock movement"
 msgstr ""
 
-#: build/routes/editor/content.js:6352
+#: build/routes/editor/content.js:6353
 msgid "Lock removal"
 msgstr ""
 
-#: build/routes/editor/content.js:6357
+#: build/routes/editor/content.js:6358
 msgid "Apply to all blocks inside"
 msgstr ""
 
-#: build/routes/editor/content.js:6380
-#: build/routes/editor/content.js:6384
+#: build/routes/editor/content.js:6381
+#: build/routes/editor/content.js:6385
 msgid "Blocks"
 msgstr ""
 
-#: build/routes/editor/content.js:6389
+#: build/routes/editor/content.js:6390
 msgid "No results found."
 msgstr ""
 
-#: build/routes/editor/content.js:6640
+#: build/routes/editor/content.js:6641
 msgid "This file is not a certificate design."
 msgstr ""
 
-#: build/routes/editor/content.js:6645
+#: build/routes/editor/content.js:6646
 msgid "Import design"
 msgstr ""
 
-#: build/routes/editor/content.js:6646
+#: build/routes/editor/content.js:6647
 msgid "Choose a design file (.html), like one exported from this editor. It replaces the whole current design: blocks, colors and page. Nothing is saved until you click Save."
 msgstr ""
 
-#: build/routes/editor/content.js:6648
+#: build/routes/editor/content.js:6649
 msgid "Drop the design file here"
 msgstr ""
 
-#: build/routes/editor/content.js:6652
+#: build/routes/editor/content.js:6653
 msgid "Choose file"
 msgstr ""
 
-#: build/routes/editor/content.js:6653
+#: build/routes/editor/content.js:6654
 msgid "or drop it here"
 msgstr ""
 
 #. translators: 1: number of elements, 2: page width, 3: page height (points).
-#: build/routes/editor/content.js:6658
+#: build/routes/editor/content.js:6659
 #, js-format
 msgid "%1$s block, page %2$s × %3$s px. The current design will be replaced."
 msgid_plural "%1$s blocks, page %2$s × %3$s px. The current design will be replaced."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/routes/editor/content.js:6670
+#: build/routes/editor/content.js:6671
 msgid "Replace design"
 msgstr ""
 
-#: build/routes/editor/content.js:7225
+#: build/routes/editor/content.js:7226
 msgid "Top (block start)"
 msgstr ""
 
-#: build/routes/editor/content.js:7226
+#: build/routes/editor/content.js:7227
 msgid "Right (inline end)"
 msgstr ""
 
-#: build/routes/editor/content.js:7227
+#: build/routes/editor/content.js:7228
 msgid "Bottom (block end)"
 msgstr ""
 
-#: build/routes/editor/content.js:7228
+#: build/routes/editor/content.js:7229
 msgid "Left (inline start)"
 msgstr ""
 
-#: build/routes/editor/content.js:7232
-#: build/routes/editor/content.js:7763
+#: build/routes/editor/content.js:7233
+#: build/routes/editor/content.js:7764
 msgid "Padding"
 msgstr ""
 
-#: build/routes/editor/content.js:7233
+#: build/routes/editor/content.js:7234
 msgid "Link sides"
 msgstr ""
 
-#: build/routes/editor/content.js:7233
+#: build/routes/editor/content.js:7234
 msgid "Unlink sides"
 msgstr ""
 
-#: build/routes/editor/content.js:7243
 #: build/routes/editor/content.js:7244
-#: build/routes/editor/content.js:7764
+#: build/routes/editor/content.js:7245
+#: build/routes/editor/content.js:7765
 msgid "Block spacing"
 msgstr ""
 
-#: build/routes/editor/content.js:7262
+#: build/routes/editor/content.js:7263
 msgid "Custom"
 msgstr ""
 
-#: build/routes/editor/content.js:7265
+#: build/routes/editor/content.js:7266
 msgid "Font size"
 msgstr ""
 
-#: build/routes/editor/content.js:7270
+#: build/routes/editor/content.js:7271
 msgid "Use size preset"
 msgstr ""
 
-#: build/routes/editor/content.js:7270
+#: build/routes/editor/content.js:7271
 msgid "Set custom size"
 msgstr ""
 
-#: build/routes/editor/content.js:7534
+#: build/routes/editor/content.js:7535
 msgid "Use steps"
 msgstr ""
 
-#: build/routes/editor/content.js:7534
+#: build/routes/editor/content.js:7535
 msgid "Set custom value"
 msgstr ""
 
 #. translators: 1: a font, 2: the font the PDF uses instead.
-#: build/routes/editor/content.js:7595
+#: build/routes/editor/content.js:7596
 #, js-format
 msgid "%1$s (the PDF uses %2$s)"
 msgstr ""
 
 #. translators: 1: a font, 2: the font used instead.
-#: build/routes/editor/content.js:7604
+#: build/routes/editor/content.js:7605
 #, js-format
 msgid "%1$s (not installed: %2$s is used)"
 msgstr ""
 
-#: build/routes/editor/content.js:7623
+#: build/routes/editor/content.js:7624
 msgid "Round"
 msgstr ""
 
-#: build/routes/editor/content.js:7623
+#: build/routes/editor/content.js:7624
 msgid "Scoop"
 msgstr ""
 
-#: build/routes/editor/content.js:7623
+#: build/routes/editor/content.js:7624
 msgid "Bevel"
 msgstr ""
 
-#: build/routes/editor/content.js:7623
+#: build/routes/editor/content.js:7624
 msgid "Notch"
 msgstr ""
 
-#: build/routes/editor/content.js:7623
+#: build/routes/editor/content.js:7624
 msgid "Squircle"
 msgstr ""
 
-#: build/routes/editor/content.js:7673
-#: build/routes/editor/content.js:9832
+#: build/routes/editor/content.js:7674
+#: build/routes/editor/content.js:9833
 msgid "Shape"
 msgstr ""
 
-#: build/routes/editor/content.js:7682
+#: build/routes/editor/content.js:7683
 msgid "The date the certificate is issued, in the site's date format or in the one you write."
 msgstr ""
 
-#: build/routes/editor/content.js:7682
+#: build/routes/editor/content.js:7683
 msgid "Required on every certificate: it can be moved and styled, not deleted."
 msgstr ""
 
-#: build/routes/editor/content.js:7682
+#: build/routes/editor/content.js:7683
 msgid "The QR code, the code and the hint anyone can use to check the certificate."
 msgstr ""
 
-#: build/routes/editor/content.js:7682
+#: build/routes/editor/content.js:7683
 msgid "Where the signer's signature is drawn (from Settings or the event), upright and as large as it fits. It has no drawing of its own."
 msgstr ""
 
-#: build/routes/editor/content.js:7682
+#: build/routes/editor/content.js:7683
 msgid "Text with fields that each certificate fills in."
 msgstr ""
 
-#: build/routes/editor/content.js:7682
+#: build/routes/editor/content.js:7683
 msgid "Arrange blocks horizontally."
 msgstr ""
 
-#: build/routes/editor/content.js:7682
+#: build/routes/editor/content.js:7683
 msgid "Arrange blocks vertically."
 msgstr ""
 
-#: build/routes/editor/content.js:7682
+#: build/routes/editor/content.js:7683
 msgid "Arrange blocks in a grid."
 msgstr ""
 
-#: build/routes/editor/content.js:7682
+#: build/routes/editor/content.js:7683
 msgid "Gather blocks in a container."
 msgstr ""
 
-#: build/routes/editor/content.js:7699
+#: build/routes/editor/content.js:7700
 msgid "Transform to variation"
 msgstr ""
 
-#: build/routes/editor/content.js:7706
-#: build/routes/editor/content.js:7710
-#: build/routes/editor/content.js:7726
+#: build/routes/editor/content.js:7707
+#: build/routes/editor/content.js:7711
+#: build/routes/editor/content.js:7727
 msgid "Position"
 msgstr ""
 
-#: build/routes/editor/content.js:7720
-#: build/routes/editor/content.js:8305
+#: build/routes/editor/content.js:7721
+#: build/routes/editor/content.js:8306
 msgid "Anchor"
 msgstr ""
 
-#: build/routes/editor/content.js:7765
+#: build/routes/editor/content.js:7766
 msgid "Fit or Fill"
 msgstr ""
 
-#: build/routes/editor/content.js:7766
+#: build/routes/editor/content.js:7767
 msgid "Fit"
 msgstr ""
 
-#: build/routes/editor/content.js:7767
+#: build/routes/editor/content.js:7768
 msgid "Fill"
 msgstr ""
 
-#: build/routes/editor/content.js:7774
+#: build/routes/editor/content.js:7775
 msgid "Typography"
 msgstr ""
 
-#: build/routes/editor/content.js:7778
-#: build/routes/editor/content.js:7803
+#: build/routes/editor/content.js:7779
 #: build/routes/editor/content.js:7804
 #: build/routes/editor/content.js:7805
+#: build/routes/editor/content.js:7806
 msgid "Color"
 msgstr ""
 
-#: build/routes/editor/content.js:7779
+#: build/routes/editor/content.js:7780
 msgid "Font"
 msgstr ""
 
-#: build/routes/editor/content.js:7781
-#: build/routes/editor/content.js:7786
-#: build/routes/editor/content.js:7842
+#: build/routes/editor/content.js:7782
+#: build/routes/editor/content.js:7787
+#: build/routes/editor/content.js:7843
 msgid "Appearance"
 msgstr ""
 
-#: build/routes/editor/content.js:7788
+#: build/routes/editor/content.js:7789
 msgid "Regular"
 msgstr ""
 
-#: build/routes/editor/content.js:7788
+#: build/routes/editor/content.js:7789
 msgid "Medium"
 msgstr ""
 
-#: build/routes/editor/content.js:7788
+#: build/routes/editor/content.js:7789
 msgid "Semi Bold"
 msgstr ""
 
-#: build/routes/editor/content.js:7792
+#: build/routes/editor/content.js:7793
 msgid "Line height"
 msgstr ""
 
-#: build/routes/editor/content.js:7793
+#: build/routes/editor/content.js:7794
 msgid "Letter spacing"
 msgstr ""
 
-#: build/routes/editor/content.js:7794
+#: build/routes/editor/content.js:7795
 msgid "Letter case"
 msgstr ""
 
-#: build/routes/editor/content.js:7796
+#: build/routes/editor/content.js:7797
 msgid "Uppercase"
 msgstr ""
 
-#: build/routes/editor/content.js:7798
+#: build/routes/editor/content.js:7799
 msgid "Text alignment"
 msgstr ""
 
-#: build/routes/editor/content.js:7799
+#: build/routes/editor/content.js:7800
 msgid "Shrink to fit"
 msgstr ""
 
-#: build/routes/editor/content.js:7799
+#: build/routes/editor/content.js:7800
 msgid "Shrink to fit (one line)"
 msgstr ""
 
-#: build/routes/editor/content.js:7805
+#: build/routes/editor/content.js:7806
 msgid "Inherited"
 msgstr ""
 
-#: build/routes/editor/content.js:7807
 #: build/routes/editor/content.js:7808
 #: build/routes/editor/content.js:7809
+#: build/routes/editor/content.js:7810
 msgid "Border"
 msgstr ""
 
-#: build/routes/editor/content.js:7815
+#: build/routes/editor/content.js:7816
 msgid "Stroke"
 msgstr ""
 
-#: build/routes/editor/content.js:7826
+#: build/routes/editor/content.js:7827
 msgid "Style"
 msgstr ""
 
-#: build/routes/editor/content.js:7827
+#: build/routes/editor/content.js:7828
 msgid "Solid"
 msgstr ""
 
-#: build/routes/editor/content.js:7828
+#: build/routes/editor/content.js:7829
 msgid "Dashed"
 msgstr ""
 
-#: build/routes/editor/content.js:7829
+#: build/routes/editor/content.js:7830
 msgid "Dotted"
 msgstr ""
 
-#: build/routes/editor/content.js:7831
-#: build/routes/editor/content.js:7833
+#: build/routes/editor/content.js:7832
+#: build/routes/editor/content.js:7834
 msgid "Radius"
 msgstr ""
 
-#: build/routes/editor/content.js:7835
+#: build/routes/editor/content.js:7836
 msgid "Corner shape"
 msgstr ""
 
-#: build/routes/editor/content.js:7836
+#: build/routes/editor/content.js:7837
 msgid "Unlink radii"
 msgstr ""
 
-#: build/routes/editor/content.js:7836
+#: build/routes/editor/content.js:7837
 msgid "Link radii"
 msgstr ""
 
-#: build/routes/editor/content.js:7839
+#: build/routes/editor/content.js:7840
 msgid "All corners"
 msgstr ""
 
-#: build/routes/editor/content.js:7839
+#: build/routes/editor/content.js:7840
 msgid "Top left"
 msgstr ""
 
-#: build/routes/editor/content.js:7839
+#: build/routes/editor/content.js:7840
 msgid "Top right"
 msgstr ""
 
-#: build/routes/editor/content.js:7839
+#: build/routes/editor/content.js:7840
 msgid "Bottom left"
 msgstr ""
 
-#: build/routes/editor/content.js:7839
+#: build/routes/editor/content.js:7840
 msgid "Bottom right"
 msgstr ""
 
-#: build/routes/editor/content.js:7843
-#: build/routes/editor/content.js:7846
-#: build/routes/editor/content.js:7856
+#: build/routes/editor/content.js:7844
+#: build/routes/editor/content.js:7847
+#: build/routes/editor/content.js:7857
 msgid "Rotation"
 msgstr ""
 
-#: build/routes/editor/content.js:7874
-#: build/routes/editor/content.js:7877
-#: build/routes/editor/content.js:7887
+#: build/routes/editor/content.js:7875
+#: build/routes/editor/content.js:7878
+#: build/routes/editor/content.js:7888
 msgid "Opacity"
 msgstr ""
 
 #. translators: %s: field name, e.g. Date of issue.
-#: build/routes/editor/content.js:7920
+#: build/routes/editor/content.js:7921
 #, js-format
 msgid "Format: %s"
 msgstr ""
 
-#: build/routes/editor/content.js:7936
+#: build/routes/editor/content.js:7937
 msgid "Date format"
 msgstr ""
 
 #. translators: %s: the date as it is shown, e.g. October 31, 2026. <a>: link to the WordPress documentation of date formats.
-#: build/routes/editor/content.js:7941
+#: build/routes/editor/content.js:7942
 #, js-format
 msgid "Shown as %s. Empty: the format of Settings → General. Write the letters as WordPress does, with a backslash before a letter that is a word (<a>documentation</a>)."
 msgstr ""
 
-#: build/routes/editor/content.js:7956
-#: build/routes/editor/content.js:7960
+#: build/routes/editor/content.js:7957
+#: build/routes/editor/content.js:7961
 msgid "Alternative text"
 msgstr ""
 
-#: build/routes/editor/content.js:7965
-#: build/routes/editor/content.js:7970
+#: build/routes/editor/content.js:7966
+#: build/routes/editor/content.js:7971
 msgid "Aspect ratio"
 msgstr ""
 
-#: build/routes/editor/content.js:7973
+#: build/routes/editor/content.js:7974
 msgid "Original"
 msgstr ""
 
-#: build/routes/editor/content.js:7974
+#: build/routes/editor/content.js:7975
 msgid "Square - 1:1"
 msgstr ""
 
-#: build/routes/editor/content.js:7975
+#: build/routes/editor/content.js:7976
 msgid "Standard - 4:3"
 msgstr ""
 
-#: build/routes/editor/content.js:7976
+#: build/routes/editor/content.js:7977
 msgid "Portrait - 3:4"
 msgstr ""
 
-#: build/routes/editor/content.js:7977
+#: build/routes/editor/content.js:7978
 msgid "Classic - 3:2"
 msgstr ""
 
-#: build/routes/editor/content.js:7978
+#: build/routes/editor/content.js:7979
 msgid "Classic Portrait - 2:3"
 msgstr ""
 
-#: build/routes/editor/content.js:7979
+#: build/routes/editor/content.js:7980
 msgid "Wide - 16:9"
 msgstr ""
 
-#: build/routes/editor/content.js:7980
+#: build/routes/editor/content.js:7981
 msgid "Tall - 9:16"
 msgstr ""
 
-#: build/routes/editor/content.js:7998
-#: build/routes/editor/content.js:8004
+#: build/routes/editor/content.js:7999
+#: build/routes/editor/content.js:8005
 msgid "Scale"
 msgstr ""
 
-#: build/routes/editor/content.js:8008
+#: build/routes/editor/content.js:8009
 msgid "Cover"
 msgstr ""
 
-#: build/routes/editor/content.js:8009
+#: build/routes/editor/content.js:8010
 msgid "Contain"
 msgstr ""
 
-#: build/routes/editor/content.js:8021
+#: build/routes/editor/content.js:8022
 msgid "Left"
 msgstr ""
 
-#: build/routes/editor/content.js:8022
+#: build/routes/editor/content.js:8023
 msgid "Center"
 msgstr ""
 
-#: build/routes/editor/content.js:8023
+#: build/routes/editor/content.js:8024
 msgid "Right"
 msgstr ""
 
-#: build/routes/editor/content.js:8025
+#: build/routes/editor/content.js:8026
 msgid "QR code size"
 msgstr ""
 
-#: build/routes/editor/content.js:8026
+#: build/routes/editor/content.js:8027
 msgid "Gap"
 msgstr ""
 
-#: build/routes/editor/content.js:8027
+#: build/routes/editor/content.js:8028
 msgid "Code size"
 msgstr ""
 
-#: build/routes/editor/content.js:8028
+#: build/routes/editor/content.js:8029
 msgid "Hint size"
 msgstr ""
 
-#: build/routes/editor/content.js:8030
+#: build/routes/editor/content.js:8031
 msgid "Code color"
 msgstr ""
 
-#: build/routes/editor/content.js:8031
+#: build/routes/editor/content.js:8032
 msgid "Hint color"
 msgstr ""
 
-#: build/routes/editor/content.js:8038
+#: build/routes/editor/content.js:8039
 msgid "From left"
 msgstr ""
 
-#: build/routes/editor/content.js:8039
-#: build/routes/editor/content.js:8044
+#: build/routes/editor/content.js:8040
+#: build/routes/editor/content.js:8045
 msgid "From center"
 msgstr ""
 
-#: build/routes/editor/content.js:8040
+#: build/routes/editor/content.js:8041
 msgid "From right"
 msgstr ""
 
-#: build/routes/editor/content.js:8043
+#: build/routes/editor/content.js:8044
 msgid "From top"
 msgstr ""
 
-#: build/routes/editor/content.js:8045
+#: build/routes/editor/content.js:8046
 msgid "From bottom"
 msgstr ""
 
-#: build/routes/editor/content.js:8072
+#: build/routes/editor/content.js:8073
 msgid "Use a value and unit"
 msgstr ""
 
-#: build/routes/editor/content.js:8072
+#: build/routes/editor/content.js:8073
 msgid "Set custom value (calc)"
 msgstr ""
 
-#: build/routes/editor/content.js:8100
+#: build/routes/editor/content.js:8101
 msgid "Use px, mm, % or calc(100% - 20px)."
 msgstr ""
 
-#: build/routes/editor/content.js:8136
+#: build/routes/editor/content.js:8137
 msgid "group"
 msgstr ""
 
-#: build/routes/editor/content.js:8136
+#: build/routes/editor/content.js:8137
 msgid "margin"
 msgstr ""
 
-#: build/routes/editor/content.js:8136
+#: build/routes/editor/content.js:8137
 msgid "page"
 msgstr ""
 
-#: build/routes/editor/content.js:8199
+#: build/routes/editor/content.js:8200
 msgid "Fill the width"
 msgstr ""
 
-#: build/routes/editor/content.js:8199
+#: build/routes/editor/content.js:8200
 msgid "Fill the height"
 msgstr ""
 
-#: build/routes/editor/content.js:8217
+#: build/routes/editor/content.js:8218
 msgid "Auto height"
 msgstr ""
 
-#: build/routes/editor/content.js:8234
+#: build/routes/editor/content.js:8235
 msgid "Auto"
 msgstr ""
 
-#: build/routes/editor/content.js:8243
+#: build/routes/editor/content.js:8244
 msgid "From start"
 msgstr ""
 
-#: build/routes/editor/content.js:8243
+#: build/routes/editor/content.js:8244
 msgid "Center offset"
 msgstr ""
 
-#: build/routes/editor/content.js:8243
+#: build/routes/editor/content.js:8244
 msgid "From end"
 msgstr ""
 
-#: build/routes/editor/content.js:8243
+#: build/routes/editor/content.js:8244
 msgid "Inset"
 msgstr ""
 
-#: build/routes/editor/content.js:8252
+#: build/routes/editor/content.js:8253
 msgid "Inline measured from"
 msgstr ""
 
-#: build/routes/editor/content.js:8252
+#: build/routes/editor/content.js:8253
 msgid "Block measured from"
 msgstr ""
 
-#: build/routes/editor/content.js:8281
+#: build/routes/editor/content.js:8282
 msgid "Zero inset"
 msgstr ""
 
-#: build/routes/editor/content.js:8281
+#: build/routes/editor/content.js:8282
 msgid "Zero center offset"
 msgstr ""
 
-#: build/routes/editor/content.js:8281
+#: build/routes/editor/content.js:8282
 msgid "Zero from end"
 msgstr ""
 
-#: build/routes/editor/content.js:8281
+#: build/routes/editor/content.js:8282
 msgid "Zero from start"
 msgstr ""
 
-#: build/routes/editor/content.js:8306
+#: build/routes/editor/content.js:8307
 msgid "Page"
 msgstr ""
 
-#: build/routes/editor/content.js:8307
+#: build/routes/editor/content.js:8308
 msgid "Safe"
 msgstr ""
 
-#: build/routes/editor/content.js:8320
-#: build/routes/editor/content.js:8396
+#: build/routes/editor/content.js:8321
+#: build/routes/editor/content.js:8397
 msgid "Preview in new tab"
 msgstr ""
 
-#: build/routes/editor/content.js:8326
+#: build/routes/editor/content.js:8327
 msgid "Page (print)"
 msgstr ""
 
-#: build/routes/editor/content.js:8327
-#: build/routes/editor/content.js:11188
+#: build/routes/editor/content.js:8328
+#: build/routes/editor/content.js:11200
 msgid "Desktop"
 msgstr ""
 
-#: build/routes/editor/content.js:8328
-#: build/routes/editor/content.js:11188
+#: build/routes/editor/content.js:8329
+#: build/routes/editor/content.js:11200
 msgid "Tablet"
 msgstr ""
 
-#: build/routes/editor/content.js:8329
-#: build/routes/editor/content.js:11188
+#: build/routes/editor/content.js:8330
+#: build/routes/editor/content.js:11200
 msgid "Mobile"
 msgstr ""
 
-#: build/routes/editor/content.js:8344
+#: build/routes/editor/content.js:8345
 msgid "View options"
 msgstr ""
 
-#: build/routes/editor/content.js:8375
+#: build/routes/editor/content.js:8376
 msgid "Switch to site language"
 msgstr ""
 
-#: build/routes/editor/content.js:8375
+#: build/routes/editor/content.js:8376
 msgid "Switch to this language"
 msgstr ""
 
-#: build/routes/editor/content.js:8381
+#: build/routes/editor/content.js:8382
 msgid "Dark mode"
 msgstr ""
 
-#: build/routes/editor/content.js:8397
+#: build/routes/editor/content.js:8398
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: build/routes/editor/content.js:9176
+#: build/routes/editor/content.js:9177
 msgid "Multiple blocks selected"
 msgstr ""
 
-#: build/routes/editor/content.js:9177
+#: build/routes/editor/content.js:9178
 msgid "Selection tools"
 msgstr ""
 
-#: build/routes/editor/content.js:9367
+#: build/routes/editor/content.js:9368
 msgid "Drawing"
 msgstr ""
 
-#: build/routes/editor/content.js:9387
+#: build/routes/editor/content.js:9388
 msgid "Picture"
 msgstr ""
 
-#: build/routes/editor/content.js:9749
+#: build/routes/editor/content.js:9750
 msgid "Choose a layout for the group"
 msgstr ""
 
-#: build/routes/editor/content.js:9750
+#: build/routes/editor/content.js:9751
 msgid "Group: choose a layout"
 msgstr ""
 
-#: build/routes/editor/content.js:9792
+#: build/routes/editor/content.js:9793
 msgid "Saving…"
 msgstr ""
 
-#: build/routes/editor/content.js:9792
+#: build/routes/editor/content.js:9793
 msgid "Saved"
 msgstr ""
 
-#: build/routes/editor/content.js:9792
+#: build/routes/editor/content.js:9793
 msgid "Unsaved changes"
 msgstr ""
 
-#: build/routes/editor/content.js:9832
+#: build/routes/editor/content.js:9833
 msgid "QR code"
 msgstr ""
 
-#: build/routes/editor/content.js:9871
+#: build/routes/editor/content.js:9872
 msgid "Zoom"
 msgstr ""
 
 #. translators: %s: the name of a language.
-#: build/routes/editor/content.js:10001
+#: build/routes/editor/content.js:10002
 #, js-format
 msgid "Editing the texts in %s."
 msgstr ""
 
-#: build/routes/editor/content.js:10200
+#: build/routes/editor/content.js:10202
 msgid "Kept: it has to be on every certificate."
 msgid_plural "Kept: they have to be on every certificate."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/routes/editor/content.js:10269
+#: build/routes/editor/content.js:10271
 msgid "There is no room for more blocks."
 msgstr ""
 
-#: build/routes/editor/content.js:10412
+#: build/routes/editor/content.js:10414
 msgid "Design imported. Save to keep it."
 msgstr ""
 
-#: build/routes/editor/content.js:10594
+#: build/routes/editor/content.js:10596
 msgid "Couldn’t open the preview."
 msgstr ""
 
-#: build/routes/editor/content.js:10783
+#: build/routes/editor/content.js:10785
 msgid "View Templates"
 msgstr ""
 
-#: build/routes/editor/content.js:10794
+#: build/routes/editor/content.js:10796
 msgid "Add block"
 msgstr ""
 
-#: build/routes/editor/content.js:10799
-#: build/routes/editor/content.js:10900
+#: build/routes/editor/content.js:10801
+#: build/routes/editor/content.js:10902
 msgid "List"
 msgstr ""
 
-#: build/routes/editor/content.js:10839
+#: build/routes/editor/content.js:10841
 msgid "Couldn’t save. Try again."
 msgstr ""
 
-#: build/routes/editor/content.js:10844
+#: build/routes/editor/content.js:10846
 msgid "Design"
 msgstr ""
 
-#: build/routes/editor/content.js:11031
+#: build/routes/editor/content.js:11033
 msgid "Close settings"
 msgstr ""
 
 #. translators: %d: how many blocks are selected.
-#: build/routes/editor/content.js:11039
+#: build/routes/editor/content.js:11041
 #, js-format
 msgid "%d block selected"
 msgid_plural "%d blocks selected"
@@ -8138,8 +8136,8 @@ msgstr[1] ""
 
 #. translators: %d: how many blocks.
 #. translators: %d: how many blocks are selected.
-#: build/routes/editor/content.js:11064
-#: build/routes/editor/content.js:11180
+#: build/routes/editor/content.js:11069
+#: build/routes/editor/content.js:11192
 #, js-format
 msgid "%d block"
 msgid_plural "%d blocks"
@@ -8147,32 +8145,32 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: the shortcut of the List.
-#: build/routes/editor/content.js:11086
+#: build/routes/editor/content.js:11091
 #, js-format
 msgid "Blocks hidden. You can access them via the List (%s)."
 msgstr ""
 
 #. translators: %s: the shortcut of the List.
-#: build/routes/editor/content.js:11089
+#: build/routes/editor/content.js:11094
 #, js-format
 msgid "Block hidden. You can access it via the List (%s)."
 msgstr ""
 
-#: build/routes/editor/content.js:11170
+#: build/routes/editor/content.js:11182
 msgid "Selection"
 msgstr ""
 
 #. translators: 1: screen (Desktop, Tablet, Mobile), 2: orientation, 3: width, 4: height.
-#: build/routes/editor/content.js:11187
+#: build/routes/editor/content.js:11199
 #, js-format
 msgid "%1$s · %2$s · %3$s × %4$s"
 msgstr ""
 
-#: build/routes/editor/content.js:11212
+#: build/routes/editor/content.js:11224
 msgid "This replaces everything in this template (the page, the blocks and the colors) with the Basic design, the one a new site starts from."
 msgstr ""
 
-#: build/routes/editor/content.js:11213
+#: build/routes/editor/content.js:11225
 msgid "Nothing is saved until you click Save, and Undo brings your design back."
 msgstr ""
 

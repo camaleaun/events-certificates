@@ -188,6 +188,12 @@
 			reader.readAsDataURL( blob );
 		} );
 	}
+	// A text as a double-quoted CSS string: a quote, a backslash, a new line or an angle bracket cannot end it (Assets\css_string() in PHP).
+	function cssString( text ) {
+		return '"' + String( text ).replace( /[\\"<>\u0000-\u001f\u007f]/g, function ( c ) {
+			return c === '\\' || c === '"' ? '\\' + c : '\\' + c.charCodeAt( 0 ).toString( 16 ) + ' ';
+		} ) + '"';
+	}
 	// The faces the certificate uses (the plugin's and the installed ones), embedded in the picture: [ { family, weight, url, format } ].
 	function fontFaces( faces ) {
 		return Promise.all(
@@ -198,7 +204,7 @@
 					} )
 					.then( toDataUrl )
 					.then( function ( url ) {
-						return "@font-face{font-family:'" + face.family + "';font-weight:" + face.weight + ';src:url(' + url + ") format('" + face.format + "');}";
+						return '@font-face{font-family:' + cssString( face.family ) + ';font-weight:' + Number( face.weight ) + ';src:url(' + cssString( url ) + ') format(' + cssString( face.format ) + ');}';
 					} )
 					.catch( function () {
 						return '';

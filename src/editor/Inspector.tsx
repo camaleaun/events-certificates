@@ -320,7 +320,7 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 					dropdownMenuProps={ PANEL_MENU }
 					label={ __( 'Typography', 'events-certificates' ) }
 					resetAll={ () => onChange( { color: undefined, font: undefined, size: undefined, weight: undefined, lh: undefined, ls: undefined, upper: undefined, fit: false, ...( el.type === 'group' ? { textAlign: undefined } : {} ) } as Partial< Element > ) }
-					className="typography-block-support-panel"
+					className="typography-block-support-panel evcert-typography-panel"
 				>
 					<ToolsPanelItem label={ __( 'Color', 'events-certificates' ) } isShownByDefault hasValue={ () => textColorSet( liveRef.current.stored ) } onDeselect={ () => onChange( { color: undefined } ) }>
 						<div className="evcert-color-items">

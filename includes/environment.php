@@ -183,3 +183,63 @@ function is_public() {
 	 */
 	return (bool) apply_filters( 'evcert_is_public_site', $public );
 }
+
+/**
+ * What the PDF and the QR code need and the site lacks: the bundled libraries ("libraries", when the plugin was installed from
+ * the repository without them) and the PHP extensions they use (dom, mbstring, iconv). Empty when all is there.
+ *
+ * @return string[]
+ */
+function missing_requirements() {
+	$missing = array();
+	if ( ! class_exists( '\EventsCertificate\Vendor\Dompdf\Dompdf' ) ) {
+		$missing[] = 'libraries';
+	}
+	foreach ( array( 'dom', 'mbstring', 'iconv' ) as $extension ) {
+		if ( ! extension_loaded( $extension ) ) {
+			$missing[] = $extension;
+		}
+	}
+
+	/**
+	 * Filters what the plugin finds missing (for tests).
+	 *
+	 * @param string[] $missing "libraries" and the names of PHP extensions.
+	 */
+	return array_values( (array) apply_filters( 'evcert_missing_requirements', $missing ) );
+}
+
+/**
+ * What a site lacking requirements is told: the PDF and the QR code cannot be made, and what to do.
+ *
+ * @param string[] $missing What is missing.
+ * @return string
+ */
+function requirements_message( array $missing ) {
+	$extensions = array_values( array_diff( $missing, array( 'libraries' ) ) );
+	$parts      = array();
+	if ( in_array( 'libraries', $missing, true ) ) {
+		$parts[] = __( 'Events Certificates cannot make PDFs or QR codes: the libraries it brings are missing. Install the plugin again from WordPress.org.', 'events-certificates' );
+	}
+	if ( $extensions ) {
+		/* translators: %s: names of PHP extensions, comma-separated (e.g. "dom, mbstring"). */
+		$parts[] = sprintf( __( 'Events Certificates cannot make PDFs or QR codes: the PHP extensions %s are not turned on. Ask your host to turn them on.', 'events-certificates' ), implode( ', ', $extensions ) );
+	}
+
+	return implode( ' ', $parts );
+}
+
+/**
+ * The notice of what is missing, only on Plugins and on the plugin's own screens (never all over the admin).
+ */
+function requirements_notice() {
+	$missing = missing_requirements();
+	$screen  = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $missing || ! $screen || ! current_user_can( 'activate_plugins' ) ) {
+		return;
+	}
+	$ours = 'plugins' === $screen->id || false !== strpos( (string) $screen->id, 'evcert' ) || 0 === strpos( (string) $screen->post_type, 'evcert' );
+	if ( $ours ) {
+		printf( '<div class="notice notice-error"><p>%s</p></div>', esc_html( requirements_message( $missing ) ) );
+	}
+}

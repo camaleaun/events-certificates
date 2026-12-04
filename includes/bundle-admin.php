@@ -550,7 +550,7 @@ function render_review( $key ) {
 									echo esc_html( sprintf( _n( 'In the file: fonts %1$s; %2$d picture.', 'In the file: fonts %1$s; %2$d pictures.', count( $brought['images'] ), 'events-certificates' ), $names ? implode( ', ', $names ) : '–', count( $brought['images'] ) ) );
 									?>
 									<br>
-									<?php echo esc_html( $may ? __( 'Fonts go to the Font Library and pictures to the Media Library; one that is already there is left as it is.', 'events-certificates' ) : __( 'Installing fonts and pictures needs the permission to edit the theme and to upload files, which you do not have.', 'events-certificates' ) ); ?>
+									<?php echo esc_html( $may ? __( 'Fonts are kept by the plugin (in the uploads folder) and pictures go to the Media Library; one that is already there is left as it is.', 'events-certificates' ) : __( 'Installing fonts and pictures needs the permission to edit the theme and to upload files, which you do not have.', 'events-certificates' ) ); ?>
 								</p>
 							</td>
 						</tr>
@@ -984,15 +984,15 @@ function owns( $key ) {
 }
 
 /**
- * The file of a part of an import. It is a PHP file that stops at once, so the web shows nothing of it even if the temporary
- * folder is under the site (a bundle can hold the secret key).
+ * The file of a part of an import: JSON in the plugin's private folder in uploads (denied to the web), named by a keyed hash so
+ * its name gives nothing away (a bundle can hold the secret key).
  *
  * @param string $key  The import.
  * @param string $part bundle|state.
  * @return string
  */
 function path( $key, $part ) {
-	return trailingslashit( get_temp_dir() ) . 'evcert-import-' . $key . '-' . $part . '.json.php';
+	return \EventsCertificate\Storage\dir( 'tmp' ) . '/' . \EventsCertificate\Storage\private_name( $key . '|' . $part ) . '.json';
 }
 
 /**
@@ -1004,7 +1004,7 @@ function path( $key, $part ) {
  */
 function store( $key, $part, array $data ) {
 	$file = path( $key, $part );
-	file_put_contents( $file, "<?php exit; ?>\n" . wp_json_encode( $data ), LOCK_EX ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- a private temporary file.
+	file_put_contents( $file, (string) wp_json_encode( $data ), LOCK_EX ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- a private temporary file in the plugin's uploads folder.
 	chmod( $file, 0600 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.chmod_chmod, WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- the file is the server's alone.
 }
 
@@ -1021,7 +1021,7 @@ function stored( $key, $part ) {
 		return null;
 	}
 	$raw  = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a private temporary file.
-	$data = json_decode( substr( $raw, (int) strpos( $raw, "\n" ) + 1 ), true );
+	$data = json_decode( $raw, true );
 
 	return is_array( $data ) ? $data : null;
 }
@@ -1043,12 +1043,13 @@ function discard( $key ) {
  * Throws away what imports left more than a day ago.
  */
 function forget_old() {
-	foreach ( (array) glob( trailingslashit( get_temp_dir() ) . 'evcert-import-*.json.php' ) as $file ) {
+	$tmp = \EventsCertificate\Storage\dir( 'tmp' );
+	foreach ( (array) glob( $tmp . '/*.json' ) as $file ) {
 		if ( is_file( $file ) && filemtime( $file ) < time() - DAY_IN_SECONDS ) {
 			wp_delete_file( $file );
 		}
 	}
-	foreach ( (array) glob( trailingslashit( get_temp_dir() ) . 'evcert-import-*-assets', GLOB_ONLYDIR ) as $dir ) {
+	foreach ( (array) glob( $tmp . '/*-assets', GLOB_ONLYDIR ) as $dir ) {
 		if ( filemtime( $dir ) < time() - DAY_IN_SECONDS ) {
 			Bundle\remove_dir( $dir );
 		}

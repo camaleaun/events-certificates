@@ -64,7 +64,7 @@ abstract class Test_Case extends Polyfill_Test_Case {
 	}
 
 	/**
-	 * Takes the installed fonts out of the Font Library for the test, without touching their files: WordPress deletes the file of a face
+	 * Takes the installed fonts out of the Font Library (and the ones the plugin keeps) for the test, without touching their files: WordPress deletes the file of a face
 	 * when its post is deleted (the post says which file in `_wp_font_face_file`), and the files belong to the site the test runs on,
 	 * where the posts come back with the rollback. Without that meta the posts go and the files stay.
 	 */
@@ -87,6 +87,8 @@ abstract class Test_Case extends Polyfill_Test_Case {
 		) as $post ) {
 			wp_delete_post( $post->ID, true );
 		}
+		// And the fonts imports kept with the plugin (the option comes back with the rollback; a test deletes the files it made).
+		delete_option( 'evcert_fonts' );
 		\EventsCertificate\Fonts\flush();
 	}
 

@@ -67,4 +67,34 @@ class AssetsTest extends Test_Case {
 		$this->assertArrayHasKey( 'dependencies', $asset );
 		$this->assertArrayHasKey( 'version', $asset );
 	}
+
+	/**
+	 * A text written into CSS (a url() of a font, a content: string) is a double-quoted CSS string: a quote, a backslash, a new line or
+	 * an angle bracket cannot end the string or the <style> it is in (the plugin review asked for the font URLs).
+	 */
+	public function test_a_css_string_cannot_end_itself_or_the_style() {
+		$this->assertSame( '"https://example.org/a.ttf?a=1&b=2"', Assets\css_string( 'https://example.org/a.ttf?a=1&b=2' ), 'An address stays as it is; & is not &#038;.' );
+		$this->assertSame( '"a\\"b\\\\c\\a d\\3c /style\\3e "', Assets\css_string( "a\"b\\c\nd</style>" ) );
+		$this->assertSame( "\"it's\"", Assets\css_string( "it's" ), 'A single quote is fine inside double quotes.' );
+	}
+
+	/**
+	 * The generated pages print their JSON with wp_json_encode() and its default flags (bin/postbuild.mjs): no JSON_UNESCAPED_SLASHES
+	 * (the plugin review flagged it in build/pages/evcert-editor/page-wp-admin.php).
+	 */
+	public function test_the_generated_pages_encode_json_with_the_default_flags() {
+		$dir = dirname( __DIR__, 2 ) . '/build/pages';
+		if ( ! is_dir( $dir ) ) {
+			$this->markTestSkipped( 'The editor is not built.' );
+		}
+		$files = new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( $dir, \FilesystemIterator::SKIP_DOTS ) );
+		foreach ( $files as $file ) {
+			if ( 'php' !== $file->getExtension() ) {
+				continue;
+			}
+			$php = (string) file_get_contents( $file->getPathname() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a built file.
+			$this->assertStringNotContainsString( 'JSON_UNESCAPED_SLASHES', $php, $file->getPathname() );
+			$this->assertStringNotContainsString( 'JSON_HEX_TAG', $php, $file->getPathname() );
+		}
+	}
 }

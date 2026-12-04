@@ -22,7 +22,7 @@ The commands run as an administrator: add `--user=<login>`. On a network, run th
 | `templates` | Makes Basic and Meetup when they are missing and leaves the ones you have as they are. `--make-default` also makes Basic the default template and Meetup the Quick generator's. |
 | `tables` | Creates or updates the tables. No data is lost. |
 | `addresses` | Makes WordPress learn the certificates' addresses again. |
-| `cache` | Empties the share images, the PDFs' fonts and the language names. They are made again when needed. |
+| `cache` | Empties the share images and the PDFs' fonts. They are made again when needed. |
 
 An action that moves a page to the Trash asks first; `--yes` skips the question. The documents' pepper is never changed.
 

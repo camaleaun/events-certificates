@@ -21,14 +21,14 @@ Pictures put into a design in the editor, and the logos and signatures of events
 - **The import reads the ZIP without trusting it** (`Bundle\read_zip()`, `clean_assets()`): only the files the JSON lists, with a plain name
   under `fonts/` or `images/`; an extension of a font (`ttf`, `otf`, `woff`, `woff2`) or of a picture (`png`, `jpg`, `jpeg`, `gif`, `webp`),
   the first bytes of that kind, the size and the SHA-256 the JSON says; at most 200 files, 10 MB a font, 5 MB a picture, 100 MB in all, counted
-  while unpacking (a ZIP that says less than it holds is stopped). An SVG is never taken (0005). The files wait in a private folder of the
-  temporary directory and are deleted with the import.
+  while unpacking (a ZIP that says less than it holds is stopped). An SVG is never taken (0005). The files wait in the plugin's private folder in
+  uploads (`uploads/events-certificates/tmp`, 0106) and are deleted with the import.
 - **The review has the box** "Install the fonts and pictures of the templates", ticked. A new stage `assets` runs before the templates: fonts
-  go to the Font Library the way its Upload tab does (`Fonts\install_face()`: the family post, the file in the fonts folder, the face post;
-  a weight the family has is left as it is), pictures to the Media Library (`media_handle_sideload`), **once**: the SHA-256 stays in the
+  are kept by the plugin (`Fonts\keep_face()`: the file in `uploads/events-certificates/fonts`, listed in the option `evcert_fonts`; a weight
+  the site already has is left as it is; until 0106 they went to the Font Library), pictures to the Media Library (`media_handle_sideload`), **once**: the SHA-256 stays in the
   attachment (`_evcert_asset_sha256`) and a second import uses it. The templates are then written with the pictures' new address and ID
   (`Bundle\rewrite_images()`).
-- **Permissions are the ones WordPress asks**: `edit_theme_options` for the Font Library, `upload_files` for the Media Library. Whoever lacks
+- **Permissions are the ones WordPress asks**: `edit_theme_options` for fonts (as for the Font Library), `upload_files` for the Media Library. Whoever lacks
   one gets the templates and a note that the fonts or pictures were not installed.
 
 ## Consequences

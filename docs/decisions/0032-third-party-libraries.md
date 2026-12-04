@@ -41,3 +41,9 @@ JavaScript libraries of the generator were committed in `assets/vendor/`, one of
   tests (`DepsTest`, `RenderTest`) say whether it still works.
 - `includes/third-party/` and `assets/third-party/` are left out of lint, PHPCS and Plugin Check (third-party code
   with its own licenses, kept next to each package).
+
+## Update (2026-12-04)
+
+jsPDF 4.2.1 and SheetJS 0.20.3 (the WordPress.org review asked for the latest stable versions). SheetJS publishes only on its own CDN
+since 0.19; its tarball, checked against the SHA-256 the CDN gives, is kept in `bin/vendor/` (not shipped) and `package.json` installs it
+from there. `bin/third-party-js.mjs` checks the SHA-256 of every file it copies.

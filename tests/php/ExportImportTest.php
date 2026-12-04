@@ -419,14 +419,20 @@ class ExportImportTest extends Test_Case {
 	}
 
 	/**
-	 * The import wizard keeps what it needs in a file the web shows nothing of, only for its owner, and its addresses are plain.
+	 * The import wizard keeps what it needs as data in a folder the web is denied, only for its owner, and its addresses are plain.
 	 */
 	public function test_the_wizard_keeps_its_files_private_and_its_addresses_plain() {
 		$key  = strtolower( wp_generate_password( 24, false ) );
 		$data = array( 'a' => array( 'b' => 'c' ) );
 		BundleAdmin\store( $key, 'bundle', $data );
 		$file = BundleAdmin\path( $key, 'bundle' );
-		$this->assertStringStartsWith( '<?php exit; ?>', (string) file_get_contents( $file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a temporary file.
+		// Data, not code: a JSON file in uploads/events-certificates/tmp (denied to the web), named so its name does not give the key.
+		$this->assertStringStartsWith( wp_get_upload_dir()['basedir'] . '/events-certificates/tmp/', $file );
+		$this->assertStringEndsWith( '.json', $file );
+		$this->assertStringNotContainsString( $key, $file );
+		$this->assertStringStartsWith( '{', (string) file_get_contents( $file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a temporary file.
+		$this->assertSame( '0600', substr( sprintf( '%o', fileperms( $file ) ), -4 ) );
+		$this->assertStringStartsWith( wp_get_upload_dir()['basedir'] . '/events-certificates/tmp/', \EventsCertificate\Bundle\import_dir( $key ) );
 		$this->assertSame( $data, BundleAdmin\stored( $key, 'bundle' ) );
 		$this->assertNull( BundleAdmin\stored( 'short', 'bundle' ) );
 
@@ -447,6 +453,12 @@ class ExportImportTest extends Test_Case {
 
 		BundleAdmin\discard( $key );
 		$this->assertFileDoesNotExist( $file );
+
+		// What an import left a day ago is thrown away.
+		BundleAdmin\store( $key, 'state', $data );
+		touch( BundleAdmin\path( $key, 'state' ), time() - DAY_IN_SECONDS - 60 ); // phpcs:ignore WordPress.WP.AlternativeFunctions -- makes the file a day old for the test.
+		BundleAdmin\forget_old();
+		$this->assertFileDoesNotExist( BundleAdmin\path( $key, 'state' ) );
 	}
 
 	/**

@@ -12,16 +12,16 @@
 		"at": "2026-11-30"
 	},
 	"editor@en": {
-		"commit": "initial",
-		"at": "2026-12-01"
+		"commit": "captured",
+		"at": "2026-12-04"
 	},
 	"editor-selection@en": {
-		"commit": "initial",
-		"at": "2026-12-01"
+		"commit": "captured",
+		"at": "2026-12-04"
 	},
 	"export@en": {
-		"commit": "initial",
-		"at": "2026-11-30"
+		"commit": "captured",
+		"at": "2026-12-04"
 	},
 	"settings@en": {
 		"commit": "initial",
@@ -32,8 +32,8 @@
 		"at": "2026-11-30"
 	},
 	"public-generator@en": {
-		"commit": "initial",
-		"at": "2026-11-30"
+		"commit": "captured",
+		"at": "2026-12-04"
 	},
 	"events@en": {
 		"commit": "initial",

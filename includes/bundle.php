@@ -758,13 +758,13 @@ function make_zip( array $bundle, array $files ) {
 }
 
 /**
- * Where the files of a ZIP being imported wait (a private folder outside the web).
+ * Where the files of a ZIP being imported wait: in the plugin's private folder in uploads (denied to the web), named by a keyed hash.
  *
  * @param string $key The import.
  * @return string
  */
 function import_dir( $key ) {
-	return trailingslashit( get_temp_dir() ) . 'evcert-import-' . $key . '-assets';
+	return \EventsCertificate\Storage\dir( 'tmp' ) . '/' . \EventsCertificate\Storage\private_name( $key . '|assets' ) . '-assets';
 }
 
 /**
@@ -810,9 +810,6 @@ function picture_in_limits( $file ) {
  * @return string|false Path of the new file (a temporary one the caller deletes), or false when the picture cannot be written again.
  */
 function rewrite_picture( $file ) {
-	if ( ! function_exists( 'wp_get_image_editor' ) ) {
-		require_once ABSPATH . 'wp-admin/includes/image.php';
-	}
 	// The kind is what the bytes say, and the editor gets a copy named for it (some image libraries pick the format from the name).
 	$size = wp_getimagesize( $file );
 	$mime = is_array( $size ) ? (string) ( $size['mime'] ?? '' ) : '';
@@ -825,6 +822,7 @@ function rewrite_picture( $file ) {
 	if ( ! isset( $exts[ $mime ] ) ) {
 		return false;
 	}
+	require_once ABSPATH . 'wp-admin/includes/file.php';
 	$temp = wp_tempnam( 'evcert-picture' );
 	if ( ! $temp ) {
 		return false;
@@ -1445,7 +1443,7 @@ function self_key( array $entry ) {
 }
 
 /**
- * A font or a picture of the file: installed in the Font Library or made in the Media Library, when the user may (the permissions
+ * A font or a picture of the file: kept by the plugin (uploads/events-certificates/fonts) or made in the Media Library, when the user may (the permissions
  * WordPress asks for each). A picture already made from the same file (its SHA-256 is in the attachment) is used, not made again.
  *
  * @param array<string, string> $entry The entry (clean_assets()), with its `path`.
@@ -1459,7 +1457,7 @@ function import_asset( array $entry, $kind, array &$state ) {
 			++$sum['denied'];
 			return;
 		}
-		$result = Fonts\install_face( $entry['family'], $entry['label'], $entry['generic'], $entry['weight'], $entry['path'] );
+		$result = Fonts\keep_face( $entry['family'], $entry['label'], $entry['generic'], $entry['weight'], $entry['path'] );
 		if ( 'installed' === $result ) {
 			++$sum['fonts'];
 		} elseif ( 'present' === $result ) {
@@ -1491,9 +1489,6 @@ function import_asset( array $entry, $kind, array &$state ) {
 		++$sum['skipped'];
 		return;
 	}
-	require_once ABSPATH . 'wp-admin/includes/file.php';
-	require_once ABSPATH . 'wp-admin/includes/media.php';
-	require_once ABSPATH . 'wp-admin/includes/image.php';
 	// What goes into the Media Library is the picture written again by the image library (nothing else of the file comes in), and
 	// only the four kinds of picture are accepted for this one upload (never an SVG).
 	$copy = rewrite_picture( $entry['path'] );
@@ -1508,6 +1503,10 @@ function import_asset( array $entry, $kind, array &$state ) {
 		);
 	};
 	add_filter( 'upload_mimes', $kinds, 99 );
+	// media_handle_sideload() and what it calls (wp_handle_sideload(), wp_generate_attachment_metadata()) are in these admin files.
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
 	$made = media_handle_sideload(
 		array(
 			'name'     => preg_replace( '/\.[A-Za-z0-9]+$/', '', preg_replace( '/^\d{3}-/', '', basename( $entry['path'] ) ) ) . '.' . pathinfo( $copy, PATHINFO_EXTENSION ),

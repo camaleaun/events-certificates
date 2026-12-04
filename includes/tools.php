@@ -126,7 +126,7 @@ function actions() {
 		),
 		'cache'       => array(
 			'label'       => __( 'Caches', 'events-certificates' ),
-			'description' => __( 'Empties the share images, the fonts of the PDFs and the language names. They are made again when needed.', 'events-certificates' ),
+			'description' => __( 'Empties the share images and the fonts of the PDFs. They are made again when needed.', 'events-certificates' ),
 			'button'      => __( 'Clear the caches', 'events-certificates' ),
 			'confirm'     => '',
 			'options'     => array(),
@@ -156,10 +156,9 @@ function page_status( $id ) {
  * @return string[]
  */
 function cache_files() {
-	$uploads = wp_get_upload_dir();
-	$files   = array();
-	foreach ( array( 'evcert-share', 'evcert-fonts' ) as $dir ) {
-		$found = glob( $uploads['basedir'] . '/' . $dir . '/*' );
+	$files = array();
+	foreach ( array( 'share', 'cache/fonts' ) as $dir ) {
+		$found = glob( \EventsCertificate\Storage\dir( $dir, false ) . '/*' );
 		$files = array_merge( $files, is_array( $found ) ? $found : array() );
 	}
 
@@ -265,22 +264,19 @@ function page( $option, $namespace_, $trash_existing ) {
 }
 
 /**
- * Empties the caches: share images, the PDFs' font metrics and the language names.
+ * Empties the caches (share images and the PDFs' font metrics) and what imports left behind.
  */
 function clear_cache() {
 	require_once ABSPATH . 'wp-admin/includes/file.php';
-	$uploads = wp_get_upload_dir();
 	if ( WP_Filesystem() ) {
 		global $wp_filesystem;
-		foreach ( array( 'evcert-share', 'evcert-fonts' ) as $dir ) {
-			$path = $uploads['basedir'] . '/' . $dir;
+		foreach ( array( 'share', 'cache', 'tmp' ) as $dir ) {
+			$path = \EventsCertificate\Storage\dir( $dir, false );
 			if ( $wp_filesystem->is_dir( $path ) ) {
 				$wp_filesystem->rmdir( $path, true );
 			}
 		}
 	}
-	delete_option( 'evcert_locale_names' );
-	delete_transient( 'evcert_locale_names_tried' );
 	\EventsCertificate\Fonts\flush(); // The installed fonts are read again.
 }
 

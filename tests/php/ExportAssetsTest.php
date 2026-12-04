@@ -86,6 +86,9 @@ class ExportAssetsTest extends Test_Case {
 		foreach ( (array) glob( wp_get_font_dir()['path'] . '/Demo*' ) as $file ) {
 			wp_delete_file( $file );
 		}
+		foreach ( (array) glob( \EventsCertificate\Storage\dir( 'fonts', false ) . '/Demo*' ) as $file ) {
+			wp_delete_file( $file );
+		}
 		foreach ( $this->files as $file ) {
 			is_dir( $file ) ? Bundle\remove_dir( $file ) : wp_delete_file( $file );
 		}
@@ -184,10 +187,10 @@ class ExportAssetsTest extends Test_Case {
 	}
 
 	/**
-	 * Installs the test font.
+	 * Keeps the test font (as an import does).
 	 */
 	private function install_font() {
-		$this->assertSame( 'installed', Fonts\install_face( 'Demo Sans', 'Demo Sans', 'sans-serif', '400', $this->ttf() ) );
+		$this->assertSame( 'installed', Fonts\keep_face( 'Demo Sans', 'Demo Sans', 'sans-serif', '400', $this->ttf() ) );
 	}
 
 	/**
@@ -241,8 +244,8 @@ class ExportAssetsTest extends Test_Case {
 	}
 
 	/**
-	 * On another site (no font, no picture, no template) the import installs the font in the Font Library, makes the picture in the Media
-	 * Library and points the template to it; a second import changes nothing.
+	 * On another site (no font, no picture, no template) the import keeps the font with the plugin (uploads/events-certificates/fonts,
+	 * not the Font Library), makes the picture in the Media Library and points the template to it; a second import changes nothing.
 	 */
 	public function test_importing_the_zip_installs_the_fonts_and_the_pictures() {
 		$this->install_font();
@@ -257,7 +260,7 @@ class ExportAssetsTest extends Test_Case {
 		wp_delete_post( $id, true );
 		$this->empty_font_library();
 		wp_delete_attachment( $picture['id'], true );
-		foreach ( (array) glob( wp_get_font_dir()['path'] . '/Demo*' ) as $file ) {
+		foreach ( (array) glob( \EventsCertificate\Storage\dir( 'fonts', false ) . '/Demo*' ) as $file ) {
 			wp_delete_file( $file );
 		}
 		Fonts\flush();
@@ -277,7 +280,21 @@ class ExportAssetsTest extends Test_Case {
 
 		$families = array_column( Fonts\choices(), null, 'value' );
 		$this->assertArrayHasKey( 'Demo Sans', $families );
-		$this->assertTrue( $families['Demo Sans']['pdf'], 'Installed as TrueType: the PDF can read it.' );
+		$this->assertTrue( $families['Demo Sans']['pdf'], 'Kept as TrueType: the PDF can read it.' );
+		$kept = (array) glob( wp_get_upload_dir()['basedir'] . '/events-certificates/fonts/Demo*' );
+		$this->assertCount( 1, $kept, 'The file is in the plugin\'s folder in uploads.' );
+		$this->assertSame(
+			array(),
+			get_posts(
+				array(
+					'post_type'   => 'wp_font_face',
+					'post_status' => 'any',
+					'numberposts' => -1,
+				)
+			),
+			'Nothing is added to the Font Library.'
+		);
+		$this->assertStringContainsString( '/uploads/events-certificates/fonts/Demo', Fonts\css( false ), 'The browser loads it from there.' );
 
 		$made = get_posts(
 			array(

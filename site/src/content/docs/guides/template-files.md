@@ -43,7 +43,7 @@ The reading, writing and cleaning of these blocks is the [`camaleaun/draw`](http
 
 ## A template with its pictures and fonts
 
-The `.html` file carries the name of a font and the address of a picture, not the files. When the saved template uses pictures from the Media Library or fonts installed in WordPress, the editor's Options menu (and the command palette) also offers **Export with its files (.zip)**: the ZIP has the template, its pictures and its fonts. Importing the ZIP (Certificates › Import, or `events-certificates/import-template` with the `zip`) brings the pictures into the Media Library and the fonts into the Font Library. A font family the site does not have is never downloaded for you: the import tells you which ones are missing, and the certificate is drawn with the Sans-serif or the Serif until you install them in the Font Library.
+The `.html` file carries the name of a font and the address of a picture, not the files. When the saved template uses pictures from the Media Library or fonts installed in WordPress, the editor's Options menu (and the command palette) also offers **Export with its files (.zip)**: the ZIP has the template, its pictures and its fonts. Importing the ZIP (Certificates › Import, or `events-certificates/import-template` with the `zip`) brings the pictures into the Media Library and keeps the fonts with the plugin (in `uploads/events-certificates/fonts`). A font family the site does not have is never downloaded for you: the import tells you which ones are missing, and the certificate is drawn with the Sans-serif or the Serif until you install them in the Font Library.
 
 ## The same in the command palette
 

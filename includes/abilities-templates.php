@@ -845,7 +845,7 @@ function patch_template( $input ) {
 
 /**
  * A file as a template: a new one, or the one named by `id` rewritten. The file is the .html of the editor's Export, or the ZIP of a template with
- * its files (their pictures come into the Media Library, their fonts into the Font Library); the families it names that the site lacks are told, never
+ * its files (their pictures come into the Media Library, their fonts are kept by the plugin in uploads/events-certificates/fonts); the families it names that the site lacks are told, never
  * fetched.
  *
  * @param array<string, mixed> $input Input.

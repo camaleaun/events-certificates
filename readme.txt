@@ -8,7 +8,7 @@ Stable tag: 0.71
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Attendance certificates for meetups, courses and WordCamps: paste names or import a Meetup CSV, GatherPress or CampTix. Optional QR code check.
+Attendance certificates for meetups, courses and WordCamps. Type or import participants from Meetup, GatherPress or CampTix; QR codes are optional.
 
 == Description ==
 
@@ -55,7 +55,7 @@ Everything above is also available through the WordPress Abilities API (`/wp-jso
 
 = Can I move a template with its fonts and pictures to another site? =
 
-Yes. In Certificates, Export, tick Templates: when a template uses a font installed in WordPress or a picture from the Media Library, a box to include them appears, ticked, and the file is a ZIP with the JSON and the folders fonts and images. The Import of the other site installs the fonts in its Font Library and the pictures in its Media Library, and the templates point to them. Check that the licenses of the fonts let you share them.
+Yes. In Certificates, Export, tick Templates: when a template uses a font installed in WordPress or a picture from the Media Library, a box to include them appears, ticked, and the file is a ZIP with the JSON and the folders fonts and images. The Import of the other site keeps the fonts with the plugin (in its uploads folder) and puts the pictures in its Media Library, and the templates point to them. Check that the licenses of the fonts let you share them.
 
 = Which fonts can a template use? =
 
@@ -117,7 +117,7 @@ Yes. The generator page is made of blocks, and the block editor works with a cla
 
 The PHP is in the plugin, readable. The editor's JavaScript in `build/`, `build-signer/` and `build-blocks/` is compiled; its source (TypeScript, in `src/` and `routes/`) is at https://github.com/wpbrasil/events-certificates. The scripts and styles in `assets/js/` and `assets/css/` come with a readable copy next to each `.min` file; their source is in `assets/es/` and `assets/scss/` in the same repository. Build it all with `npm ci && npm run build`.
 
-The libraries in `assets/third-party/` are the ones their authors publish, copied from npm by that build: jsPDF (https://github.com/parallax/jsPDF), JSZip (https://github.com/Stuk/jszip) and SheetJS (https://github.com/SheetJS/sheetjs). The PHP libraries in `includes/third-party/` are readable and come from Composer (dompdf, php-font-lib, php-svg-lib, html5-php, PHP CSS Parser, php-qrcode, php-settings-container and camaleaun/draw, whose TypeScript source, compiled into `build/`, is at https://github.com/camaleaun/draw).
+The libraries in `assets/third-party/` are the ones their authors publish, copied by that build from npm (jsPDF, https://github.com/parallax/jsPDF; JSZip, https://github.com/Stuk/jszip) and from SheetJS's own site (SheetJS, https://git.sheetjs.com/sheetjs/sheetjs, from https://cdn.sheetjs.com), each checked against its SHA-256. The PHP libraries in `includes/third-party/` are readable and come from Composer (dompdf, php-font-lib, php-svg-lib, html5-php, PHP CSS Parser, php-qrcode, php-settings-container and camaleaun/draw, whose TypeScript source, compiled into `build/`, is at https://github.com/camaleaun/draw).
 
 == Credits ==
 
@@ -138,8 +138,6 @@ Sensei's certificates extension, [Sensei Certificates](https://github.com/woocom
 
 == External services ==
 
-**WordPress.org (language names).** To name the site's languages the way WordPress's language selector does ("Português do Brasil"), the plugin reads WordPress's list of translations with the core function wp_get_available_translations(), which asks the WordPress.org API (api.wordpress.org/translations/core/) for it. It runs in the admin, for administrators, only when a language of the site has no name stored yet, at most once a day; it sends the WordPress version and the site address WordPress sends on its own update checks. The names are stored in the site, so the public certificate page makes no request. WordPress.org privacy policy: https://wordpress.org/about/privacy/
-
 **Gravatar (avatars in the admin).** The Certificates screen shows each participant's avatar as WordPress.org does: when a certificate has a WordPress.org username, the administrator's browser loads it from https://wordpress.org/grav-redirect.php (which redirects to Gravatar), sending that username; otherwise from Gravatar (https://gravatar.com), as WordPress does for any avatar. Gravatar terms: https://automattic.com/tos/ and privacy policy: https://automattic.com/privacy/
 
 **Share buttons (certificate page).** The share buttons are plain links: nothing is sent until the visitor clicks one. Then their browser opens that service with the certificate's address and title (and, for "Add to LinkedIn profile", the event, the site's name, the issue date and the code).
@@ -155,7 +153,7 @@ Sensei's certificates extension, [Sensei Certificates](https://github.com/woocom
 * php-qrcode and php-settings-container (MIT): QR codes.
 * camaleaun/draw 0.49 (GPL-2.0-or-later, by the plugin's author, https://github.com/camaleaun/draw): reads and writes a certificate design as block markup, in PHP (`includes/third-party/camaleaun/draw/`) and in TypeScript (compiled into `build/`).
 * IBM Plex Sans and Instrument Serif (SIL Open Font License 1.1, subsets in `fonts/`): the generator's certificate. The plugin ships no other font: the ones a template uses are installed in WordPress.
-* jsPDF 2.5.1 (MIT), JSZip 3.10.1 (MIT or GPL-3.0-or-later) and SheetJS Community Edition 0.18.5 (Apache-2.0), in `assets/third-party/`: the generator's PDF, ZIP and spreadsheet reading in the browser. They are plugin files; nothing is loaded from a CDN.
+* jsPDF 4.2.1 (MIT), JSZip 3.10.1 (MIT or GPL-3.0-or-later) and SheetJS Community Edition 0.20.3 (Apache-2.0), in `assets/third-party/`: the generator's PDF, ZIP and spreadsheet reading in the browser. They are plugin files; nothing is loaded from a CDN.
 * Lucide icons (ISC), redrawn as filled shapes, in `assets/images/tutorial-step-image/icons/`: the Generator's step by step.
 
 The PHP libraries are copied into `includes/third-party/` with their own namespace (`EventsCertificate\Vendor\…`), so they don't clash with other plugins.
@@ -191,6 +189,11 @@ The PHP libraries are copied into `includes/third-party/` with their own namespa
 * One certificate per role: a person can be an attendee, speaker, organizer, volunteer or sponsor of the same event, each with its own certificate, wording, template and hours. Roles from lists, GatherPress organizers, WordCamp.org people and CampTix tickets.
 * Correct a certificate's name or workload and reissue it: the old one is marked as replaced.
 * Abilities (WordPress Abilities API) for AI agents and MCP.
+* Fixed: font addresses in the stylesheets are escaped as CSS strings, and the editor page prints its data with the default JSON escaping.
+* Fixed: the plugin writes only in its own folder in uploads (uploads/events-certificates): fonts brought by an Import stay there instead of the Font Library, and an import's state is kept as data, not as a PHP file.
+* Fixed: the names of the site's languages come from the site itself; the plugin makes no request to WordPress.org.
+* Fixed: jsPDF 4.2.1 and SheetJS 0.20.3.
+* Fixed: notices only on Plugins and the plugin's own screens, and a clear message when a PHP extension the PDF needs (dom, mbstring, iconv) is missing.
 
 == Upgrade Notice ==
 

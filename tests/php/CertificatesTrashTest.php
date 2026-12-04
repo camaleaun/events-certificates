@@ -137,8 +137,8 @@ class CertificatesTrashTest extends Test_Case {
 		$this->assertFalse( Certificates\delete_permanently( (int) $new['id'] ), 'Not in the Trash: stays.' );
 
 		$uploads = wp_get_upload_dir();
-		wp_mkdir_p( $uploads['basedir'] . '/evcert-share' );
-		$image = $uploads['basedir'] . '/evcert-share/' . strtolower( $new['code'] ) . '-en_US-abc.png';
+		wp_mkdir_p( $uploads['basedir'] . '/events-certificates/share' );
+		$image = $uploads['basedir'] . '/events-certificates/share/' . strtolower( $new['code'] ) . '-en_US-abc.png';
 		file_put_contents( $image, 'x' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- a temporary file.
 
 		Certificates\trash( (int) $new['id'] );

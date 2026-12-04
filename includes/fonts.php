@@ -1,7 +1,8 @@
 <?php
 /**
- * Fonts: the two small ones the plugin ships (as subsets, for the Quick generator's Meetup WordPress template) and the ones installed in
- * WordPress itself, in the Font Library (Site Editor > Styles > Typography > Fonts). The plugin ships no other font (docs/decisions/0042).
+ * Fonts: the two small ones the plugin ships (as subsets, for the Quick generator's Meetup WordPress template), the ones installed in
+ * WordPress itself, in the Font Library (Site Editor > Styles > Typography > Fonts; only read), and the ones an Import brought, which
+ * the plugin keeps in its own folder in uploads (uploads/events-certificates/fonts). The plugin ships no other font (docs/decisions/0042, 0106).
  *
  * The two shipped fonts are called Sans-serif and Serif everywhere a person or a file sees them (the picker, a design, the Export and Import);
  * their real names (IBM Plex Sans and Instrument Serif) are only in the readme's credits. The plugin keeps its own CSS and PDF names for them,
@@ -72,7 +73,12 @@ function looks_serif( $family ) {
 /**
  * Cache of the installed faces.
  */
-const TRANSIENT = 'evcert_fonts_2';
+const TRANSIENT = 'evcert_fonts_3';
+
+/**
+ * Option with the faces an import brought, kept with the plugin in uploads/events-certificates/fonts (keep_face()).
+ */
+const KEPT_OPTION = 'evcert_fonts';
 
 /**
  * Hooks: the installed faces are remembered until a font is installed, changed or deleted.
@@ -197,7 +203,7 @@ function weights_of( $weight ) {
 }
 
 /**
- * The faces installed in WordPress (the Font Library), upright ones only.
+ * The faces installed in WordPress (the Font Library), upright ones only, and the ones an import brought (kept with the plugin).
  *
  * @return array<int, array<string, mixed>>
  */
@@ -289,6 +295,8 @@ function installed() {
 			}
 		}
 	}
+
+	$out = array_merge( $out, kept() );
 
 	set_transient( TRANSIENT, $out, DAY_IN_SECONDS );
 	$memory = $out;
@@ -469,11 +477,11 @@ function css( $for_pdf, $block = false ) {
 			continue;
 		}
 		$css .= sprintf(
-			"@font-face{font-family:'%s';font-weight:%d;font-style:normal;%ssrc:url('%s') format('%s');}",
+			"@font-face{font-family:'%s';font-weight:%d;font-style:normal;%ssrc:url(%s) format('%s');}",
 			$face['family'],
 			$face['weight'],
 			$block ? 'font-display:block;' : '',
-			$for_pdf ? $face['file'] : esc_url_raw( $face['url'] ),
+			\EventsCertificate\Assets\css_string( $for_pdf ? $face['file'] : esc_url_raw( $face['url'] ) ),
 			$face['format']
 		);
 	}
@@ -512,48 +520,73 @@ function used_by( array $design ) {
 }
 
 /**
- * The Font Library's family post for a family name, or 0.
+ * The faces an import brought, kept with the plugin in uploads/events-certificates/fonts: in the shape installed() gives.
  *
- * @param string $name Family name.
- * @return int Post ID.
+ * @return array<int, array<string, mixed>>
  */
-function post_of_family( $name ) {
-	$slug = sanitize_title( $name );
-	foreach ( get_posts(
-		array(
-			'post_type'   => 'wp_font_family',
-			'post_status' => 'publish',
-			'numberposts' => -1,
-		)
-	) as $post ) {
-		$settings = json_decode( (string) $post->post_content, true );
-		$stack    = is_array( $settings ) ? (string) ( $settings['fontFamily'] ?? '' ) : '';
-		if ( $post->post_name === $slug || clean_name( trim( explode( ',', $stack )[0], " \t\"'" ) ) === $name ) {
-			return (int) $post->ID;
+function kept() {
+	$list = get_option( KEPT_OPTION, array() );
+	if ( ! is_array( $list ) || ! $list ) {
+		return array();
+	}
+	$dir     = \EventsCertificate\Storage\dir( 'fonts', false );
+	$root    = realpath( $dir );
+	$formats = array(
+		'ttf'   => 'truetype',
+		'otf'   => 'opentype',
+		'woff'  => 'woff',
+		'woff2' => 'woff2',
+	);
+	$out     = array();
+	foreach ( $list as $entry ) {
+		$name = clean_name( (string) ( $entry['family'] ?? '' ) );
+		$base = sanitize_file_name( (string) ( $entry['file'] ?? '' ) );
+		$ext  = strtolower( pathinfo( $base, PATHINFO_EXTENSION ) );
+		$file = $root ? realpath( $dir . '/' . $base ) : false;
+		if ( '' === $name || ! isset( $formats[ $ext ] ) || ! $file || 0 !== strpos( $file, $root . DIRECTORY_SEPARATOR ) || ! is_readable( $file ) ) {
+			continue;
+		}
+		$raw = (string) ( $entry['weight'] ?? '400' );
+		foreach ( weights_of( $raw ) as $weight ) {
+			$out[] = array(
+				'family'  => $name,
+				'label'   => (string) ( $entry['label'] ?? $name ),
+				'weight'  => $weight,
+				'raw'     => $raw,
+				'url'     => \EventsCertificate\Storage\url( 'fonts' ) . '/' . rawurlencode( $base ),
+				'file'    => $file,
+				'format'  => $formats[ $ext ],
+				'pdf'     => in_array( $ext, array( 'ttf', 'otf', 'woff' ), true ),
+				'ttf'     => 'ttf' === $ext,
+				'shipped' => false,
+				'generic' => 'serif' === ( $entry['generic'] ?? '' ) ? 'serif' : 'sans-serif',
+			);
 		}
 	}
 
-	return 0;
+	return $out;
 }
 
 /**
- * Installs a font face in the Font Library of WordPress, as its Upload tab does: the family (made when it is not there), the file in the
- * fonts folder and the face. A face the family already has (same weight) is left as it is, and a file is never written over another.
+ * Keeps a font face an import brought with the plugin, in uploads/events-certificates/fonts (never in the Font Library, which the
+ * plugin only reads, nor in another folder of WordPress): the file is copied there and listed in an option. A face that is already
+ * there (installed in the Font Library or kept, same family and weight) is left as it is, and a file is never written over another.
+ * The fonts are removed when the plugin is deleted with "delete all data".
  *
- * Whoever calls it checks that the user may (the Font Library asks for `edit_theme_options`) and that the file is a font.
+ * Whoever calls it checks that the user may (`edit_theme_options`, as for the Font Library) and that the file is a font.
  *
  * @param string $family  Family name.
  * @param string $label   Name to show (the family's, by default).
  * @param string $generic serif or sans-serif.
  * @param string $weight  Weight as the Font Library keeps it ("400", "700", "100 900").
  * @param string $file    Path of the font file (it is copied).
- * @return string installed, present (the family has that weight) or failed.
+ * @return string installed, present (there is a face of that weight) or failed.
  */
-function install_face( $family, $label, $generic, $weight, $file ) {
+function keep_face( $family, $label, $generic, $weight, $file ) {
 	$name   = clean_name( $family );
 	$weight = preg_match( '/^(normal|bold|\d{3}( \d{3})?)$/', $weight ) ? $weight : '400';
 	$ext    = strtolower( pathinfo( $file, PATHINFO_EXTENSION ) );
-	if ( '' === $name || ! is_readable( $file ) || ! in_array( $ext, array( 'ttf', 'otf', 'woff', 'woff2' ), true ) || ! is_well_formed( $file, $ext ) || ! post_type_exists( 'wp_font_family' ) ) {
+	if ( '' === $name || ! is_readable( $file ) || ! in_array( $ext, array( 'ttf', 'otf', 'woff', 'woff2' ), true ) || ! is_well_formed( $file, $ext ) ) {
 		return 'failed';
 	}
 	$wanted = weights_of( $weight );
@@ -562,55 +595,22 @@ function install_face( $family, $label, $generic, $weight, $file ) {
 			return 'present';
 		}
 	}
-	$generic = 'serif' === $generic ? 'serif' : 'sans-serif';
-	$family  = post_of_family( $name );
-	if ( ! $family ) {
-		$family = (int) wp_insert_post(
-			array(
-				'post_type'    => 'wp_font_family',
-				'post_status'  => 'publish',
-				'post_title'   => '' !== trim( $label ) ? trim( $label ) : $name,
-				'post_name'    => sanitize_title( $name ),
-				'post_content' => wp_json_encode(
-					array(
-						'name'       => '' !== trim( $label ) ? trim( $label ) : $name,
-						'slug'       => sanitize_title( $name ),
-						'fontFamily' => $name . ', ' . $generic,
-					)
-				),
-			)
-		);
-	}
-	if ( ! $family ) {
-		return 'failed';
-	}
-	$dir = wp_get_font_dir();
-	wp_mkdir_p( $dir['path'] );
-	$target = $dir['path'] . '/' . wp_unique_filename( $dir['path'], sanitize_file_name( $name . '-' . str_replace( ' ', '-', $weight ) . '.' . $ext ) );
-	if ( ! copy( $file, $target ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_copy -- a font file into the fonts folder, as the Font Library does.
+	$dir    = \EventsCertificate\Storage\dir( 'fonts' );
+	$target = $dir . '/' . wp_unique_filename( $dir, sanitize_file_name( $name . '-' . str_replace( ' ', '-', $weight ) . '.' . $ext ) );
+	if ( ! copy( $file, $target ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_copy -- a font file into the plugin's own folder in uploads.
 		return 'failed';
 	}
 	chmod( $target, 0644 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.chmod_chmod, WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- readable by the web server.
-	$face = wp_insert_post(
-		array(
-			'post_type'    => 'wp_font_face',
-			'post_status'  => 'publish',
-			'post_parent'  => $family,
-			'post_title'   => $name . ' ' . $weight,
-			'post_content' => wp_json_encode(
-				array(
-					'fontFamily' => $name,
-					'fontStyle'  => 'normal',
-					'fontWeight' => $weight,
-					'src'        => $dir['url'] . '/' . basename( $target ),
-				)
-			),
-		)
+	$list   = get_option( KEPT_OPTION, array() );
+	$list   = is_array( $list ) ? $list : array();
+	$list[] = array(
+		'family'  => $name,
+		'label'   => '' !== trim( $label ) ? trim( $label ) : $name,
+		'generic' => 'serif' === $generic ? 'serif' : 'sans-serif',
+		'weight'  => $weight,
+		'file'    => basename( $target ),
 	);
-	if ( ! $face ) {
-		wp_delete_file( $target );
-		return 'failed';
-	}
+	update_option( KEPT_OPTION, $list, false );
 	flush();
 
 	return 'installed';

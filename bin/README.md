@@ -6,7 +6,8 @@
 | `package.sh` | Makes the release zip from HEAD: `git archive` plus the folders the build makes (`build*/`, `assets/css`, `assets/js`, `assets/third-party`, `includes/third-party`), without source maps. |
 | `install.sh` | After cloning: composer and npm packages, the third-party libraries and the build. |
 | `deps.php`, `deps-lib.php` | `wp --require=bin/deps.php evcert deps`: copies the runtime packages of `composer.lock` into `includes/third-party/` under the `EventsCertificate\Vendor\` prefix, with their autoloader (tested by `DepsTest`). |
-| `third-party-js.mjs` | Copies jsPDF, JSZip and SheetJS from `node_modules` to `assets/third-party/`, with their licenses; `npm run build` runs it. |
+| `third-party-js.mjs` | Copies jsPDF, JSZip and SheetJS from `node_modules` to `assets/third-party/`, with their licenses, each checked against its SHA-256; `npm run build` runs it. |
+| `vendor/xlsx-0.20.3.tgz` | SheetJS as its own CDN publishes it (https://cdn.sheetjs.com, not on npm); `package.json` installs it from here. |
 | `release.php`, `release-lib.php` | `evcert release`: the release command (see `.github/CONTRIBUTING.md`). |
 | `make-pot.sh` | Regenerates `languages/events-certificates.pot`, with the editor's strings from the built scripts. |
 | `build-assets.mjs` | Sass and ES to `assets/css` and `assets/js` (see below). |
